@@ -1,5 +1,7 @@
 # Лекции 13 и 14 (вёрстка v2) — рабочая папка, не публикуется
 
+Домашние задания к темам 13 и 14 пока не написаны.
+
 Папка живёт только в рабочей ветке и в `main` не вливается: сайт на GitHub Pages собирается из `main`, поэтому студенты этих материалов не видят. Темы на сайте открывает только преподаватель (`"upto"` в `LINES` не менялся).
 
 Структура повторяет папку курса `PEC/`, поэтому файлы можно перенести туда как есть:
@@ -13,8 +15,33 @@ drafts/
      Lekce_13_..._VSE.tex  / .pdf / _student.pdf    90 минут
      check_13.py, plug_13.py            проверка всех ответов (sympy)
   14_Goniometricke_funkce/
-     …                                  то же для темы 14
+     Lekce_14_Goniometricke_funkce_CVUT.tex / .pdf / _student.pdf   135 минут
+     Lekce_14_Goniometricke_funkce_VSE.tex  / .pdf / _student.pdf   90 минут
+     check_14.py                        проверка всех ответов (sympy)
 ```
+
+## Что в лекциях
+
+| | ČVUT (135 мин) | VŠE (90 мин) |
+|---|---|---|
+| **13** Logaritmické rovnice a nerovnice | 11 с.: Ötzi и радиоуглерод, 3 блока (уравнения; частное, замена, логарифмирование; неравенства), pH-пауза, Najdi chybu, тактика, úlohy 1–16 (vlastní) + 17–20 реальные (FS 2026, FIT 2020, FIT 2023, MÚVS 2025/26) | 7 с.: правило 72, уравнения, неравенства и замена, «kolik let?», úlohy 1–10 (vlastní) + 11–12 реальные (VŠE vzor B, FMV) |
+| **14** Goniometrické funkce | 12 с.: долгота дня в Праге, радианы и окружность, графики и свойства, тождества, приведение, $2x$, пауза «камертон», история слова «синус», úlohy 1–16 (vlastní) + 17–20 реальные (FIT 2026, 2025, 2018; FEL vzor 01) | 7 с.: сезонные продажи, окружность и значения, графики, $H$ и период, одно тождество, úlohy 1–10 (vlastní) + 11–12 реальные (VŠE vzor B, úlohy 3 и 6) |
+
+В каждой лекции: Opakování прошлой темы, Objevné úlohy, Řešené příklady с вопросом «Почему?», Teď ty, Pozor, Najdi chybu, тактика, Shrnutí (карточка для сайта), Zkontroluj se, Slovníček (словарик для сайта), Klíč. В учительской версии дополнительно план урока по минутам и ключ к тестовым úlohám с коротким решением.
+
+Для VŠE по теме 14 в банке всего две задачи кафедры (vzor B, úlohy 3 и 6) — обе в лекции; остальные задачи собственные и помечены «(vlastní úloha)».
+
+## Перенос в папку курса
+
+1. Скопировать папки `13_…` и `14_…` в `PEC/` (если там есть старые версии — сначала в `_archiv/` с датой).
+2. В `Kurz_CVUT.tex` и `Kurz_VSE.tex` раскомментировать или добавить:
+   ```
+   \input{13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_CVUT}
+   \input{14_Goniometricke_funkce/Lekce_14_Goniometricke_funkce_CVUT}
+   ```
+   (для VŠE — с суффиксом `_VSE`).
+3. Запись в журнал README: «2026-11-29 — темы 13 и 14 (обе линии) написаны заново в вёрстке v2, ответы проверены `check_13.py`, `plug_13.py`, `check_14.py`. ДЗ к темам 13–14 ещё не написаны. На сайте не открыты».
+4. Открыть темы на сайте — только по команде преподавателя (`"upto"` в `_Web/gen.py`).
 
 ## Стиль `pec.sty`
 
@@ -43,6 +70,7 @@ cd drafts
 
 ```bash
 pip install sympy
-python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/check_13.py
-python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/plug_13.py
+python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/check_13.py   # 70 из 70
+python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/plug_13.py    # 48 из 48
+python3 drafts/14_Goniometricke_funkce/check_14.py               # 145 из 145
 ```
