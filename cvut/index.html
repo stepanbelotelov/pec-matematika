@@ -970,12 +970,49 @@ function totals(t) {
 }
 
 /* ---- math ---- */
+const KX_MACROS = { "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}" };
+// В задачах банка длинная формула может перенестись на новую строку: после «=», «<», «>», ≤, ≥, ≠, ⇒, ⇔
+// и после «,» или «;» с пробелом — только на верхнем уровне (не внутри скобок, дробей, \text, матриц).
+// Возвращает куски; кусок, после которого в формуле был пробел, помечен "\u0001" в конце.
+function mathPieces(tex) {
+  if (tex.length < 28 || /\\begin|&|\\\\|\\text|\\mbox|\\operatorname\*/.test(tex)) return [tex];
+  const REL = /^(=|<|>|\\leq?(?![a-zA-Z])|\\geq?(?![a-zA-Z])|\\neq?(?![a-zA-Z])|\\Rightarrow|\\Leftrightarrow|\\iff|\\implies)/;
+  const OPEN = /^\\(left|bigl|Bigl|biggl)\s*(\\\{|\\langle|\\lvert|\\lVert|\\lceil|\\lfloor|[(\[|.])|^\\(\{|langle)/;
+  const CLOSE = /^\\(right|bigr|Bigr|biggr)\s*(\\\}|\\rangle|\\rvert|\\rVert|\\rceil|\\rfloor|[)\]|.])|^\\(\}|rangle)/;
+  const SPACE = /^\s*(\\[ ,;:]|\\quad|\\qquad|~)/;
+  const out = []; let depth = 0, cur = "", i = 0;
+  while (i < tex.length) {
+    const rest = tex.slice(i); let m;
+    if ((m = rest.match(OPEN))) { depth++; cur += m[0]; i += m[0].length; continue; }
+    if ((m = rest.match(CLOSE))) { depth--; cur += m[0]; i += m[0].length; continue; }
+    if ((m = rest.match(/^\\[a-zA-Z]+|^\\./))) {
+      cur += m[0]; i += m[0].length;
+      if (depth === 0 && REL.test(m[0]) && cur.trim() !== m[0]) { out.push(cur); cur = ""; }
+      continue;
+    }
+    const ch = tex[i]; cur += ch; i++;
+    if ("{([".includes(ch)) depth++;
+    else if ("})]".includes(ch)) depth--;
+    else if (depth === 0 && "=<>".includes(ch) && tex[i] !== "=" && cur.trim().length > 1) { out.push(cur); cur = ""; }
+    else if (depth === 0 && ",;".includes(ch) && (m = tex.slice(i).match(SPACE))) { out.push(cur + "\u0001"); cur = ""; i += m[0].length; }
+  }
+  if (cur.trim()) out.push(cur);
+  return depth !== 0 || out.length < 2 ? [tex] : out;
+}
 function typeset(root) {
   root.querySelectorAll(".m[data-tex]").forEach((s) => {
     const tex = s.dataset.tex;
     try {
       if (!window.katex) throw 0;
-      katex.render(tex, s, { output: "mathml", throwOnError: false, macros: { "\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}" } });
+      // банк задач: дроби полного размера (\displaystyle) и переносы длинных формул — иначе на телефоне мелко и уезжает вбок
+      if (s.closest(".pb-task")) {
+        const parts = mathPieces(tex); s.textContent = "";
+        parts.forEach((p, k) => {
+          const sub = document.createElement("span"); sub.className = "mpart";
+          katex.render("\\displaystyle " + p.replace(/\u0001$/, ""), sub, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
+          s.append(sub); if (k < parts.length - 1) s.append(/\u0001$/.test(p) ? " " : "​");
+        });
+      } else katex.render(tex, s, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
     } catch (e) { s.textContent = tex; }
   });
   kbScroll(root); requestAnimationFrame(() => kbScroll(root)); // again after layout settles
