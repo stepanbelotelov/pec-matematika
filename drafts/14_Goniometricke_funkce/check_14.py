@@ -176,4 +176,63 @@ chk_set("VU10 B", rng(30 + 10*cos(pi*t/6), 0, 24, t), Interval(20, 40))
 chk("VU11 c (vse-b-03)", [simplify(f.subs(x, -x) + f) == 0 for f in (x**3, tan(x), sin(x), 1/x)], [True]*4)
 chk("VU12 b (vse-b-06)", sum(solveset(Eq(cos(x), R(1, 2)), x, Interval(-pi/2, 3*pi/2))), 0)
 
-print(f"{ok} из {ok + bad} проверок прошли")
+print(f"{ok} из {ok + bad} проверок прошли (до цепочки выводов)")
+
+# ---------------- Řetěz důkazů (verze s odvozováním vzorců) ----------------
+y = symbols("y", real=True)
+from sympy import expand
+ok0 = ok
+# D, V2–V5
+chk("V2", simplify(sin(x)**2 + cos(x)**2), 1)
+chk("V4", simplify(tan(x)*cot(x)), 1)
+chk("V5", simplify(1 + tan(x)**2 - 1/cos(x)**2), 0)
+chk("TT1c 1+cotg^2", simplify(1 + cot(x)**2 - 1/sin(x)**2), 0)
+chk("TT1b cos (V5)", sqrt(1/(1 + R(25, 144))), R(12, 13))
+# V6–V11
+chk("V6", [simplify(sin(x + 2*pi) - sin(x)), simplify(cos(x + 2*pi) - cos(x))], [0, 0])
+chk("V7", [sin(-x) + sin(x), cos(-x) - cos(x), tan(-x) + tan(x)], [0, 0, 0])
+chk("V8", [simplify(sin(x + pi) + sin(x)), simplify(cos(x + pi) + cos(x)), simplify(tan(x + pi) - tan(x))], [0, 0, 0])
+chk("V9", [simplify(sin(pi/2 - x) - cos(x)), simplify(cos(pi/2 - x) - sin(x))], [0, 0])
+chk("V10", [simplify(sin(pi - x) - sin(x)), simplify(cos(pi - x) + cos(x))], [0, 0])
+chk("V11", [simplify(sin(pi/2 + x) - cos(x)), simplify(cos(pi/2 + x) + sin(x))], [0, 0])
+chk("TT2c", [simplify(tan(pi - x) + tan(x)), simplify(cot(pi/2 - x) - tan(x))], [0, 0])
+# V12: tětiva mezi P_{π/6} a P_{-π/6} má délku 1 = 2 sin(π/6); π/4 na přímce y = x
+chk("V12 tetiva", 2*sin(pi/6), 1)
+chk("V12 rovnostranný", sqrt((cos(pi/6) - cos(-pi/6))**2 + (sin(pi/6) - sin(-pi/6))**2), 1)
+chk("V12 pi/4", sqrt(R(1, 2)), sqrt(2)/2)
+chk("V12 cos pi/6", sqrt(1 - R(1, 4)), sqrt(3)/2)
+# V14: nejmenší perioda (sin(π/2+q) = 1 ⇒ q = 2kπ)
+chk("V14", solveset(Eq(sin(pi/2 + x), 1), x, Interval.Ropen(0, 2*pi)), {0})
+# V15 (vzdálenost dvěma způsoby) a důsledky
+d1 = expand((cos(x) - cos(y))**2 + (sin(x) - sin(y))**2)
+chk("V15 souřadnice", simplify(d1 - (2 - 2*(cos(x)*cos(y) + sin(x)*sin(y)))), 0)
+chk("V15 otočení", simplify((cos(x - y) - 1)**2 + sin(x - y)**2 - (2 - 2*cos(x - y))), 0)
+chk("V15", simplify(expand_trig(cos(x - y)) - (cos(x)*cos(y) + sin(x)*sin(y))), 0)
+chk("V16", simplify(expand_trig(cos(x + y)) - (cos(x)*cos(y) - sin(x)*sin(y))), 0)
+chk("V17", simplify(expand_trig(sin(x + y)) - (sin(x)*cos(y) + cos(x)*sin(y))), 0)
+chk("V18", simplify(expand_trig(sin(x - y)) - (sin(x)*cos(y) - cos(x)*sin(y))), 0)
+chk("V19", simplify(sin(2*x) - 2*sin(x)*cos(x)), 0)
+chk("V20", [simplify(cos(2*x) - (cos(x)**2 - sin(x)**2)), simplify(cos(2*x) - (1 - 2*sin(x)**2)), simplify(cos(2*x) - (2*cos(x)**2 - 1))], [0, 0, 0])
+chk("Kontrola V18 -> V10", sin(pi)*cos(x) - cos(pi)*sin(x), sin(x))
+# Objevná D
+chk("OD", [sin(pi/6 + pi/3), round(float(sin(pi/6) + sin(pi/3)), 2), cos(0)], [1, 1.37, 1])
+# Řešený příklad 6, Teď ty 6
+chk("RP6 cos pi/12", cos(pi/12), (sqrt(2) + sqrt(6))/4)
+chk("RP6 sin 5pi/12", sin(5*pi/12), (sqrt(6) + sqrt(2))/4)
+chk("TT6a", sin(pi/12), (sqrt(6) - sqrt(2))/4)
+chk("TT6b", cos(7*pi/12), (sqrt(2) - sqrt(6))/4)
+chk("TT6c", [simplify(cos(x)**2 - (1 + cos(2*x))/2), simplify(sin(x)**2 - (1 - cos(2*x))/2)], [0, 0])
+chk("TT6d", simplify(expand_trig(sin(3*x)) - (3*sin(x) - 4*sin(x)**3)), 0)
+chk("TT4d |sin| perioda pi", simplify(abs(sin(x + pi)) - abs(sin(x))), 0)
+chk("TT7b", simplify(cos(x)**4 - sin(x)**4 - cos(2*x)), 0)
+chk("U19 V8", simplify(2*sin(x - pi) + 2*sin(x)), 0)
+print(f"řetěz důkazů: {ok - ok0} kontrol")
+print(f"{ok} из {ok + bad} проверок прошли (всего)")
+
+# VŠE — řetěz důkazů
+ok1 = ok
+chk("VŠE TT1c", simplify(expand((sin(x) + cos(x))**2 + (sin(x) - cos(x))**2)), 2)
+chk("VŠE TT3 tg(-x)", tan(-x) + tan(x), 0)
+chk("VŠE V8 pi/3 (výška půlí základnu)", cos(pi/3), R(1, 2))
+chk("VŠE V10", simplify(sin(3*(x + 2*pi/3)) - sin(3*x)), 0)
+print(f"VŠE řetěz: {ok - ok1} kontrol; celkem {ok} из {ok + bad}")

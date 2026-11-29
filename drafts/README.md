@@ -25,7 +25,7 @@ drafts/
 | | ČVUT (135 мин) | VŠE (90 мин) |
 |---|---|---|
 | **13** Logaritmické rovnice a nerovnice | 11 с.: Ötzi и радиоуглерод, 3 блока (уравнения; частное, замена, логарифмирование; неравенства), pH-пауза, Najdi chybu, тактика, úlohy 1–16 (vlastní) + 17–20 реальные (FS 2026, FIT 2020, FIT 2023, MÚVS 2025/26) | 7 с.: правило 72, уравнения, неравенства и замена, «kolik let?», úlohy 1–10 (vlastní) + 11–12 реальные (VŠE vzor B, FMV) |
-| **14** Goniometrické funkce | 12 с.: долгота дня в Праге, радианы и окружность, графики и свойства, тождества, приведение, $2x$, пауза «камертон», история слова «синус», úlohy 1–16 (vlastní) + 17–20 реальные (FIT 2026, 2025, 2018; FEL vzor 01) | 7 с.: сезонные продажи, окружность и значения, графики, $H$ и период, одно тождество, úlohy 1–10 (vlastní) + 11–12 реальные (VŠE vzor B, úlohy 3 и 6) |
+| **14** Goniometrické funkce | 15 с.: **все формулы выводятся** из определения D (точка на единичной окружности), теоремы Пифагора и симметрий окружности — цепочка \V1–\V20 с доказательствами и картой выводов; таблица значений тоже выводится; один ключевой вывод $\cos(x-y)$ даёт формулы сложения и двойного угла. Долгота дня в Праге, пауза «камертон», история слова «синус», úlohy 1–16 (vlastní) + 17–20 реальные (FIT 2026, 2025, 2018; FEL vzor 01) | 10 с.: та же идея без формул сложения — D, \V1–\V10 с доказательствами и картой; сезонные продажи, úlohy 1–10 (vlastní) + 11–12 реальные (VŠE vzor B, úlohy 3 и 6) |
 
 В каждой лекции: Opakování прошлой темы, Objevné úlohy, Řešené příklady с вопросом «Почему?», Teď ty, Pozor, Najdi chybu, тактика, Shrnutí (карточка для сайта), Zkontroluj se, Slovníček (словарик для сайта), Klíč. В учительской версии дополнительно план урока по минутам и ключ к тестовым úlohám с коротким решением.
 
@@ -53,6 +53,7 @@ drafts/
 | Словарик | `\section{Slovníček}` + таблица `\toprule … \midrule … \bottomrule`, пары `cz & ru` | `cards.py: glossary_for` |
 | Задачи | `\begin{uloha}{Úloha N: …}`, варианты `\opts{A}{B}{C}{D}{E}`, `\optsT`, `\optsL`, `\optsF`, `tvrzeni` | `keys.py` (для ДЗ) |
 | Версия | `\pecnastav{CVUT\|VSE}{NN}` и затем `\pecnovyvzhled` | — |
+| Формула с выводом | `\begin{vzorec}{V2}{z D a Pythagorovy věty}` … `\end{vzorec}`, затем `\begin{dukaz}` … `\end{dukaz}`; ссылка `\V{2}`, знак «равно по формуле» `\rovnaV{2}` | — |
 | Студенческая версия | `\def\pecstudent{}` — блоки `ucitel` (план урока, ключ úloh) не печатаются | `gen.py: collect` берёт `*_student.pdf` |
 
 Если найдётся оригинальный `pec.sty`, лекции нужно будет пересобрать с ним и проверить: макросы те же, но вид может немного отличаться.
@@ -72,5 +73,5 @@ cd drafts
 pip install sympy
 python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/check_13.py   # 70 из 70
 python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/plug_13.py    # 48 из 48
-python3 drafts/14_Goniometricke_funkce/check_14.py               # 145 из 145
+python3 drafts/14_Goniometricke_funkce/check_14.py               # 185 из 185 (вкл. каждую формулу цепочки выводов)
 ```

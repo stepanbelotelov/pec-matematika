@@ -130,6 +130,23 @@
   title={#1},before skip=5pt plus 3pt,after skip=5pt plus 3pt}
 \newcommand\vlastni{\ {\mdseries\footnotesize\color{pecgrey}(vlastní úloha)}}
 
+% Číslovaný vzorec s původem: \begin{vzorec}{V2}{z D a Pythagorovy věty} … \end{vzorec}
+\newtcolorbox{vzorec}[2]{enhanced,colback=white,colframe=pecteal!50,boxrule=0.6pt,arc=1.5mm,
+  left=14mm,right=3mm,top=0.8mm,bottom=0.8mm,before skip=5pt plus 2pt,after skip=3pt plus 2pt,
+  overlay={\node[anchor=west,fill=pecteal,text=white,font=\sffamily\bfseries\scriptsize,rounded corners=1.2pt,inner sep=2.2pt]
+     at ([xshift=2.5mm]frame.west) {#1};},
+  after upper={\par\vspace{-1pt}{\raggedleft\sffamily\scriptsize\color{pecgrey}#2\par}}}
+\BeforeBeginEnvironment{vzorec}{\needspace{7\baselineskip}}
+% Odkaz na vzorec v textu: \V{2}; rovnítko s odkazem: \rovnaV{7}
+\newcommand\V[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}V#1}}
+\newcommand\rovnaV[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}V#1}}{=}}}
+\newcommand\rovnaD{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}D}}{=}}}
+% Důkaz
+\newtcolorbox{dukaz}[1][]{enhanced,breakable,colback=white,frame hidden,boxrule=0pt,arc=0pt,
+  borderline west={1.2pt}{0pt}{pecteal!50},left=3mm,right=0mm,top=0.3mm,bottom=0.3mm,
+  before skip=1pt,after skip=6pt plus 2pt,fontupper=\small,
+  before upper={{\sffamily\bfseries\color{pecteal}Důkaz#1.}\ },after upper={\nobreak\hfill{\color{pecteal}$\blacksquare$}}}
+
 % Pro učitele (ve studentské verzi se vynechá)
 \ifdefined\pecstudent
   \NewEnviron{ucitel}[1][]{}

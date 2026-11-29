@@ -5,20 +5,20 @@
 
 \begin{document}
 
-\peczahlavi{Goniometrické funkce}{PROSINEC}{Радианы и единичная окружность, значения $\sin$, $\cos$, $\tg$, $\cotg$; графики, период, чётность; область определения и множество значений; основные тождества, формулы приведения и двойного угла}
+\peczahlavi{Goniometrické funkce}{PROSINEC}{Всё из одной окружности: определение, теорема Пифагора и симметрии — а из них, с доказательствами, значения, графики, период, формулы приведения, сложения и двойного угла}
 
 \begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (135 MINUT)]
 \small
 \begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
-7 мин & Na úvod: долгота дня в Праге & 30 мин & Blok II: графики, $H$, период, $D$ \\
-4 мин & Opakování 13 — без тетради & 25 мин & Blok III: тождества, приведение, $2x$ \\
-30 мин & Blok I: радианы, окружность, значения & 20 мин & Najdi chybu, тактика, úlohy 5–20 \\
-12 мин & Praxe I (úlohy 1–4) + история & 3 мин & Shrnutí, Zkontroluj se \\
-4 мин & Matematická pauza (ladička) & & \\
+5 мин & Na úvod: долгота дня в Праге & 8 мин & Praxe I (úlohy 1–4) \\
+4 мин & Opakování 13 — без тетради & 22 мин & Blok III: графики и свойства (\V{13}, \V{14}) + пауза \\
+18 мин & Blok I: D, \V1–\V5, пример 1 & 25 мин & Blok IV: \V{15} и следствия \V{16}–\V{20} \\
+28 мин & Blok II: симметрии, \V6–\V{12}, примеры 2–3 & 22 мин & Najdi chybu, тактика, úlohy 5–20, Shrnutí \\
 \end{tabularx}
 \smallskip
-Главное за урок: \textbf{единичная окружность} — из неё значения, знаки, графики и формулы приведения. Таблицу значений ученики должны воспроизводить без шпаргалки к концу Bloku I. Если не успеваете — úlohy 13–16 переходят в начало лекции 15.
+Главная идея урока: \textbf{ни одной формулы без вывода}. Каждую формулу \V{…} выводит у доски ученик (по цепочке «из чего следует»), учитель только задаёт вопрос «откуда?». Доказательства \V{15} и таблицы \V{12} разберите полностью — остальное ученики должны вывести сами за 1–2 минуты. В конце урока каждый рисует карту вывода по памяти. Если не успеваете — úlohy 13–16 переходят в начало лекции 15.
 \end{ucitel}
+
 
 \begin{tabbox}{NA ÚVOD: JAK DLOUHÝ JE DEN V PRAZE?}
 \begin{minipage}[t]{0.55\linewidth}
@@ -68,7 +68,13 @@ d) Kolik řešení má rovnice $\log^2x=\log x$?
 
 {\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — похожая задача сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Řešené příklady, Teď ty и úlohy 1–16 — vlastní úlohy; úlohy 17–20 — из настоящих тестов ČVUT.\par}
 
-\section{Blok I: Radiány a jednotková kružnice}
+\begin{tabbox}[pecblue]{JAK JE LEKCE POSTAVENÁ: VŠECHNO Z JEDNÉ KRUŽNICE}
+Сегодня \textbf{ни одной формулы «на веру»}. Мы принимаем только определение \textbf{D} (точка на единичной окружности), теорему Пифагора и то, что окружность симметрична. Всё остальное — формулы \V1–\V{20} — \textbf{выводим} одну из другой. У каждой формулы справа написано, из чего она следует, а знак $\rovnaV{7}$ означает «равно по формуле \V7». Карта всех выводов — в разделе Shrnutí.
+
+Зачем: на экзамене формулу можно забыть, но её можно \textbf{восстановить за полминуты}, если помнишь, откуда она берётся.
+\end{tabbox}
+
+\section{Blok I: Definice a Pythagorova věta}
 
 \begin{objevna}{A}{Úhel jako délka oblouku}
 Kružnice o poloměru $1$ má obvod $2\pi$. Úhel změříme délkou oblouku, který vytíná na této kružnici (\cz{oblouková míra}, jednotka \cz{radián}).\\
@@ -76,15 +82,17 @@ a) Kolik radiánů je $360^\circ$? $180^\circ$? $90^\circ$? $60^\circ$? $45^\cir
 b) Kolik stupňů je $1$ radián? Je to víc, nebo méně než $60^\circ$?
 \end{objevna}
 
-\nadpis{Определение}
+\begin{vzorec}{V1}{z toho, že plný úhel $360^\circ$ odpovídá celé kružnici délky $2\pi$}
+$360^\circ=2\pi$ рад \ $\Rightarrow$ \ $180^\circ=\pi$ рад, \qquad $\alpha^\circ=\dfrac{\pi\alpha}{180}$ рад, \qquad $x$ рад $=\Bigl(\dfrac{180x}{\pi}\Bigr)^\circ$.
+\end{vzorec}
+
+\nadpis{Определение D — единственное, что мы принимаем}
 \begin{minipage}[t]{0.57\linewidth}
-\begin{metoda}
-$180^\circ=\pi$ рад, \quad $\alpha^\circ=\dfrac{\pi\alpha}{180}$ рад, \quad $x\text{ рад}=\Bigl(\dfrac{180x}{\pi}\Bigr)^\circ$.
-\end{metoda}
-Отложим от точки $[1;0]$ на \cz{jednotkové kružnici} дугу длины $x$ (против часовой стрелки при $x>0$, по часовой при $x<0$). Получим точку $P_x$. По определению
-\[ \cos x=\text{1-я координата } P_x,\qquad \sin x=\text{2-я координата } P_x, \]
-\[ \tg x=\frac{\sin x}{\cos x}\ (\cos x\ne0),\qquad \cotg x=\frac{\cos x}{\sin x}\ (\sin x\ne0). \]
-Сразу из определения: $-1\le\sin x\le1$, $-1\le\cos x\le1$ и $\sin^2x+\cos^2x=1$ (теорема Пифагора). Через полный оборот точка возвращается: $\sin(x+2\pi)=\sin x$, $\cos(x+2\pi)=\cos x$.
+Отложим от точки $[1;0]$ на \cz{jednotkové kružnici} дугу длины $x$ (против часовой стрелки при $x>0$, по часовой при $x<0$). Получим точку $P_x$.
+\begin{vzorec}{D}{definice}
+$P_x=[\cos x;\ \sin x]$,\qquad $\tg x=\dfrac{\sin x}{\cos x}$\ ($\cos x\ne0$),\qquad $\cotg x=\dfrac{\cos x}{\sin x}$\ ($\sin x\ne0$).
+\end{vzorec}
+Знаки по четвертям видны прямо из D: $\sin>0$ там, где точка выше оси $x$ (I, II), $\cos>0$ — правее оси $y$ (I, IV); $\tg$ и $\cotg$ положительны, когда знаки $\sin$ и $\cos$ совпадают (I, III).
 \end{minipage}\hfill
 \begin{minipage}[t]{0.4\linewidth}\vspace{0pt}
 \begin{tikzpicture}[scale=2.05,font=\scriptsize]
@@ -95,23 +103,157 @@ $180^\circ=\pi$ рад, \quad $\alpha^\circ=\dfrac{\pi\alpha}{180}$ рад, \qua
 \draw[pecdark] (0,0) -- (50:1);
 \draw[pecblue,very thick] (0,0) -- ({cos(50)},0);
 \draw[pecred,very thick] ({cos(50)},0) -- ({cos(50)},{sin(50)});
+\draw[pecgrey] ({cos(50)-0.08},0) |- ({cos(50)},0.08);
 \fill (50:1) circle (0.8pt) node[above right] {$P_x=[\cos x;\sin x]$};
 \node[pecblue,below] at ({cos(50)/2},0) {$\cos x$};
 \node[pecred,left] at ({cos(50)},{sin(50)/2}) {$\sin x$};
 \node[pecteal] at (25:1.12) {$x$};
+\node[pecdark,above left] at (50:0.55) {$1$};
 \node[pecgrey] at (0.55,-0.55) {IV};
 \node[pecgrey] at (-0.55,-0.55) {III};
 \node[pecgrey] at (-0.55,0.55) {II};
-\node[pecgrey] at (0.2,0.8) {I};
+\node[pecgrey] at (0.25,0.85) {I};
 \node[below left] at (0,0) {$0$};
-\node[below right] at (1,0) {$1$};
-\end{tikzpicture}\\[-2pt]
-{\raggedright\scriptsize\color{pecgrey}Знаки по четвертям: $\sin>0$ в I и II, $\cos>0$ в I и IV, $\tg,\cotg>0$ в I и III.\par}
+\end{tikzpicture}
 \end{minipage}
 
-\nadpis{Таблица значений (учим наизусть)}
+\nadpis{Первые следствия}
+\begin{vzorec}{V2}{z D a Pythagorovy věty}
+$\sin^2x+\cos^2x=1$
+\end{vzorec}
+\begin{dukaz}
+Треугольник с вершинами $O$, $[\cos x;0]$, $P_x$ прямоугольный, его катеты $|\cos x|$ и $|\sin x|$, гипотенуза — радиус $1$. По Пифагору $|\cos x|^2+|\sin x|^2=1$, а модули при возведении в квадрат исчезают. (Если $P_x$ лежит на оси, треугольник вырожден, но равенство очевидно: $0^2+1^2=1$.)
+\end{dukaz}
+
+\begin{vzorec}{V3}{z V2}
+$-1\le\sin x\le1,\qquad -1\le\cos x\le1$
+\end{vzorec}
+\begin{dukaz}
+Из \V2: $\sin^2x=1-\cos^2x\le1$, значит $|\sin x|\le1$. Для $\cos$ так же.
+\end{dukaz}
+
+\begin{vzorec}{V4}{z D}
+$\tg x\cdot\cotg x=1$ \qquad (pro $\sin x\ne0$, $\cos x\ne0$)
+\end{vzorec}
+\begin{dukaz}
+$\tg x\cdot\cotg x\rovnaD\dfrac{\sin x}{\cos x}\cdot\dfrac{\cos x}{\sin x}=1$ — прямо по D.
+\end{dukaz}
+
+\begin{vzorec}{V5}{z V2 a D}
+$1+\tg^2x=\dfrac1{\cos^2x}$ \qquad (pro $\cos x\ne0$)
+\end{vzorec}
+\begin{dukaz}
+Разделим \V2 на $\cos^2x$: $\dfrac{\sin^2x}{\cos^2x}+1=\dfrac1{\cos^2x}$, а $\dfrac{\sin^2x}{\cos^2x}\rovnaD\tg^2x$ по D.
+\end{dukaz}
+
+\begin{priklad}{1}{z jedné hodnoty ostatní}
+$\sin x=-\frac45$, \ $x\in\left(\pi;\frac{3\pi}2\right)$ — III четверть, там $\cos x<0$ (знаки — из D).\\
+$\cos^2x\rovnaV2 1-\frac{16}{25}=\frac9{25}$ $\Rightarrow$ $\cos x=-\frac35$; \quad $\tg x\rovnaD\dfrac{-4/5}{-3/5}=\frac43$; \quad $\cotg x\rovnaV4\frac1{\tg x}=\frac34$.
+\proc{почему $\tg x>0$, хотя и $\sin x$, и $\cos x$ отрицательны?}
+\end{priklad}
+
+\begin{tedty}{1}
+a) $\cos x=-\frac45$, $x\in\left(\frac\pi2;\pi\right)$. Určete $\sin x$, $\tg x$, $\cotg x$.\\
+b) $\tg x=-\frac5{12}$, $x\in\left(\frac{3\pi}2;2\pi\right)$. Určete $\cos x$ (pomocí \V5), $\sin x$, $\cotg x$.\\
+c) \textbf{Dokažte sami:} $1+\cotg^2x=\dfrac1{\sin^2x}$ (pro $\sin x\ne0$). Ze kterého vzorce vyjdete?
+\end{tedty}
+
+\section{Blok II: Souměrnosti kružnice: vzorce a tabulka hodnot}
+
+\begin{objevna}{B}{Zrcadlo a otočení}
+Nakreslete bod $P_x$ pro nějaké $x$ z I. kvadrantu. Kde leží $P_{-x}$? Kde leží $P_{x+\pi}$? Co z toho plyne pro souřadnice, tedy pro $\sin$ a $\cos$?
+\end{objevna}
+
+\nadpis{Четыре факта об окружности}
 \begin{center}
-\renewcommand\arraystretch{1.45}
+\begin{tikzpicture}[scale=1.05,font=\scriptsize]
+\foreach \cx/\ttl in {0/{S1: plný oběh},3.6/{S2: zrcadlo v ose $x$},7.2/{S3: otočení o $\pi$},10.8/{S4: zrcadlo v ose $y=x$}} {
+  \begin{scope}[shift={(\cx,0)}]
+  \draw[pecgrey!70] (-1.25,0) -- (1.25,0); \draw[pecgrey!70] (0,-1.25) -- (0,1.25);
+  \draw[pecgrey] (0,0) circle (1);
+  \node[font=\scriptsize\sffamily\bfseries,pecdark] at (0,1.5) {\ttl};
+  \end{scope}}
+% S1
+\draw[pecteal,thick] (1,0) arc (0:35:1); \fill (35:1) circle (1.2pt) node[right] {$P_x=P_{x+2\pi}$};
+\draw[pecblue,->,>=Stealth] (35:0.55) arc (35:390:0.55) node[pos=0.55,left] {$2\pi$};
+% S2
+\begin{scope}[shift={(3.6,0)}]
+\draw[pecteal,thick] (1,0) arc (0:35:1); \draw[pecred,thick] (1,0) arc (0:-35:1);
+\fill (35:1) circle (1.2pt) node[right] {$P_x$}; \fill (-35:1) circle (1.2pt) node[right] {$P_{-x}$};
+\draw[dashed,pecgrey] (35:1) -- (-35:1);
+\end{scope}
+% S3
+\begin{scope}[shift={(7.2,0)}]
+\fill (35:1) circle (1.2pt) node[right] {$P_x$}; \fill (215:1) circle (1.2pt) node[left] {$P_{x+\pi}$};
+\draw[dashed,pecgrey] (35:1) -- (215:1); \fill[pecdark] (0,0) circle (0.8pt);
+\draw[pecred,thick] (35:1) arc (35:215:1);
+\end{scope}
+% S4
+\begin{scope}[shift={(10.8,0)}]
+\draw[pecamber,dashed] (-1.1,-1.1) node[below left,inner sep=1pt] {$y=x$} -- (1.1,1.1);
+\fill (25:1) circle (1.2pt) node[right] {$P_x$}; \fill (65:1) circle (1.2pt) node[left,xshift=-1pt] {$P_{\frac\pi2-x}$};
+\draw[pecteal,thick] (1,0) arc (0:25:1); \draw[pecred,thick] (0,1) arc (90:65:1);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small \textbf{S1:} через полный оборот $2\pi$ точка возвращается. \textbf{S2:} дуги длины $x$ вверх и вниз от $[1;0]$ — зеркальные относительно оси $x$. \textbf{S3:} полоборота (дуга $\pi$) переводит точку в диаметрально противоположную. \textbf{S4:} симметрия относительно прямой $y=x$ меняет местами $[1;0]$ и $[0;1]$; точка $P_{\frac\pi2-x}$ лежит на дуге $x$ \emph{от} $[0;1]$ — значит, она зеркальна к $P_x$. При этих симметриях длины дуг сохраняются — поэтому всё это верно для любого $x$.\par}
+
+\begin{vzorec}{V6}{z D a S1}
+$\sin(x+2\pi)=\sin x,\qquad \cos(x+2\pi)=\cos x$
+\end{vzorec}
+\begin{vzorec}{V7}{z D a S2: zrcadlo mění znaménko jen druhé souřadnice}
+$\sin(-x)=-\sin x,\qquad \cos(-x)=\cos x,\qquad \tg(-x)=-\tg x$
+\end{vzorec}
+\begin{vzorec}{V8}{z D a S3: středová souměrnost mění znaménka obou souřadnic}
+$\sin(x+\pi)=-\sin x,\qquad \cos(x+\pi)=-\cos x,\qquad \tg(x+\pi)=\tg x$
+\end{vzorec}
+\begin{dukaz}[ pro $\tg$ ve V7 a V8]
+$\tg(-x)\rovnaD\dfrac{\sin(-x)}{\cos(-x)}\rovnaV7\dfrac{-\sin x}{\cos x}=-\tg x$; \qquad $\tg(x+\pi)\rovnaD\dfrac{\sin(x+\pi)}{\cos(x+\pi)}\rovnaV8\dfrac{-\sin x}{-\cos x}=\tg x$.
+\end{dukaz}
+\begin{vzorec}{V9}{z D a S4: zrcadlo v ose $y=x$ prohodí souřadnice}
+$\sin\Bigl(\dfrac\pi2-x\Bigr)=\cos x,\qquad \cos\Bigl(\dfrac\pi2-x\Bigr)=\sin x$
+\end{vzorec}
+
+\nadpis{Новые формулы уже без рисунков — только из доказанных}
+\begin{vzorec}{V10}{z V8 a V7}
+$\sin(\pi-x)=\sin x,\qquad \cos(\pi-x)=-\cos x$
+\end{vzorec}
+\begin{dukaz}
+$\pi-x=(-x)+\pi$, поэтому $\sin(\pi-x)\rovnaV8-\sin(-x)\rovnaV7\sin x$ и $\cos(\pi-x)\rovnaV8-\cos(-x)\rovnaV7-\cos x$.
+\end{dukaz}
+\begin{vzorec}{V11}{z V9 a V7}
+$\sin\Bigl(\dfrac\pi2+x\Bigr)=\cos x,\qquad \cos\Bigl(\dfrac\pi2+x\Bigr)=-\sin x$
+\end{vzorec}
+\begin{dukaz}
+$\frac\pi2+x=\frac\pi2-(-x)$: \ $\sin\bigl(\frac\pi2+x\bigr)\rovnaV9\cos(-x)\rovnaV7\cos x$, \ $\cos\bigl(\frac\pi2+x\bigr)\rovnaV9\sin(-x)\rovnaV7-\sin x$.
+\end{dukaz}
+
+\nadpis{Таблица значений — тоже выводится}
+\begin{minipage}[t]{0.63\linewidth}
+\textbf{$x=0$ и $x=\frac\pi2$:} $P_0=[1;0]$, $P_{\pi/2}=[0;1]$ (четверть окружности).\\[2pt]
+\textbf{$x=\frac\pi4$:} точка лежит на прямой $y=x$ (S4 переводит её в себя), значит $\sin\frac\pi4=\cos\frac\pi4$. По \V2: $2\sin^2\frac\pi4=1$, $\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}2$ (I четверть, $+$).\\[2pt]
+\textbf{$x=\frac\pi6$:} точки $P_{\pi/6}$ и $P_{-\pi/6}$ симметричны (S2), дуга между ними $\frac\pi3$, т.\,е. угол $60^\circ$. Треугольник $O\,P_{\pi/6}\,P_{-\pi/6}$ равнобедренный с углом $60^\circ$ — значит, равносторонний: хорда равна $1$. Но хорда равна $2\sin\frac\pi6$. Итак, $\sin\frac\pi6=\frac12$, а $\cos\frac\pi6\rovnaV2\sqrt{1-\frac14}=\frac{\sqrt3}2$.\\[2pt]
+\textbf{$x=\frac\pi3$:} $\frac\pi3=\frac\pi2-\frac\pi6$, поэтому $\sin\frac\pi3\rovnaV9\cos\frac\pi6=\frac{\sqrt3}2$, \ $\cos\frac\pi3\rovnaV9\sin\frac\pi6=\frac12$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=1.9,font=\scriptsize]
+\draw[pecgrey!70] (-0.3,0) -- (1.2,0); \draw[pecgrey!70] (0,-0.75) -- (0,1.1);
+\draw[pecgrey] (-30:1) arc (-30:80:1);
+\draw[pecamber,dashed] (0,0) -- (1.0,1.0) node[above,inner sep=1pt] {$y=x$};
+\fill[pecblue!10] (0,0) -- (30:1) -- (-30:1) -- cycle;
+\draw[pecblue,thick] (0,0) -- (30:1) -- (-30:1) -- cycle;
+\fill (30:1) circle (0.9pt) node[right] {$P_{\pi/6}$};
+\fill (-30:1) circle (0.9pt) node[right] {$P_{-\pi/6}$};
+\fill (45:1) circle (0.9pt) node[above right] {$P_{\pi/4}$};
+\node[pecblue] at (0.5,0) [above,xshift=-2pt] {\tiny $60^\circ$};
+\node[pecred,right] at ({cos(30)},0.25) {$\sin\frac\pi6$};
+\draw[pecred,thick] ({cos(30)},0) -- (30:1);
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}равносторонний треугольник: хорда $=1=2\sin\frac\pi6$\par}
+\end{minipage}
+
+\begin{vzorec}{V12}{z V2, S2, S4 a V9 — viz výše}
+\renewcommand\arraystretch{1.35}
 \begin{tabular}{l|ccccc}
 $x$ & $0$ & $\frac\pi6$ \ ($30^\circ$) & $\frac\pi4$ \ ($45^\circ$) & $\frac\pi3$ \ ($60^\circ$) & $\frac\pi2$ \ ($90^\circ$)\\ \hline
 $\sin x$ & $0$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & $1$\\
@@ -119,32 +261,32 @@ $\cos x$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$\\
 $\tg x$ & $0$ & $\frac{\sqrt3}3$ & $1$ & $\sqrt3$ & —\\
 $\cotg x$ & — & $\sqrt3$ & $1$ & $\frac{\sqrt3}3$ & $0$\\
 \end{tabular}
-\end{center}
-{\small Подсказка: $\sin$ в строке — это $\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2$; $\cos$ — то же самое справа налево.\par}
+\end{vzorec}
 
-\nadpis{Любой угол $\to$ угол из первой четверти}
-1) Убрать полные обороты: вычесть $2k\pi$ (для $\tg$, $\cotg$ хватит $k\pi$). 2) По рисунку определить четверть — это \textbf{знак}. 3) Найти «опорный» угол до оси $x$ — это \textbf{величина}. Например, $\frac{5\pi}6$ лежит во II четверти, до $\pi$ ему не хватает $\frac\pi6$: $\sin\frac{5\pi}6=+\sin\frac\pi6=\frac12$, $\cos\frac{5\pi}6=-\cos\frac\pi6=-\frac{\sqrt3}2$.
+\nadpis{Любой угол $\to$ угол из таблицы}
+Это не новое правило, а применение \V6–\V{10}: убрать полные обороты (\V6; для $\tg$, $\cotg$ хватит $\pi$ по \V8), минус — по \V7, а угол $\pi\pm\alpha$ — по \V8 и \V{10}. Например, $\frac{5\pi}6=\pi-\frac\pi6$: \ $\sin\frac{5\pi}6\rovnaV{10}\sin\frac\pi6=\frac12$, \ $\cos\frac{5\pi}6\rovnaV{10}-\cos\frac\pi6=-\frac{\sqrt3}2$.
 
-\begin{priklad}{1}{převod a hodnoty}
-Převod: $150^\circ=\frac{150\pi}{180}=\frac{5\pi}6$; \ $\frac{3\pi}4=135^\circ$; \ $-\frac\pi3=-60^\circ$; \ $\frac{7\pi}6=210^\circ$.\\
-Hodnoty: $\sin\frac{5\pi}6=\frac12$ (II, $\sin>0$); \ $\cos\frac{3\pi}4=-\frac{\sqrt2}2$ (II, $\cos<0$); \ $\tg\left(-\frac\pi3\right)=-\sqrt3$ (IV); \ $\cos\frac{7\pi}6=-\frac{\sqrt3}2$ (III).
-\proc{почему у угла $-\frac\pi3$ и у угла $\frac{5\pi}3$ одинаковые $\sin$ и $\cos$?}
+\begin{priklad}{2}{převod a hodnoty}
+Převod (\V1): $150^\circ=\frac{150\pi}{180}=\frac{5\pi}6$; \ $\frac{3\pi}4=135^\circ$; \ $-\frac\pi3=-60^\circ$; \ $\frac{7\pi}6=210^\circ$.\\
+Hodnoty: $\cos\frac{3\pi}4=\cos\bigl(\pi-\frac\pi4\bigr)\rovnaV{10}-\frac{\sqrt2}2$; \ $\tg\bigl(-\frac\pi3\bigr)\rovnaV7-\tg\frac\pi3=-\sqrt3$; \ $\cos\frac{7\pi}6=\cos\bigl(\frac\pi6+\pi\bigr)\rovnaV8-\cos\frac\pi6=-\frac{\sqrt3}2$.
+\proc{почему у угла $-\frac\pi3$ и у угла $\frac{5\pi}3$ одинаковые $\sin$ и $\cos$? Какая формула это доказывает?}
 \end{priklad}
 
-\begin{tedty}{1}
+\begin{tedty}{2}
 a) Převeďte: $120^\circ$ a $225^\circ$ na radiány, $\frac{5\pi}3$ na stupně.\\
-b) Určete: $\sin\frac{2\pi}3$; \ $\cos\frac{5\pi}4$; \ $\tg\frac{3\pi}4$; \ $\cotg\frac\pi6$; \ $\sin\frac{3\pi}2$; \ $\cos\left(-\frac\pi3\right)$.
+b) Určete a u každého kroku napište číslo vzorce: $\sin\frac{2\pi}3$; \ $\cos\frac{5\pi}4$; \ $\tg\frac{3\pi}4$; \ $\cotg\frac\pi6$; \ $\sin\frac{3\pi}2$; \ $\cos\left(-\frac\pi3\right)$.\\
+c) \textbf{Dokažte sami:} $\tg(\pi-x)=-\tg x$ \ a \ $\cotg\bigl(\frac\pi2-x\bigr)=\tg x$.
 \end{tedty}
 
-\begin{priklad}{2}{velké úhly — perioda}
-a) $\sin\frac{19\pi}6=\sin\left(\frac{19\pi}6-2\pi\right)=\sin\frac{7\pi}6=-\frac12$ \ (III).\\
-b) $\cos\left(-\frac{8\pi}3\right)=\cos\left(-\frac{8\pi}3+4\pi\right)=\cos\frac{4\pi}3=-\frac12$ \ (III).\\
-c) $\tg\frac{13\pi}4=\tg\left(\frac{13\pi}4-3\pi\right)=\tg\frac\pi4=1$ \ (у $\tg$ период $\pi$).\\
+\begin{priklad}{3}{velké úhly}
+a) $\sin\frac{19\pi}6\rovnaV6\sin\frac{7\pi}6=\sin\bigl(\frac\pi6+\pi\bigr)\rovnaV8-\sin\frac\pi6=-\frac12$.\\
+b) $\cos\bigl(-\frac{8\pi}3\bigr)\rovnaV7\cos\frac{8\pi}3\rovnaV6\cos\frac{2\pi}3\rovnaV{10}-\cos\frac\pi3=-\frac12$.\\
+c) $\tg\frac{13\pi}4=\tg\bigl(\frac\pi4+3\pi\bigr)\rovnaV8\tg\frac\pi4=1$ \ (\V8 трижды).\\
 d) Proto $\sin\frac{19\pi}6-\cos\left(-\frac{8\pi}3\right)=-\frac12-\left(-\frac12\right)=0$.
 \proc{почему для $\tg$ можно вычитать $3\pi$, а для $\sin$ — только чётное число $\pi$?}
 \end{priklad}
 
-\begin{tedty}{2}
+\begin{tedty}{3}
 Určete: a) $\sin\frac{25\pi}6$;\quad b) $\cos\frac{13\pi}3$;\quad c) $\tg\left(-\frac{7\pi}4\right)$;\quad d) $\cotg\frac{11\pi}6$.
 \end{tedty}
 
@@ -152,16 +294,16 @@ Určete: a) $\sin\frac{25\pi}6$;\quad b) $\cos\frac{13\pi}3$;\quad c) $\tg\left(
 \begin{itemize}[label={\color{pecred}\textbullet}]
 \item Калькулятор в режиме DEG считает $\sin\pi=\sin3,14^\circ\approx0,055$. На экзамене всё в \textbf{радианах}.
 \item Знак берём по четверти \textbf{исходного} угла: $\cos\frac{2\pi}3=-\frac12$, а не $\frac12$.
-\item $\sin2x\ne2\sin x$ и $\sin(x+y)\ne\sin x+\sin y$: $\sin\frac\pi3=\frac{\sqrt3}2$, а $2\sin\frac\pi6=1$.
-\item Период $\tg$ и $\cotg$ — $\pi$, а не $2\pi$. Период $\sin(bx)$ — $\frac{2\pi}{|b|}$, а не $2\pi|b|$.
+\item $\sin2x\ne2\sin x$ и $\sin(x+y)\ne\sin x+\sin y$: $\sin\frac\pi3=\frac{\sqrt3}2$, а $2\sin\frac\pi6=1$. Правильная формула — \V{17}.
+\item Период $\tg$ и $\cotg$ — $\pi$ (\V8), а не $2\pi$. Период $\sin(bx)$ — $\frac{2\pi}{|b|}$, а не $2\pi|b|$ (\V{14}).
 \item $\sin^2x$ — это $(\sin x)^2$, а $\sin x^2$ — синус от $x^2$.
 \end{itemize}
 \end{tabbox}
 
 \begin{tabbox}{Z HISTORIE: JAK SE Z TĚTIVY STALA „ZÁTOKA“}
-Индийские астрономы V века (Ариабхата) считали не углы, а половины хорд — и называли их «джива», тетива лука. Арабские переводчики записали слово как «джиба», а позже его прочитали как «джайб» — «пазуха, залив». В XII веке Герард Кремонский перевёл «залив» на латынь — \textbf{sinus}. Так «тетива» стала «заливом». \cz{Cosinus} — это \cz{complementi sinus}, синус дополнительного угла: $\cos x=\sin\left(\frac\pi2-x\right)$. А слово «радиан» появилось только в 1873 году в экзаменационных билетах Джеймса Томсона (брата лорда Кельвина) в Белфасте.
+Индийские астрономы V века (Ариабхата) считали не углы, а половины хорд — и называли их «джива», тетива лука. Мы сделали то же самое, когда выводили $\sin\frac\pi6$ через хорду! Арабские переводчики записали слово как «джиба», а позже его прочитали как «джайб» — «пазуха, залив». В XII веке Герард Кремонский перевёл «залив» на латынь — \textbf{sinus}. \cz{Cosinus} — это \cz{complementi sinus}, синус дополнительного угла: ровно наша формула \V9, $\cos x=\sin\left(\frac\pi2-x\right)$. А слово «радиан» появилось только в 1873 году в экзаменационных билетах Джеймса Томсона (брата лорда Кельвина) в Белфасте.
 
-\textbf{Вопросы классу:} 1) Проверьте $\cos x=\sin\left(\frac\pi2-x\right)$ для $x=\frac\pi6$. 2) Сколько градусов в одном радиане (с точностью до десятых)? 3) Почему на окружности радиуса 1 длина дуги в радианах — это просто величина угла?
+\textbf{Вопросы классу:} 1) Проверьте \V9 для $x=\frac\pi6$ по таблице. 2) Сколько градусов в одном радиане (с точностью до десятых)? 3) Почему хорда, стягивающая дугу $2x$, равна $2\sin x$?
 \end{tabbox}
 
 \section{Praxe I: hodnoty goniometrických funkcí}
@@ -186,13 +328,12 @@ Hodnota $\tg\left(-\frac{2\pi}3\right)$ je
 \opts{$-\sqrt3$}{$\sqrt3$}{$-\frac{\sqrt3}3$}{$\frac{\sqrt3}3$}{není definována}
 \end{uloha}
 
-\section{Blok II: Grafy a vlastnosti}
+\section{Blok III: Grafy a vlastnosti — také odvozené}
 
-\begin{objevna}{B}{Graf z kružnice}
-Pomocí tabulky a znamének v kvadrantech zakreslete body $[x;\sin x]$ pro $x=0,\frac\pi6,\frac\pi2,\frac{5\pi}6,\pi,\frac{7\pi}6,\frac{3\pi}2,\frac{11\pi}6,2\pi$ a spojte je. Jak bude graf pokračovat pro $x>2\pi$ a pro $x<0$? Kde graf protne osu $x$?
+\begin{objevna}{C}{Graf z kružnice}
+Pomocí tabulky \V{12} a vzorců \V{10}, \V8 zakreslete body $[x;\sin x]$ pro $x=0,\frac\pi6,\frac\pi2,\frac{5\pi}6,\pi,\frac{7\pi}6,\frac{3\pi}2,\frac{11\pi}6,2\pi$ a spojte je. Jak bude graf pokračovat pro $x>2\pi$ a pro $x<0$ (\V6)?
 \end{objevna}
 
-\nadpis{Графики}
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[width=\linewidth,height=4.3cm,axis lines=middle,xmin=-3.8,xmax=7.4,ymin=-1.45,ymax=1.5,
@@ -202,6 +343,7 @@ Pomocí tabulky a znamének v kvadrantech zakreslete body $[x;\sin x]$ pro $x=0,
 \addplot[pecblue,thick,domain=-3.8:7.4,samples=200]{cos(deg(x))};
 \node[pecred,font=\scriptsize,above] at (axis cs:2.3,1.0) {$y=\sin x$};
 \node[pecblue,font=\scriptsize,above] at (axis cs:6.9,1.0) {$y=\cos x$};
+\draw[pecgrey,-{Stealth[length=4pt]}] (axis cs:1.5708,1.25) -- node[above,font=\tiny]{$\frac\pi2$} (axis cs:0,1.25);
 \end{axis}
 \end{tikzpicture}
 
@@ -227,50 +369,58 @@ Pomocí tabulky a znamének v kvadrantech zakreslete body $[x;\sin x]$ pro $x=0,
 \end{axis}
 \end{tikzpicture}
 \end{center}
+{\small Почему графики $\sin$ и $\cos$ одинаковые, только сдвинуты на $\frac\pi2$? Это \V{11}: $\cos x=\sin\bigl(x+\frac\pi2\bigr)$ — график косинуса есть график синуса, сдвинутый влево на $\frac\pi2$.\par}
 
-\nadpis{Свойства}
+\nadpis{Свойства — и откуда каждое}
 {\small
 \renewcommand\arraystretch{1.3}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash\color{pecteal}\sffamily\footnotesize}p{3.4cm}@{}}
 \toprule
- & $\sin x$ & $\cos x$ & $\tg x$ & $\cotg x$\\
+ & $\sin x$ & $\cos x$ & $\tg x$ & $\cotg x$ & \textcolor{pecgrey}{odkud}\\
 \midrule
-$D(f)$ & $\R$ & $\R$ & $x\ne\frac\pi2+k\pi$ & $x\ne k\pi$\\
-$H(f)$ & $\langle-1;1\rangle$ & $\langle-1;1\rangle$ & $\R$ & $\R$\\
-период & $2\pi$ & $2\pi$ & $\pi$ & $\pi$\\
-чётность & нечётная & \textbf{чётная} & нечётная & нечётная\\
-нули & $k\pi$ & $\frac\pi2+k\pi$ & $k\pi$ & $\frac\pi2+k\pi$\\
+$D(f)$ & $\R$ & $\R$ & $x\ne\frac\pi2+k\pi$ & $x\ne k\pi$ & D: делить на $0$ нельзя\\
+$H(f)$ & $\langle-1;1\rangle$ & $\langle-1;1\rangle$ & $\R$ & $\R$ & V3; $P_x$ обходит всю окружность\\
+период & $2\pi$ & $2\pi$ & $\pi$ & $\pi$ & V6, V8\\
+чётность & нечётная & \textbf{чётная} & нечётная & нечётная & V7\\
+нули & $k\pi$ & $\frac\pi2+k\pi$ & $k\pi$ & $\frac\pi2+k\pi$ & $P_x$ на оси\\
 \bottomrule
 \end{tabularx}\par}
 \smallskip
-Здесь и дальше $k\in\mathbb Z$. Чётность: $\cos(-x)=\cos x$ (график симметричен относительно оси $y$), $\sin(-x)=-\sin x$, $\tg(-x)=-\tg x$.
+Здесь и дальше $k\in\mathbb Z$. $\cos x=0$, когда $P_x$ на оси $y$: $x=\frac\pi2$ или $x=\frac{3\pi}2=\frac\pi2+\pi$, а дальше через каждые $\pi$.
 
-\begin{metoda}
-\textbf{Преобразования графика.} \ $f(x)=a\sin(bx+c)+d$ \ (так же для $\cos$):
-\[ H(f)=\bigl\langle d-|a|;\ d+|a|\bigr\rangle,\qquad p=\frac{2\pi}{|b|}. \]
-Сдвиг $c$ и сжатие $b$ на $H$ не влияют (если $x$ пробегает все $\R$). Для $a\tg(bx+c)+d$ и $a\cotg(bx+c)+d$: \ $H=\R$, \ $p=\dfrac{\pi}{|b|}$.
-\end{metoda}
+\begin{vzorec}{V13}{z V3: když $x$ probíhá $\R$, $bx+c$ probíhá také celé $\R$}
+$f(x)=a\sin(bx+c)+d$ \ (i pro $\cos$): \qquad $H(f)=\bigl\langle d-|a|;\ d+|a|\bigr\rangle$
+\end{vzorec}
+\begin{dukaz}
+При $b\ne0$ аргумент $t=bx+c$ принимает все действительные значения, поэтому $\sin t$ принимает все значения из $\langle-1;1\rangle$ (\V3, и точка $P_t$ обходит всю окружность). Умножение на $a$ даёт $\langle-|a|;|a|\rangle$ (знак $a$ лишь переворачивает промежуток), прибавление $d$ сдвигает его.
+\end{dukaz}
+\begin{vzorec}{V14}{z V6 (pro $\tg$, $\cotg$ z V8)}
+$p\bigl(a\sin(bx+c)+d\bigr)=\dfrac{2\pi}{|b|},\qquad p\bigl(a\tg(bx+c)+d\bigr)=\dfrac{\pi}{|b|}$
+\end{vzorec}
+\begin{dukaz}
+Сдвиг $x\mapsto x+p$ меняет аргумент на $bp$: $\sin\bigl(b(x+p)+c\bigr)=\sin\bigl((bx+c)+bp\bigr)$. По \V6 это снова $\sin(bx+c)$, если $bp=\pm2\pi$, т.\,е. $p=\frac{2\pi}{|b|}$ Меньшего периода нет: если $\sin(t+q)=\sin t$ для всех $t$, то при $t=\frac\pi2$ получаем $\sin\bigl(\frac\pi2+q\bigr)=1$, т.\,е. $P_{\pi/2+q}=[0;1]$, и $q$ кратно $2\pi$. Для $\tg$ то же с $\pi$ вместо $2\pi$: из $\tg q=\tg0=0$ следует $q=k\pi$.
+\end{dukaz}
 
-\begin{priklad}{3}{obor hodnot a perioda}
-a) $f(x)=3\sin2x-1$: \ $3\sin2x\in\langle-3;3\rangle$ $\Rightarrow$ $H=\langle-4;2\rangle$; \ $p=\frac{2\pi}2=\pi$.\\
-b) $g(x)=1-2\cos\frac x2$: \ $-2\cos\frac x2\in\langle-2;2\rangle$ $\Rightarrow$ $H=\langle-1;3\rangle$; \ $p=\frac{2\pi}{1/2}=4\pi$.\\
-c) $h(x)=\tg3x$: \ $p=\frac\pi3$; \ $D$: $3x\ne\frac\pi2+k\pi$ $\Rightarrow$ $x\ne\frac\pi6+\frac{k\pi}3$.
-\proc{почему в b) знак «минус» перед $2\cos$ не меняет множество значений?}
+\begin{priklad}{4}{obor hodnot a perioda}
+a) $f(x)=3\sin2x-1$: \ $H\rovnaV{13}\langle-1-3;\,-1+3\rangle=\langle-4;2\rangle$; \ $p\rovnaV{14}\frac{2\pi}2=\pi$.\\
+b) $g(x)=1-2\cos\frac x2$: \ $a=-2$, $|a|=2$: $H=\langle-1;3\rangle$; \ $p=\frac{2\pi}{1/2}=4\pi$.\\
+c) $h(x)=\tg3x$: \ $p\rovnaV{14}\frac\pi3$; \ $D$: $3x\ne\frac\pi2+k\pi$ $\Rightarrow$ $x\ne\frac\pi6+\frac{k\pi}3$.
+\proc{почему в b) знак «минус» перед $2\cos$ не меняет множество значений? Найдите это место в доказательстве \V{13}.}
 \end{priklad}
 
-\begin{tedty}{3}
+\begin{tedty}{4}
 Určete obor hodnot a nejmenší periodu: a) $y=4\cos3x+1$;\quad b) $y=-\sin\left(x-\frac\pi4\right)+2$.\\
-c) Periodu a definiční obor $y=\cotg\frac x2$.\quad d) ★ Nejmenší periodu $y=|\sin x|$.
+c) Periodu a definiční obor $y=\cotg\frac x2$.\quad d) {\sffamily★} Nejmenší periodu $y=|\sin x|$ (použijte \V8).
 \end{tedty}
 
-\begin{priklad}{4}{definiční obor}
+\begin{priklad}{5}{definiční obor}
 a) $y=\dfrac1{\cos x}$: \ $\cos x\ne0$ $\Rightarrow$ $x\ne\frac\pi2+k\pi$.\\
 b) $y=\sqrt{\sin x}$: \ $\sin x\ge0$ — верхняя половина окружности $\Rightarrow$ $D=\bigcup_{k\in\mathbb Z}\langle2k\pi;\ \pi+2k\pi\rangle$.\\
 c) $y=\tg x+\cotg x$: \ $\cos x\ne0$ и $\sin x\ne0$ $\Rightarrow$ $x\ne\frac{k\pi}2$.
 \proc{почему в b) в ответе $2k\pi$, а в a) — только $k\pi$?}
 \end{priklad}
 
-\begin{tedty}{4}
+\begin{tedty}{5}
 Určete definiční obor: a) $y=\dfrac1{1-\cos x}$;\quad b) $y=\log(\cos x)$;\quad c) $y=\dfrac{x}{\sin x}$.
 \end{tedty}
 
@@ -281,7 +431,7 @@ Určete definiční obor: a) $y=\dfrac1{1-\cos x}$;\quad b) $y=\log(\cos x)$;\qu
 Чистый синус звучит «стерильно», у скрипки и рояля к нему добавляются синусы с частотами $880$, $1320$, … Гц — поэтому одна и та же нота у них звучит по-разному.
 
 \textbf{Вопросы классу} (вдвоём, 3 минуты):\\
-1) Чему равен период колебания 440 Гц (в миллисекундах)?\\
+1) Чему равен период колебания 440 Гц (в миллисекундах)? (\V{14})\\
 2) А у ноты на октаву выше, 880 Гц?\\
 3) Аккорд «ля + ми» ($440$ и $660$ Гц): через сколько секунд картинка $\sin(2\pi\cdot440t)+\sin(2\pi\cdot660t)$ повторится?
 \end{minipage}\hfill
@@ -299,58 +449,92 @@ Určete definiční obor: a) $y=\dfrac1{1-\cos x}$;\quad b) $y=\log(\cos x)$;\qu
 \end{minipage}
 \end{tabbox}
 
-\section{Blok III: Vztahy mezi funkcemi}
+\section{Blok IV: Součtové vzorce — jeden důkaz, deset vzorců}
 
-\begin{objevna}{C}{Jedna hodnota stačí}
-Víte, že $\sin x=\frac35$ a $x\in\left(\frac\pi2;\pi\right)$. Nakreslete bod $P_x$ na jednotkové kružnici. Jakou má první souřadnici? Kolik je $\tg x$?
+\begin{objevna}{D}{Platí to?}
+Spočítejte podle tabulky \V{12}: $\sin\bigl(\frac\pi6+\frac\pi3\bigr)$ a $\sin\frac\pi6+\sin\frac\pi3$. Rovnají se? A $\cos\bigl(\frac\pi3-\frac\pi3\bigr)$ proti $\cos\frac\pi3-\cos\frac\pi3$?
 \end{objevna}
 
-\nadpis{Основные тождества}
-\begin{metoda}
-\[ \sin^2x+\cos^2x=1,\qquad \tg x\cdot\cotg x=1,\qquad 1+\tg^2x=\frac1{\cos^2x}. \]
-По одной функции и четверти находим остальные: величину — из тождества, \textbf{знак — по четверти}.
-\end{metoda}
-
-\begin{priklad}{5}{z jedné hodnoty ostatní}
-$\sin x=-\frac45$, \ $x\in\left(\pi;\frac{3\pi}2\right)$ — III четверть, там $\cos x<0$.\\
-$\cos^2x=1-\frac{16}{25}=\frac9{25}$ $\Rightarrow$ $\cos x=-\frac35$; \ $\tg x=\dfrac{-4/5}{-3/5}=\frac43$; \ $\cotg x=\frac34$.
-\proc{почему $\tg x>0$, хотя и $\sin x$, и $\cos x$ отрицательны?}
-\end{priklad}
-
-\begin{tedty}{5}
-a) $\cos x=-\frac45$, $x\in\left(\frac\pi2;\pi\right)$. Určete $\sin x$, $\tg x$, $\cotg x$.\\
-b) $\tg x=-\frac5{12}$, $x\in\left(\frac{3\pi}2;2\pi\right)$. Určete $\cos x$, $\sin x$, $\cotg x$.
-\end{tedty}
-
-\nadpis{Формулы приведения и двойного угла}
-\begin{minipage}[t]{0.49\linewidth}
-\begin{metoda}
-\small
-$\sin(-x)=-\sin x$, \quad $\cos(-x)=\cos x$\\
-$\sin(\pi-x)=\sin x$, \quad $\cos(\pi-x)=-\cos x$\\
-$\sin(\pi+x)=-\sin x$, \quad $\cos(\pi+x)=-\cos x$\\
-$\sin\left(\frac\pi2-x\right)=\cos x$, \quad $\cos\left(\frac\pi2-x\right)=\sin x$
-\end{metoda}
+\begin{vzorec}{V15}{z D, V2 a toho, že otočení zachovává vzdálenosti}
+$\cos(x-y)=\cos x\cos y+\sin x\sin y$
+\end{vzorec}
+\begin{minipage}[t]{0.6\linewidth}
+\begin{dukaz}
+Найдём квадрат расстояния $|P_xP_y|^2$ двумя способами.\\
+\textbf{1) По координатам} (D):
+\[ (\cos x-\cos y)^2+(\sin x-\sin y)^2=2-2(\cos x\cos y+\sin x\sin y), \]
+потому что после раскрытия скобок $\cos^2x+\sin^2x\rovnaV2 1$ и $\cos^2y+\sin^2y\rovnaV2 1$.\\
+\textbf{2) Повернём} рисунок на $-y$: $P_y$ перейдёт в $P_0=[1;0]$, $P_x$ — в $P_{x-y}$, а расстояние не изменится:
+\[ |P_{x-y}P_0|^2=(\cos(x-y)-1)^2+\sin^2(x-y)\rovnaV2 2-2\cos(x-y). \]
+Приравниваем оба выражения и сокращаем.
+\end{dukaz}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.49\linewidth}
-\begin{metoda}
-\small
-$\sin2x=2\sin x\cos x$\\
-$\cos2x=\cos^2x-\sin^2x$\\
-\phantom{$\cos2x$}$\;=1-2\sin^2x=2\cos^2x-1$\\
-Не запоминайте приведение — \textbf{смотрите на окружность}: точки $x$ и $\pi-x$ симметричны относительно оси $y$.
-\end{metoda}
+\begin{minipage}[t]{0.37\linewidth}\vspace{2pt}
+\begin{tikzpicture}[scale=1.85,font=\scriptsize]
+\draw[pecgrey!70] (-1.15,0) -- (1.2,0); \draw[pecgrey!70] (0,-1.15) -- (0,1.15);
+\draw[pecgrey] (0,0) circle (1);
+\fill (110:1) circle (0.9pt) node[above left] {$P_x$};
+\fill (40:1) circle (0.9pt) node[above right] {$P_y$};
+\draw[pecblue,thick] (110:1) -- (40:1);
+\fill (70:1) circle (0.9pt) node[above right,xshift=-2pt] {$P_{x-y}$};
+\fill (0:1) circle (0.9pt) node[right] {$P_0$};
+\draw[pecred,thick] (70:1) -- (0:1);
+\draw[pecgrey,dashed] (0,0) -- (110:1); \draw[pecgrey,dashed] (0,0) -- (40:1);
+\draw[pecgrey,dashed] (0,0) -- (70:1);
+\draw[pecamber,->,>=Stealth] (95:0.45) arc (95:55:0.45) node[pos=0.5,below,font=\tiny] {$-y$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}синяя и красная хорды равны: красная — это синяя, повёрнутая на $-y$\par}
 \end{minipage}
 
-\begin{priklad}{6}{zjednodušení výrazů}
-a) $(\sin x-\cos x)^2=\sin^2x-2\sin x\cos x+\cos^2x=1-\sin2x$.\\
-b) $\sin(\pi-x)+\cos\left(\frac\pi2+x\right)=\sin x+(-\sin x)=0$ \ (на окружности: $\frac\pi2+x$ — поворот на четверть круга).\\
-c) $\dfrac{1+\cos2x}{\sin2x}=\dfrac{2\cos^2x}{2\sin x\cos x}=\dfrac{\cos x}{\sin x}=\cotg x$ \ (pro $\sin2x\ne0$).
-\proc{какую из трёх формул для $\cos2x$ выгодно взять в c) и почему?}
+\nadpis{Остальное — алгебра, без рисунков}
+\begin{vzorec}{V16}{z V15 a V7 (dosadíme $-y$ za $y$)}
+$\cos(x+y)=\cos x\cos y-\sin x\sin y$
+\end{vzorec}
+\begin{dukaz}
+$\cos(x+y)=\cos\bigl(x-(-y)\bigr)\rovnaV{15}\cos x\cos(-y)+\sin x\sin(-y)\rovnaV7\cos x\cos y-\sin x\sin y$.
+\end{dukaz}
+\begin{vzorec}{V17}{z V9 a V15}
+$\sin(x+y)=\sin x\cos y+\cos x\sin y$
+\end{vzorec}
+\begin{dukaz}
+$\sin(x+y)\rovnaV9\cos\bigl(\tfrac\pi2-x-y\bigr)=\cos\bigl((\tfrac\pi2-x)-y\bigr)\rovnaV{15}\cos(\tfrac\pi2-x)\cos y+\sin(\tfrac\pi2-x)\sin y\rovnaV9\sin x\cos y+\cos x\sin y$.
+\end{dukaz}
+\begin{vzorec}{V18}{z V17 a V7}
+$\sin(x-y)=\sin x\cos y-\cos x\sin y$
+\end{vzorec}
+\begin{vzorec}{V19}{z V17 pro $y=x$}
+$\sin2x=2\sin x\cos x$
+\end{vzorec}
+\begin{vzorec}{V20}{z V16 pro $y=x$, pak V2}
+$\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1$
+\end{vzorec}
+\begin{dukaz}
+$\cos2x\rovnaV{16}\cos x\cos x-\sin x\sin x=\cos^2x-\sin^2x$. Заменим $\cos^2x\rovnaV2 1-\sin^2x$ — получим $1-2\sin^2x$; заменим $\sin^2x\rovnaV2 1-\cos^2x$ — получим $2\cos^2x-1$.
+\end{dukaz}
+
+{\small\textbf{Проверка цепочки.} Новые формулы не должны противоречить старым. Например, $\sin(\pi-x)\rovnaV{18}\sin\pi\cos x-\cos\pi\sin x=0-(-1)\sin x=\sin x$ — это \V{10}, полученная раньше совсем другим путём.\par}
+
+\begin{priklad}{6}{hodnoty ze součtových vzorců}
+$\cos\frac\pi{12}=\cos\bigl(\frac\pi3-\frac\pi4\bigr)\rovnaV{15}\frac12\cdot\frac{\sqrt2}2+\frac{\sqrt3}2\cdot\frac{\sqrt2}2=\frac{\sqrt2+\sqrt6}4$.\\
+$\sin\frac{5\pi}{12}=\sin\bigl(\frac\pi4+\frac\pi6\bigr)\rovnaV{17}\frac{\sqrt2}2\cdot\frac{\sqrt3}2+\frac{\sqrt2}2\cdot\frac12=\frac{\sqrt6+\sqrt2}4$.
+\proc{почему получилось одно и то же число? Какая формула это предсказывает без вычислений?}
 \end{priklad}
 
 \begin{tedty}{6}
-Zjednodušte: a) $(\sin x+\cos x)^2$;\quad b) $\cos^4x-\sin^4x$;\quad c) $\dfrac{\sin2x}{1-\cos2x}$;\quad d) $\cos(\pi-x)+\cos(-x)$.
+a) $\sin\frac\pi{12}$;\quad b) $\cos\frac{7\pi}{12}$.\\
+c) \textbf{Dokažte sami} (z \V{20}): $\cos^2x=\dfrac{1+\cos2x}2$ \ a \ $\sin^2x=\dfrac{1-\cos2x}2$.\\
+d) {\sffamily★} \textbf{Dokažte sami:} $\sin3x=3\sin x-4\sin^3x$ \ (napište $3x=2x+x$).
+\end{tedty}
+
+\begin{priklad}{7}{zjednodušení výrazů}
+a) $(\sin x-\cos x)^2=\sin^2x+\cos^2x-2\sin x\cos x\rovnaV2 1-2\sin x\cos x\rovnaV{19}1-\sin2x$.\\
+b) $\sin(\pi-x)+\cos\bigl(\frac\pi2+x\bigr)\rovnaV{10}\sin x+\cos\bigl(\frac\pi2+x\bigr)\rovnaV{11}\sin x-\sin x=0$.\\
+c) $\dfrac{1+\cos2x}{\sin2x}\rovnaV{20}\dfrac{2\cos^2x}{\sin2x}\rovnaV{19}\dfrac{2\cos^2x}{2\sin x\cos x}=\dfrac{\cos x}{\sin x}\rovnaD\cotg x$ \ (pro $\sin2x\ne0$).
+\proc{какую из трёх форм \V{20} выгодно взять в c) и почему?}
+\end{priklad}
+
+\begin{tedty}{7}
+Zjednodušte a u každého kroku napište číslo vzorce: a) $(\sin x+\cos x)^2$;\quad b) $\cos^4x-\sin^4x$;\quad c) $\dfrac{\sin2x}{1-\cos2x}$;\quad d) $\cos(\pi-x)+\cos(-x)$.
 \end{tedty}
 
 \begin{tabbox}[pecred]{NAJDI CHYBU: ČTYŘI ŘEŠENÍ STUDENTŮ}
@@ -358,19 +542,18 @@ Zjednodušte: a) $(\sin x+\cos x)^2$;\quad b) $\cos^4x-\sin^4x$;\quad c) $\dfrac
 \textbf{Jana:} «Perioda funkce $y=\sin3x$ je $3\cdot2\pi=6\pi$.»\\
 \textbf{Marek:} «$y=2\sin x+1$: \ $\sin x\in\langle0;1\rangle$, takže $H=\langle1;3\rangle$.»\\
 \textbf{Lukáš:} «$\sin\frac\pi3=\sin\left(2\cdot\frac\pi6\right)=2\sin\frac\pi6=1$.»\\[2pt]
-Найдите ошибку в каждом решении и исправьте её.
+Найдите ошибку в каждом решении и укажите формулу (\V{…}), которая её исправляет.
 \end{tabbox}
 
 \begin{tabbox}[pecpurple]{★ TAKTIKA U ZKOUŠKY: GONIOMETRIE ZA 3 MINUTY}
 \begin{enumerate}
-\item Значение: убрать обороты ($2k\pi$; для $\tg$, $\cotg$ — $k\pi$), четверть $\to$ знак, опорный угол $\to$ величина по таблице.
-\item $H\bigl(a\sin(bx+c)+d\bigr)=\langle d-|a|;\,d+|a|\rangle$ — \textbf{если $x\in\R$}. Если $x$ на промежутке — рисуем дугу на окружности (úloha 19).
-\item Период: $\frac{2\pi}{|b|}$ для $\sin$, $\cos$; $\frac{\pi}{|b|}$ для $\tg$, $\cotg$. Сумма двух — наименьшее общее кратное.
+\item Значение: убрать обороты (\V6; для $\tg$, $\cotg$ — \V8), четверть $\to$ знак, опорный угол $\to$ величина по \V{12}.
+\item $H\bigl(a\sin(bx+c)+d\bigr)=\langle d-|a|;\,d+|a|\rangle$ — \textbf{если $x\in\R$} (\V{13}). Если $x$ на промежутке — рисуем дугу на окружности (úloha 19).
+\item Период: $\frac{2\pi}{|b|}$ для $\sin$, $\cos$; $\frac{\pi}{|b|}$ для $\tg$, $\cotg$ (\V{14}). Сумма двух — наименьшее общее кратное.
 \item Область определения: знаменатель $\ne0$, под корнем $\ge0$, под логарифмом $>0$ — отмечаем на окружности.
-\item По одной функции и четверти — остальные через $\sin^2x+\cos^2x=1$; знак — по четверти.
+\item \textbf{Забыли формулу — выведите её:} приведение — из рисунка окружности; $\sin(x\pm y)$, $\cos2x$ — из \V{15} за три строки.
 \end{enumerate}
 \end{tabbox}
-
 \section{Praxe II: grafy, vlastnosti, vzorce}
 
 \begin{uloha}{Úloha 5: Obor hodnot\vlastni}
@@ -491,21 +674,59 @@ Maximální definiční obor funkce $f(x)=\dfrac{x}{\sin x}$ je
 
 \section{Shrnutí}
 
+\begin{tabbox}[pecteal]{MAPA VZORCŮ: CO Z ČEHO PLYNE}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,
+  mv/.style={draw=pecteal!60,fill=white,rounded corners=2pt,inner sep=2.5pt,align=center},
+  mz/.style={draw=pecdark,fill=pecdark,text=white,rounded corners=2pt,inner sep=3pt,align=center},
+  ma/.style={-{Stealth[length=3.5pt]},pecteal!80}]
+\node[mz] (D) at (0,0) {\textbf{D}: \ $P_x=[\cos x;\sin x]$, \ $\tg x=\frac{\sin x}{\cos x}$, \ $\cotg x=\frac{\cos x}{\sin x}$};
+\node[mz] (P) at (-6.6,0) {Pythagorova\\věta};
+\node[mz] (S) at (6.6,0) {Souměrnosti\\kružnice S1–S4};
+\node[mv] (V2) at (-5,-1.45) {\V2\\$\sin^2x+\cos^2x=1$};
+\node[mv] (V69) at (1.6,-1.45) {\V6–\V9\\$x+2\pi$, \ $-x$, \ $x+\pi$, \ $\frac\pi2-x$};
+\node[mv] (V3) at (-6.9,-3) {\V3\\$|\sin x|\le1$};
+\node[mv] (V45) at (-3.6,-3) {\V4, \V5\\$1+\tg^2x=\frac1{\cos^2x}$};
+\node[mv] (V1011) at (-0.3,-3) {\V{10}, \V{11}\\$\pi-x$, \ $\frac\pi2+x$};
+\node[mv] (V12) at (3.0,-3) {\V{12}\\tabulka hodnot};
+\node[mv] (V15) at (6.6,-3) {\V{15}\\$\cos(x-y)$};
+\node[mv] (V1314) at (-5.2,-4.6) {\V{13}, \V{14}\\obor hodnot, perioda};
+\node[mv] (V16) at (3.4,-4.6) {\V{16}\\$\cos(x+y)$};
+\node[mv] (V1718) at (6.9,-4.6) {\V{17}, \V{18}\\$\sin(x\pm y)$};
+\node[mv] (V1920) at (5.2,-6.1) {\V{19}, \V{20}\\$\sin2x$, \ $\cos2x$};
+\draw[ma] (D) -- (V2); \draw[ma] (P) -- (V2); \draw[ma] (D) -- (V69); \draw[ma] (S) -- (V69);
+\draw[ma] (V2) -- (V3); \draw[ma] (V2) -- (V45); \draw[ma] (D.south) to[out=-110,in=60] (V45.north);
+\draw[ma] (V69) -- (V1011); \draw[ma] (V69) -- (V12); \draw[ma] (V2.south east) to[out=-10,in=165] (V12.west);
+\draw[ma] (S) -- (V15); \draw[ma] (V2.east) to[out=0,in=150] (V15.north west);
+\draw[ma] (V3) -- (V1314); \draw[ma] (V69.south west) to[out=-125,in=15] (V1314.east);
+\draw[ma] (V15) -- (V16); \draw[ma] (V15) -- (V1718); \draw[ma] (V69.south) to[out=-70,in=110] (V16.north);
+\draw[ma] (V69.south east) to[out=-30,in=120] (V1718.north west);
+\draw[ma] (V16) -- (V1920); \draw[ma] (V1718) -- (V1920);
+\end{tikzpicture}
+\end{center}
+{\small Если что-то забыли — идите по стрелкам вверх, до определения D: оттуда всё восстанавливается.\par}
+\end{tabbox}
+
 \begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
 \begin{minipage}[t]{0.48\linewidth}
 $180^\circ=\pi$, \ $\alpha^\circ=\frac{\pi\alpha}{180}$ rad\\
 $P_x=[\cos x;\ \sin x]$ na jednotkové kružnici\\
 $\tg x=\frac{\sin x}{\cos x}$, \ $\cotg x=\frac{\cos x}{\sin x}$\\
+$\sin^2x+\cos^2x=1$ (Pythagoras)\\
 $\sin$ v $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$: \ $\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2$\\
-$\sin^2x+\cos^2x=1$, \ $\tg x\cdot\cotg x=1$\\
-Знак — по четверти, величина — по опорному углу
+$\sin(-x)=-\sin x$, \ $\cos(-x)=\cos x$\\
+$\sin(x+\pi)=-\sin x$, \ $\cos(x+\pi)=-\cos x$\\
+$\sin(\frac\pi2-x)=\cos x$, \ $\cos(\frac\pi2-x)=\sin x$
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\linewidth}
 $\sin$, $\cos$: $H=\langle-1;1\rangle$, $p=2\pi$; \ $\tg$, $\cotg$: $H=\mathbb R$, $p=\pi$\\
-$\cos$ — чётная; $\sin$, $\tg$, $\cotg$ — нечётные\\
 $a\sin(bx+c)+d$: \ $H=\langle d-|a|;d+|a|\rangle$, \ $p=\frac{2\pi}{|b|}$\\
-$\sin(\pi-x)=\sin x$, \ $\cos(\pi-x)=-\cos x$\\
-$\sin2x=2\sin x\cos x$, \ $\cos2x=\cos^2x-\sin^2x$
+$\cos(x-y)=\cos x\cos y+\sin x\sin y$\\
+$\cos(x+y)=\cos x\cos y-\sin x\sin y$\\
+$\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y$\\
+$\sin2x=2\sin x\cos x$\\
+$\cos2x=\cos^2x-\sin^2x$\\
+$\cos2x=1-2\sin^2x=2\cos^2x-1$
 \end{minipage}
 \end{tabbox}
 
@@ -513,11 +734,11 @@ $\sin2x=2\sin x\cos x$, \ $\cos2x=\cos^2x-\sin^2x$
 \begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
 Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
 \begin{tabularx}{\linewidth}{@{}l X l@{}}
-\zaskrtni & переводить градусы в радианы и находить значения по окружности & примеры 1, 2 $\to$ úlohy 1–4\\
-\zaskrtni & находить множество значений и период & пример 3 $\to$ úlohy 5, 6, 15–18\\
-\zaskrtni & находить область определения & пример 4 $\to$ úlohy 10, 20\\
-\zaskrtni & по одной функции и четверти находить остальные & пример 5 $\to$ úlohy 8, 9\\
-\zaskrtni & упрощать выражения (приведение, $2x$) & пример 6 $\to$ úlohy 7, 11–13, 19\\
+\zaskrtni & объяснить, откуда берётся каждая формула (карта выводов) & Teď ty 1c, 2c, 6c, 6d\\
+\zaskrtni & по одной функции и четверти находить остальные & пример 1 $\to$ úlohy 8, 9\\
+\zaskrtni & находить значения по окружности и формулам \V6–\V{12} & примеры 2, 3 $\to$ úlohy 1–4\\
+\zaskrtni & находить множество значений, период, область определения & примеры 4, 5 $\to$ úlohy 5, 6, 10, 15–18, 20\\
+\zaskrtni & применять и выводить формулы сложения и двойного угла & примеры 6, 7 $\to$ úlohy 7, 11–13, 19\\
 \end{tabularx}
 \end{tabbox}
 
@@ -531,10 +752,11 @@ $\sin2x=2\sin x\cos x$, \ $\cos2x=\cos^2x-\sin^2x$
 \midrule
 jednotková kružnice & единичная окружность & sudá / lichá funkce & чётная / нечётная функция \\
 oblouková míra, radián & радианная мера, радиан & (nejmenší) perioda & (наименьший) период \\
-stupňová míra & градусная мера & omezená funkce & ограниченная функция \\
 kvadrant & четверть & obor hodnot & множество значений \\
 tangens / kotangens & тангенс / котангенс & definiční obor & область определения \\
-vzorce pro dvojnásobný argument & формулы двойного угла & průsečík grafů & точка пересечения графиков \\
+důkaz, dokázat & доказательство, доказать & odvodit vzorec & вывести формулу \\
+osová / středová souměrnost & осевая / центральная симметрия & tětiva & хорда \\
+součtové vzorce & формулы сложения & vzorce pro dvojnásobný argument & формулы двойного угла \\
 \bottomrule
 \end{tabularx}}
 
@@ -544,28 +766,29 @@ vzorce pro dvojnásobný argument & формулы двойного угла & p
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
 \toprule
 Opakování & a) 11; b) 2 ($-4$\spatne); c) $(-1;1\rangle$; d) 2 řešení: $x=1$, $x=10$ ($t^2=t$).\\
-Objevné A–C & A) a) $2\pi$, $\pi$, $\frac\pi2$, $\frac\pi3$, $\frac\pi4$, $\frac\pi6$, $\frac{3\pi}2$; b) $\frac{180^\circ}\pi\approx57,3^\circ$ — чуть меньше $60^\circ$. \ B) синусоида: нули в $0,\pi,2\pi$, максимум $1$ в $\frac\pi2$, минимум $-1$ в $\frac{3\pi}2$; дальше повторяется с периодом $2\pi$. \ C) $\cos x=-\frac45$ (II четверть), $\tg x=-\frac34$.\\
-Teď ty 1–2 & 1) a) $\frac{2\pi}3$, $\frac{5\pi}4$, $300^\circ$; b) $\frac{\sqrt3}2$; $-\frac{\sqrt2}2$; $-1$; $\sqrt3$; $-1$; $\frac12$. \ 2) a) $\frac12$; b) $\frac12$; c) $1$; d) $-\sqrt3$.\\
-Z historie & 1) $\cos\frac\pi6=\frac{\sqrt3}2=\sin\frac\pi3$. 2) $57,3^\circ$. 3) Длина дуги $=r\cdot x$, при $r=1$ это $x$.\\
+Objevné A–D & A) a) $2\pi$, $\pi$, $\frac\pi2$, $\frac\pi3$, $\frac\pi4$, $\frac\pi6$, $\frac{3\pi}2$; b) $\frac{180^\circ}\pi\approx57,3^\circ$ — чуть меньше $60^\circ$. \ B) $P_{-x}$ — зеркально к $P_x$ относительно оси $x$: та же первая координата, противоположная вторая; $P_{x+\pi}$ — диаметрально противоположная точка: обе координаты меняют знак. \ C) синусоида: нули в $0,\pi,2\pi$, максимум $1$ в $\frac\pi2$, минимум $-1$ в $\frac{3\pi}2$; дальше повторяется. \ D) $\sin\frac\pi2=1$, а $\frac12+\frac{\sqrt3}2\approx1,37$ — не равны; $\cos0=1\ne0$.\\
+Teď ty 1 & a) $\sin x=\frac35$, $\tg x=-\frac34$, $\cotg x=-\frac43$; b) $\cos x=\frac{12}{13}$ ($\cos^2x=\frac1{1+25/144}$, IV: $+$), $\sin x=-\frac5{13}$, $\cotg x=-\frac{12}5$; c) разделить \V2 на $\sin^2x$.\\
+Teď ty 2–3 & 2) a) $\frac{2\pi}3$, $\frac{5\pi}4$, $300^\circ$; b) $\frac{\sqrt3}2$ (\V{10}); $-\frac{\sqrt2}2$ (\V8); $-1$ (\V{10}, D); $\sqrt3$ (\V{12}); $-1$ (\V8); $\frac12$ (\V7); c) $\tg(\pi-x)\rovnaD\frac{\sin(\pi-x)}{\cos(\pi-x)}\rovnaV{10}\frac{\sin x}{-\cos x}=-\tg x$; $\cotg(\frac\pi2-x)\rovnaD\frac{\cos(\frac\pi2-x)}{\sin(\frac\pi2-x)}\rovnaV9\frac{\sin x}{\cos x}=\tg x$. \ 3) a) $\frac12$; b) $\frac12$; c) $1$; d) $-\sqrt3$.\\
+Z historie & 1) $\cos\frac\pi6=\frac{\sqrt3}2=\sin\frac\pi3$. 2) $57,3^\circ$. 3) Концы хорды — $P_x$ и $P_{-x}$ (если повернуть рисунок): $[\cos x;\pm\sin x]$, расстояние $2\sin x$.\\
 Mat. pauza & 1) $\frac1{440}$ с $\approx2,27$ мс. 2) $\approx1,14$ мс. 3) $\frac1{220}$ с: $\frac1{440}\cdot2=\frac1{660}\cdot3$.\\
-Teď ty 3–4 & 3) a) $\langle-3;5\rangle$, $\frac{2\pi}3$; b) $\langle1;3\rangle$, $2\pi$; c) $p=2\pi$, $x\ne2k\pi$; d) $\pi$. \ 4) a) $x\ne2k\pi$; b) $\bigcup\left(-\frac\pi2+2k\pi;\ \frac\pi2+2k\pi\right)$; c) $x\ne k\pi$.\\
-Teď ty 5–6 & 5) a) $\sin x=\frac35$, $\tg x=-\frac34$, $\cotg x=-\frac43$; b) $\cos x=\frac{12}{13}$, $\sin x=-\frac5{13}$, $\cotg x=-\frac{12}5$. \ 6) a) $1+\sin2x$; b) $\cos2x$; c) $\cotg x$; d) $0$.\\
-Najdi chybu & Petr: во II четверти $\cos x<0$: $\cos x=-\frac45$. Jana: $p=\frac{2\pi}3$ (сжатие в 3 раза). Marek: $\sin x\in\langle-1;1\rangle$, $H=\langle-1;3\rangle$. Lukáš: $\sin2x=2\sin x\cos x$, а не $2\sin x$: $\sin\frac\pi3=\frac{\sqrt3}2$.\\
+Teď ty 4–5 & 4) a) $\langle-3;5\rangle$, $\frac{2\pi}3$; b) $\langle1;3\rangle$, $2\pi$; c) $p=2\pi$, $x\ne2k\pi$; d) $\pi$: $|\sin(x+\pi)|\rovnaV8|-\sin x|=|\sin x|$. \ 5) a) $x\ne2k\pi$; b) $\bigcup\left(-\frac\pi2+2k\pi;\ \frac\pi2+2k\pi\right)$; c) $x\ne k\pi$.\\
+Teď ty 6–7 & 6) a) $\frac{\sqrt6-\sqrt2}4$ (\V{18}: $\frac\pi3-\frac\pi4$); b) $\frac{\sqrt2-\sqrt6}4$ (\V{16}: $\frac\pi3+\frac\pi4$); c) из $\cos2x=2\cos^2x-1$ и $\cos2x=1-2\sin^2x$ выразить квадрат; d) $\sin3x\rovnaV{17}\sin2x\cos x+\cos2x\sin x=2\sin x\cos^2x+(1-2\sin^2x)\sin x\rovnaV2 2\sin x(1-\sin^2x)+\sin x-2\sin^3x=3\sin x-4\sin^3x$. \ 7) a) $1+\sin2x$; b) $(\cos^2x-\sin^2x)(\cos^2x+\sin^2x)=\cos2x$; c) $\cotg x$; d) $0$ (\V{10}, \V7).\\
+Najdi chybu & Petr: во II четверти $\cos x<0$ (D): $\cos x=-\frac45$. Jana: $p=\frac{2\pi}3$ (\V{14}). Marek: $\sin x\in\langle-1;1\rangle$ (\V{13}), $H=\langle-1;3\rangle$. Lukáš: $\sin2x=2\sin x\cos x$ (\V{19}): $\sin\frac\pi3=2\cdot\frac12\cdot\frac{\sqrt3}2=\frac{\sqrt3}2$.\\
 \bottomrule
 \end{tabularx}}
 
 \begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–20]
 \small
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
-1 D & II четверть, $-\cos\frac\pi6$ & 11 A & $\frac{\sin^2x}{\sin x\cos x}=\tg x$\\
-2 A & $\frac{210\pi}{180}=\frac{7\pi}6$ & 12 A & $\sin x-\sin x=0$\\
-3 B & $\frac{17\pi}6-2\pi=\frac{5\pi}6$ & 13 A & $1-2\cdot\frac19=\frac79$\\
-4 B & $-\frac{2\pi}3+\pi=\frac\pi3$, $\tg\frac\pi3=\sqrt3$ & 14 C & $x=\frac\pi6$, $\frac{5\pi}6$\\
-5 A & $-2\cos x\in\langle-2;2\rangle$, $+3$ & 15 C & $\sin x\in\langle0;1\rangle$ на $\left\langle\frac\pi6;\pi\right\rangle$\\
-6 D & $\frac{2\pi}{1/3}=6\pi$ & 16 C & НОК$\left(\pi;\frac{2\pi}3\right)=2\pi$\\
-7 D & $\cos(-2x)=\cos2x$ & 17 B & $\langle-2;2\rangle-4=\langle-6;-2\rangle$\\
-8 B & II четверть: $-\sqrt{1-0,36}$ & 18 D & $\cotg$ принимает все значения\\
-9 B & $\cos^2x=\frac1{1+4}$, III: $\cos<0$ & 19 C & $A=\langle-2;0\rangle\subset B$\\
+1 D & \V{10}: $-\cos\frac\pi6$ & 11 A & \V2: $\frac{\sin^2x}{\sin x\cos x}=\tg x$\\
+2 A & \V1: $\frac{210\pi}{180}=\frac{7\pi}6$ & 12 A & \V{10}, \V9: $\sin x-\sin x=0$\\
+3 B & \V6: $\frac{17\pi}6-2\pi=\frac{5\pi}6$ & 13 A & \V{20}: $1-2\cdot\frac19=\frac79$\\
+4 B & \V8: $-\frac{2\pi}3+\pi=\frac\pi3$, $\tg\frac\pi3=\sqrt3$ & 14 C & $x=\frac\pi6$, $\frac{5\pi}6$ (\V{10})\\
+5 A & \V{13}: $3\pm2$ & 15 C & $\sin x\in\langle0;1\rangle$ на $\left\langle\frac\pi6;\pi\right\rangle$\\
+6 D & \V{14}: $\frac{2\pi}{1/3}=6\pi$ & 16 C & НОК$\left(\pi;\frac{2\pi}3\right)=2\pi$\\
+7 D & \V7: $\cos(-2x)=\cos2x$ & 17 B & \V{13}: $-4\pm2$\\
+8 B & \V2, II: $-\sqrt{1-0,36}$ & 18 D & $\cotg$ принимает все значения\\
+9 B & \V5: $\cos^2x=\frac1{1+4}$, III: $\cos<0$ & 19 C & \V8: $2\sin(x-\pi)=-2\sin x$, $A=\langle-2;0\rangle\subset B$\\
 10 B & $2x\ne k\pi$ & 20 E & $\sin x\ne0\iff x\ne k\pi$\\
 \end{tabularx}
 \smallskip
