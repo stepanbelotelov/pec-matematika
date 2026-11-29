@@ -1,0 +1,186 @@
+% pec.sty — стиль лекций курса PEC (вёрстка v2, с темы 13)
+% Реконструкция, совместимая с _Web/gen.py (cards.py, keys.py):
+%   * рамка «SHRNUTÍ NA JEDNÉ KARTĚ» = \begin{tabbox}{SHRNUTÍ NA JEDNÉ KARTĚ} … \end{tabbox}, колонки — minipage;
+%   * словарик = \section{Slovníček} + таблица booktabs (\midrule … \bottomrule, пары cz & ru);
+%   * задачи = \begin{uloha}{Úloha …} с \opts{A}{B}{C}{D}{E}, \optsT, \optsL, \optsF{a}{b}{c}{d} или tvrzeni;
+%   * \def\pecstudent{} перед \input — студенческая версия (без блоков «Pro učitele»).
+% Сборка: XeLaTeX.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pec}[2026/11/29 PEC v2]
+
+\RequirePackage[a4paper,left=19mm,right=19mm,top=24mm,bottom=22mm,headsep=7mm,footskip=11mm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[no-math]{fontspec}
+\RequirePackage[english,russian]{babel}
+\RequirePackage{icomma}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{environ}
+\RequirePackage{multicol}
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\RequirePackage{amsfonts}
+\RequirePackage[hidelinks]{hyperref}
+
+% ---------- písma ----------
+\setmainfont{Liberation Serif}
+\setsansfont{Inter}[UprightFont={* Medium},BoldFont={* SemiBold},ItalicFont={* Medium Italic},BoldItalicFont={* SemiBold Italic}]
+\newfontfamily\pecsemi{Inter SemiBold}
+\newfontfamily\pecreg{Inter}
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 2pt}
+\frenchspacing
+\emergencystretch=2em
+
+% ---------- barvy (podle lekce 12) ----------
+\definecolor{pecdark}{HTML}{1F2933}
+\definecolor{pecteal}{HTML}{1D6F80}
+\definecolor{pectealbg}{HTML}{EEF5F8}
+\definecolor{pecpurple}{HTML}{5B3B8C}
+\definecolor{pecpurplebg}{HTML}{F4F0FA}
+\definecolor{pecgreen}{HTML}{4C8A5E}
+\definecolor{pecgreenbg}{HTML}{F3F7F4}
+\definecolor{pecblue}{HTML}{2A64A8}
+\definecolor{pecbluebg}{HTML}{EEF3FA}
+\definecolor{pecred}{HTML}{A8322F}
+\definecolor{pecredbg}{HTML}{FBEFEF}
+\definecolor{pecgrey}{HTML}{6B7280}
+\definecolor{pecgreybg}{HTML}{ECEDEF}
+\definecolor{pecamber}{HTML}{9A6A12}
+\definecolor{pecamberbg}{HTML}{FBF5E6}
+
+% ---------- nastavení lekce ----------
+\newcommand\peclinie{}\newcommand\pecminuty{}\newcommand\pectema{}\newcommand\pecnazev{}
+\newif\ifpecvdva
+% \pecnastav{CVUT|VSE}{číslo tématu}
+\newcommand\pecnastav[2]{%
+  \def\pectema{#2}%
+  \def\pecarg{#1}\def\pecCVUT{CVUT}%
+  \ifx\pecarg\pecCVUT\def\peclinie{ČVUT}\def\pecminuty{135}\else\def\peclinie{VŠE}\def\pecminuty{90}\fi}
+% vzhled v2 (od tématu 13)
+\newcommand\pecnovyvzhled{\pecvdvatrue
+  \pagestyle{fancy}%
+  \titleformat{\section}{\sffamily\bfseries\large\color{pecdark}}{\thesection.}{0.45em}{}[\nobreak\vspace{2pt}\nobreak\hbox{\color{pecblue}\rule{\textwidth}{0.9pt}}]
+  \titlespacing*{\section}{0pt}{14pt plus 4pt}{8pt}%
+  }
+
+\ifdefined\pecstudent\newcommand\pecverze{}\else\newcommand\pecverze{\ \ ·\ \ \textcolor{pecamber}{verze pro učitele}}\fi
+
+\fancyhf{}
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\headrule{{\color{pecgrey!60}\hrule height\headrulewidth width\headwidth}}
+\fancyhead[L]{\sffamily\footnotesize\color{pecgrey}Matematika · přípravný kurz \peclinie\pecverze}
+\fancyhead[R]{\sffamily\footnotesize\color{pecgrey}Lekce \pectema: \pecnazev}
+\fancyfoot[C]{\sffamily\footnotesize\color{pecgrey}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\footnotesize\color{pecgrey}\thepage}\renewcommand\headrulewidth{0pt}}
+
+% \peczahlavi{Název}{MĚSÍC}{podtitul}
+\newcommand\peczahlavi[3]{%
+  \gdef\pecnazev{#1}%
+  \begin{tcolorbox}[enhanced,colback=pecdark,colframe=pecdark,arc=3mm,boxrule=0pt,
+      left=6mm,right=6mm,top=4.5mm,bottom=4.5mm]
+    {\sffamily\footnotesize\color{white!78!pecdark}\addfontfeatures{LetterSpace=6}%
+      TÉMA \pectema\ z 35 \ · \ #2 \ · \ LINIE \peclinie\ · \ \pecminuty\ MINUT}\par\vspace{5pt}
+    {\pecsemi\fontsize{21}{24}\selectfont\color{white}Lekce \pectema: #1}\par\vspace{3pt}
+    {\sffamily\small\color{white!85!pecdark}#3}
+  \end{tcolorbox}\vspace{1mm}}
+
+% ---------- rámečky ----------
+% \begin{tabbox}[barva]{NADPIS} — rámeček se štítkem (barva: pecteal, pecpurple, pecred, pecblue, pecgreen, pecamber)
+\newtcolorbox{tabbox}[2][pecteal]{enhanced,breakable,colback=#1bg,colframe=#1!55,boxrule=0.6pt,arc=2.5mm,
+  left=3mm,right=3mm,top=4.5mm,bottom=2.5mm,before skip=11pt plus 3pt,after skip=8pt plus 3pt,
+  attach boxed title to top left={xshift=3mm,yshift=-2.6mm},
+  boxed title style={colback=#1,colframe=#1,arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm,left=2mm,right=2mm},
+  fonttitle=\sffamily\bfseries\footnotesize\color{white},title={#2}}
+
+% Objevná úloha: \begin{objevna}{A}{Název}
+\newtcolorbox{objevna}[2]{enhanced,colback=white,colframe=pecgreybg,boxrule=0.5pt,arc=0pt,
+  borderline west={2.2pt}{0pt}{pecblue},left=3mm,right=3mm,top=1.5mm,bottom=2mm,
+  colbacktitle=pecgreybg,coltitle=pecdark,fonttitle=\sffamily\bfseries\small,toptitle=1mm,bottomtitle=1mm,
+  title={Objevná úloha #1: #2\quad{\mdseries\footnotesize\color{pecgrey}(решите ДО теории)}},before skip=8pt plus 3pt,after skip=6pt plus 3pt}
+
+% Řešený příklad: \begin{priklad}{1}{název}
+\newtcolorbox{priklad}[2]{enhanced,colback=pecgreenbg,colframe=pecgreen,boxrule=0.6pt,arc=2mm,
+  left=3mm,right=3mm,top=1.5mm,bottom=2mm,colbacktitle=pecgreen,fonttitle=\sffamily\bfseries\small,
+  toptitle=1mm,bottomtitle=1mm,title={Řešený příklad #1: #2},before skip=8pt plus 3pt,after skip=6pt plus 3pt}
+
+% Teď ty: \begin{tedty}{1}
+\newtcolorbox{tedty}[1]{enhanced,colback=pecbluebg,colframe=pecblue!60,boxrule=0.6pt,arc=2mm,
+  borderline={0.6pt}{0pt}{pecblue!60,dashed},frame hidden,left=3mm,right=3mm,top=1.5mm,bottom=1.8mm,
+  before skip=6pt plus 3pt,after skip=8pt plus 3pt,
+  before upper={{\sffamily\bfseries\small\color{pecblue}Teď ty #1}\quad{\sffamily\scriptsize\color{pecgrey}(сразу после примера; ответ — в ключе в конце листа)}\par\smallskip}}
+
+% Metoda / definice — klidný rámeček bez štítku
+\newtcolorbox{metoda}{enhanced,colback=white,colframe=pecteal!45,boxrule=0.5pt,arc=1.5mm,
+  left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=6pt plus 3pt,after skip=6pt plus 3pt}
+
+% Úloha (test): \begin{uloha}{Úloha 1: Definice}
+\newtcolorbox{uloha}[1]{enhanced,colback=white,colframe=pecgreybg,boxrule=0.5pt,arc=0pt,
+  borderline west={2.2pt}{0pt}{pecblue},left=3mm,right=3mm,top=1.2mm,bottom=1.6mm,
+  colbacktitle=pecgreybg,coltitle=pecdark,fonttitle=\sffamily\bfseries\small,toptitle=0.8mm,bottomtitle=0.8mm,
+  title={#1},before skip=5pt plus 3pt,after skip=5pt plus 3pt}
+\newcommand\vlastni{\ {\mdseries\footnotesize\color{pecgrey}(vlastní úloha)}}
+
+% Pro učitele (ve studentské verzi se vynechá)
+\ifdefined\pecstudent
+  \NewEnviron{ucitel}[1][]{}
+\else
+  \BeforeBeginEnvironment{ucitel}{\needspace{14\baselineskip}}
+  \newtcolorbox{ucitel}[1][PRO UČITELE]{enhanced,breakable,colback=pecamberbg,colframe=pecamber!60,boxrule=0.6pt,arc=2mm,
+    left=3mm,right=3mm,top=4.5mm,bottom=2mm,before skip=10pt plus 3pt,after skip=8pt plus 3pt,
+    attach boxed title to top left={xshift=3mm,yshift=-2.6mm},
+    boxed title style={colback=pecamber,colframe=pecamber,arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm,left=2mm,right=2mm},
+    fonttitle=\sffamily\bfseries\footnotesize\color{white},title={#1}}
+\fi
+
+% ---------- možnosti odpovědí ----------
+\newcommand\optlab[1]{\textbf{#1)}~}
+% \opts{A}{B}{C}{D}{E} — jeden řádek
+\newcommand\opts[5]{\par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}*{5}{>{\raggedright\arraybackslash}X}@{}}
+  \optlab{A}#1 & \optlab{B}#2 & \optlab{C}#3 & \optlab{D}#4 & \optlab{E}#5
+  \end{tabularx}\par}
+% \optsT{…}×5 — dva řádky (3 + 2)
+\newcommand\optsT[5]{\par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+  \optlab{A}#1 & \optlab{B}#2 & \optlab{C}#3\\[3pt] \optlab{D}#4 & \optlab{E}#5 &
+  \end{tabularx}\par}
+% \optsL{…}×5 — pod sebou
+\newcommand\optsL[5]{\par\smallskip
+  \optlab{A}#1\par\optlab{B}#2\par\optlab{C}#3\par\optlab{D}#4\par\optlab{E}#5\par}
+% \optsF{a}{b}{c}{d} — čtyři možnosti a)–d)
+\newcommand\optsF[4]{\par\smallskip\noindent
+  \begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+  \optlab{a}#1 & \optlab{b}#2 & \optlab{c}#3 & \optlab{d}#4
+  \end{tabularx}\par}
+% tvrzení A)–E) pod sebou; [a] = malá písmena
+\newenvironment{tvrzeni}[1][A]{\begin{enumerate}[label=\textbf{\Alph*)},leftmargin=2.2em,itemsep=1pt,topsep=3pt]}{\end{enumerate}}
+\newenvironment{tvrzenimala}{\begin{enumerate}[label=\textbf{\alph*)},leftmargin=2.2em,itemsep=1pt,topsep=3pt]}{\end{enumerate}}
+
+% ---------- drobnosti ----------
+\newcommand\cz[1]{\textit{#1}}
+\newcommand\nadpis[1]{\par\medskip{\sffamily\bfseries\color{pecteal}#1}\par\smallskip}
+\newcommand\proc[1]{\par\smallskip{\sffamily\color{pecblue}Почему?}\ \textit{#1}\par}
+\newcommand\vysl[1]{\textbf{#1}}
+\newcommand\ok{\,\checkmark}
+\newcommand\spatne{\,{\color{pecred}$\times$}}
+\newcommand\zdroj[1]{{\footnotesize\color{pecgrey}#1}}
+\newcommand\zaskrtni{\makebox[1.2em][l]{$\square$}}
+% \tg definuje babel-russian; \cotg doplníme (česká značka)
+\AtBeginDocument{\providecommand\cotg{\operatorname{cotg}}}
+\newcommand\K{\mathrm K}
+\newcommand\R{\mathbb R}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{label={\color{pecteal}\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.6em}
+
+\endinput

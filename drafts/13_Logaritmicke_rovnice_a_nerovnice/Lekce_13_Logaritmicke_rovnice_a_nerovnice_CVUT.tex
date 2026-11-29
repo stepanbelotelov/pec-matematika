@@ -1,0 +1,494 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec}
+\pecnastav{CVUT}{13}
+\pecnovyvzhled
+
+\begin{document}
+
+\peczahlavi{Logaritmické rovnice a nerovnice}{PROSINEC}{Уравнения $\log_a f(x)=c$ и $\log f=\log g$, условия и «лишние корни», частное логарифмов, замена $t=\log x$, логарифмирование, неравенства и монотонность}
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (135 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+8 мин & Na úvod: Эци (угадывают, потом разбор) & 25 мин & Blok II: частное, замена, логарифм. \\
+4 мин & Opakování 12 — без тетради & 25 мин & Blok III: неравенства, Najdi chybu, тактика \\
+30 мин & Blok I: два типа, примеры 1–2, ловушки & 20 мин & Jakou metodou? + úlohy 7–20 \\
+15 мин & Praxe I (úlohy 1–6) + история & 3 мин & Shrnutí, Zkontroluj se \\
+5 мин & Matematická pauza (pH) & & \\
+\end{tabularx}
+\smallskip
+Главное за урок: \textbf{условия до преобразований, проверка в конце}. Если не успеваете — úlohy 13–16 и 19 переходят в начало лекции 14 как разминка.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: KOLIK LET JE ÖTZIMU?}
+\begin{minipage}[t]{0.6\linewidth}
+19 сентября 1991 года туристы нашли во льду Эцтальских Альп, на границе Австрии и Италии, мумию человека — его назвали Эци. Сколько ему лет?
+
+Помог углерод-14. Пока организм жив, доля радиоактивного углерода-14 в нём постоянна. После смерти она убывает: каждые \textbf{5730 лет} — вдвое (\cz{poločas rozpadu}). Если осталась доля $r$, то
+\[ \left(\tfrac12\right)^{t/5730}=r . \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[width=5.9cm,height=4.4cm,axis lines=left,xmin=0,xmax=20,ymin=0,ymax=1.08,
+  xtick={0,5,10,15,20},ytick={0.25,0.5,0.53,1},yticklabels={$\frac14$,$\frac12$,,1},
+  tick label style={font=\scriptsize},xlabel={\scriptsize $t$ (tisíce let)},ylabel={\scriptsize $N/N_0$},
+  xlabel style={yshift=4pt},
+  ylabel style={at={(axis description cs:0,1)},anchor=south west,rotate=-90,xshift=-4pt}]
+\addplot[pecteal,thick,domain=0:20,samples=80]{0.5^(x/5.73)};
+\addplot[pecred,dashed] coordinates {(0,0.53) (5.25,0.53) (5.25,0)};
+\addplot[only marks,mark size=1.6pt,pecteal] coordinates {(5.73,0.5) (11.46,0.25)};
+\node[font=\scriptsize,pecred,anchor=south west] at (axis cs:5.4,0.55) {0,53};
+\end{axis}
+\end{tikzpicture}\\[-1pt]
+{\raggedright\scriptsize\color{pecgrey}каждые 5730 лет углерода-14 становится вдвое меньше\par}
+\end{minipage}
+
+\smallskip
+\textbf{Вопросы к группе} (сначала угадайте):\\
+1) Какая доля углерода-14 останется через 11\,460 лет?\\
+2) В образце осталось 53\,\% исходного углерода-14. Сколько ему лет?\\
+\textbf{A)} около 2\,600\quad \textbf{B)} около 5\,300\quad \textbf{C)} около 10\,000\quad \textbf{D)} около 26\,000
+
+\textbf{Разбор.} 1) $11\,460=2\cdot5730$ — два полураспада: $\frac14$. 2) $\frac{t}{5730}=\log_{1/2}0,53=\frac{\log0,53}{\log0,5}\approx0,92$, $t\approx5250$ лет (\textbf{B}). По радиоуглеродному анализу Эци жил около 3300 года до н.\,э.
+
+\textbf{Вывод.} Неизвестное в показателе «достаём» логарифмом. Сегодня — обратная задача: неизвестное \textbf{под} логарифмом. Уравнения и неравенства с логарифмами, где главное — условия и проверка.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{FS ČVUT 2026:} во всех шести вариантах příklad 4 — логарифмическое уравнение (2 балла). Úloha 17 этого листа — один из них.
+\item \textbf{FIT ČVUT:} уравнение вида $\dfrac{\log f}{\log g}=2$ — vzorové zkoušky pro rok 2020 (příklad 12, 7 баллов) и 2022 (příklad 7); в 2027 — $\log^2$ в числителе (příklad 7). Úloha 18.
+\item \textbf{Неравенства:} FIT pro rok 2017 (příklad 14) и 2023 (příklad 8) — основание $\frac13$ и $\frac12$; MÚVS 2025/26 (úloha 8) — квадратное относительно $\log_2x$. Úlohy 19, 20.
+\item \textbf{FJFI (vzor, příklad 5):} разность и сумма логарифмов — тип примера 2.
+\end{enumerate}
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — похожая задача сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Řešené příklady, Teď ty и úlohy 1–16 — vlastní úlohy; úlohy 17–20 — из настоящих тестов ČVUT.\par}
+
+\begin{tabbox}{OPAKOVÁNÍ: LEKCE 12 (4 минуты, без тетради и конспекта)}
+a) $\log_2 32$.\qquad b) $\log_3\frac19$.\qquad c) $\log_6 4+\log_6 9$.\qquad d) Definiční obor $\log(5-x)$.\\
+e) Vyřešte $3^x=10$.\qquad f) Porovnejte $\log_{0,5}3$ a $\log_{0,5}2$.
+\end{tabbox}
+
+\section{Blok I: Rovnice s logaritmem}
+
+\begin{objevna}{A}{Zpátky k definici}
+Najděte $x$: a) $\log_2x=5$; b) $\log x=-2$; c) $\log_3(x-1)=2$; d) $\log_2x=\log_27$.\\
+e) Kolik řešení má rovnice $\log_2(x^2)=2$? A rovnice $2\log_2x=2$? Proč se počty liší, když „$\log_2x^2=2\log_2x$“?
+\end{objevna}
+
+\nadpis{Два основных типа}
+Для $a>0$, $a\ne1$:
+\begin{metoda}
+\begin{itemize}
+\item $\log_a f(x)=c \iff f(x)=a^c$ \quad (условие $f(x)>0$ выполнится само: $a^c>0$);
+\item $\log_a f(x)=\log_a g(x) \iff f(x)=g(x)$, где $f(x)>0$ \quad (раз $f=g$, то и $g>0$).
+\end{itemize}
+\end{metoda}
+\textbf{Порядок решения — всегда один и тот же:} 1) \textbf{\cz{podmínky}} — выписать условия для каждого логарифма \emph{исходного} уравнения (аргумент $>0$); 2) решить; 3) \textbf{\cz{zkouška}} — проверить корни по условиям.
+
+Свойства $\log f+\log g=\log(fg)$ и $2\log f=\log f^2$ \textbf{расширяют} область определения: после них появляются «лишние корни». Поэтому условия — \textbf{до} преобразований.
+
+\begin{priklad}{1}{jeden logaritmus, log = log}
+a) $\log_2(x+1)=3$: \ $x+1=2^3=8$, \ $x=7$.\\
+b) $\log(x^2-3x)=1$: \ $x^2-3x=10$, \ $x^2-3x-10=0$, \ $x=5$ nebo $x=-2$. Условие $x^2-3x>0$: при обоих корнях $x^2-3x=10>0$. \ $\K=\{-2;\,5\}$.\\
+c) $\log_3(2x-1)=\log_3(x+4)$: \ $2x-1=x+4$, \ $x=5$; условие $2\cdot5-1=9>0$\ok.
+\proc{почему в b) подходит и отрицательный корень $x=-2$?}
+\end{priklad}
+
+\begin{tedty}{1}
+Vyřešte: a) $\log_5(3x-1)=2$;\quad b) $\ln(x+2)=0$;\quad c) $\log_2(x^2-7)=\log_2(6x)$;\quad d) $\log(x^2+9)=1$.
+\end{tedty}
+
+\begin{priklad}{2}{součet a rozdíl logaritmů}
+a) $\log_2x+\log_2(x-2)=3$. \ Podmínky: $x>0$, $x-2>0$ $\Rightarrow$ $x>2$.\\
+$\log_2\bigl(x(x-2)\bigr)=3$ $\Rightarrow$ $x^2-2x=8$ $\Rightarrow$ $x=4$ nebo $x=-2$. Условию $x>2$ отвечает только $x=4$. \ $\K=\{4\}$.
+
+b) $\log_3(x+6)-\log_3(x-2)=2$. \ Podmínky: $x>2$.\\
+$\log_3\dfrac{x+6}{x-2}=2$ $\Rightarrow$ $\dfrac{x+6}{x-2}=9$ $\Rightarrow$ $x+6=9x-18$ $\Rightarrow$ $x=3$\ok.
+
+c) $2\log x=\log(5x-6)$. \ Podmínky: $x>0$, $5x-6>0$ $\Rightarrow$ $x>\frac65$.\\
+$\log x^2=\log(5x-6)$ $\Rightarrow$ $x^2-5x+6=0$ $\Rightarrow$ $x=2$, $x=3$ — оба $>\frac65$\ok.
+\proc{почему в a) «появился» корень $x=-2$, хотя $\log_2(-2)$ не существует? (Посмотрите на $\log_2\bigl(x(x-2)\bigr)$ при $x=-2$.)}
+\end{priklad}
+
+\begin{tedty}{2}
+Vyřešte: a) $\log x+\log(x-3)=1$;\quad b) $\log_2(x+1)-\log_2(x-1)=1$;\quad c) $\log_5x+\log_5(x+4)=1$;\quad d) $2\log_3x=\log_3(x+6)$.
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: PĚT PASTÍ}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item Условия выписываем \textbf{до} преобразований: после $\log f+\log g=\log(fg)$ их уже не видно.
+\item $\log x^2\ne2\log x$ по области: $\log x^2=2\log|x|$ определён при $x\ne0$, а $2\log x$ — только при $x>0$.
+\item $\dfrac{\log f}{\log g}=2$ — это \textbf{не} $\log\dfrac fg=2$. Это $\log f=2\log g=\log g^2$, плюс $g>0$ и $g\ne1$ (знаменатель $\ne0$).
+\item В неравенстве с основанием $0<a<1$ знак меняется: $\log_{1/2}x>\log_{1/2}3 \iff 0<x<3$.
+\item Ответ без проверки условий на тесте почти всегда ловится: среди вариантов есть «два корня» с лишним корнем и «rovnice nemá řešení».
+\end{itemize}
+\end{tabbox}
+
+\begin{tabbox}{Z HISTORIE: JAK FYZIKA NAUČILA DATOVAT MINULOST}
+В 1949 году американский химик \textbf{Уиллард Либби} предложил радиоуглеродный метод. Углерод-14 рождается в атмосфере под действием космических лучей, попадает в растения, а через еду — во всех живых существ. После смерти новый углерод не поступает, а старый распадается. Измерив, сколько осталось, можно найти возраст по формуле $t=5730\cdot\log_{1/2}r$. Метод проверили на предметах известного возраста — на дереве из гробниц египетских фараонов, — и в 1960 году Либби получил Нобелевскую премию по химии.
+
+\textbf{Вопросы классу:} 1) Сколько лет образцу, в котором осталось 25\,\% углерода-14? 12,5\,\%? 2) Почему метод не годится для костей динозавров (66 млн лет)? 3) На сколько процентов уменьшается доля углерода-14 за 1000 лет? ($\log2\approx0,301$)
+\end{tabbox}
+
+\section{Praxe I: rovnice s logaritmem}
+
+\begin{uloha}{Úloha 1: Definice\vlastni}
+Řešením rovnice $\log_2(x-3)=4$ je
+\opts{7}{19}{11}{16}{35}
+\end{uloha}
+
+\begin{uloha}{Úloha 2: Kvadratický argument\vlastni}
+Množina řešení rovnice $\log(x^2-21)=2$ je
+\opts{$\{11\}$}{$\{-11;\,11\}$}{$\{-11\}$}{$\emptyset$}{$\{10\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha 3: Součet logaritmů\vlastni}
+Řešením rovnice $\log_3x+\log_3(x-8)=2$ je
+\opts{9 a $-1$}{9}{$-1$}{10}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha 4: Rozdíl logaritmů\vlastni}
+Řešením rovnice $\log_2(x+7)-\log_2x=3$ je
+\opts{1}{7}{$\frac18$}{3}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha 5: Dvojnásobek logaritmu\vlastni}
+Množina řešení rovnice $2\log x=\log(2x+3)$ je
+\opts{$\{-1;\,3\}$}{$\{-1\}$}{$\{3\}$}{$\{1\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha 6: Logaritmus logaritmu\vlastni}
+Řešením rovnice $\log_2(\log_3x)=1$ je
+\opts{6}{8}{9}{3}{2}
+\end{uloha}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: CITRON, VODA A OCEÁN — STUPNICE pH}
+\begin{minipage}[t]{0.68\linewidth}
+Кислотность раствора измеряют числом pH:
+\[ \mathrm{pH}=-\log\,[\mathrm H^+], \]
+где $[\mathrm H^+]$ — концентрация ионов водорода (моль/л). У чистой воды pH 7, у лимонного сока — около 2, у морской воды сейчас около 8,1. С начала промышленной эпохи океан поглощал углекислый газ, и его pH снизился примерно с 8,2 до 8,1.
+
+\textbf{Вопросы классу} (вдвоём, 4 минуты):\\
+1) Во сколько раз ионов водорода в лимонном соке больше, чем в воде?\\
+2) pH океана упал на 0,1. На сколько процентов выросла концентрация $[\mathrm H^+]$? ($10^{0,1}\approx1,26$)\\
+3) При каком pH ионов водорода в 1000 раз больше, чем в воде? Решите как уравнение.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}\vspace{2pt}
+\begin{tikzpicture}[x=1cm,y=0.3cm,font=\scriptsize]
+\shade[bottom color=pecred!45,top color=pecblue!45] (0,0) rectangle (0.35,14);
+\draw[pecgrey] (0,0) rectangle (0.35,14);
+\foreach \y in {0,7,14} \node[left,pecgrey] at (0,\y) {\y};
+\foreach \y/\l/\t in {1.5/0.6/žaludeční šťáva,2/2.1/citron,5/5/káva,7/6.6/čistá voda,8.1/8.2/mořská voda,10/10/mýdlo}
+  {\draw (0.35,\y) -- (0.5,\y) -- (0.62,\l); \node[right,inner sep=1.5pt] at (0.62,\l) {\t};}
+\end{tikzpicture}\\
+{\scriptsize\color{pecgrey}$-1$ по шкале $=$ $\times10$ ионов водорода}
+\end{minipage}
+\end{tabbox}
+
+\section{Blok II: Podíl logaritmů, substituce, logaritmování}
+
+\begin{objevna}{B}{Podíl, nebo rozdíl?}
+Spočítejte: $\dfrac{\log_29}{\log_23}$ a $\log_29-\log_23$. Pak najděte $x$: $\dfrac{\log_2x}{\log_23}=2$.
+\end{objevna}
+
+\nadpis{Три новых приёма}
+\begin{metoda}
+\begin{itemize}
+\item \textbf{Частное логарифмов:} $\dfrac{\log_a f}{\log_a g}=k \iff \log_a f=k\log_a g=\log_a g^k \iff f=g^k$; \ условия $f>0$, $g>0$, $g\ne1$.
+\item \textbf{Замена} $t=\log_a x$: уравнение становится квадратным относительно $t$; затем $x=a^t$.
+\item \textbf{Логарифмирование:} $x^{\log x}=\dots$ — берём $\log$ обеих частей (обе положительны при $x>0$): $\log\bigl(x^{\log x}\bigr)=(\log x)^2$.
+\end{itemize}
+\end{metoda}
+
+\begin{priklad}{3}{podíl logaritmů}
+$\dfrac{\log_2(x+10)}{\log_2(x-2)}=2$. \ Podmínky: $x+10>0$, $x-2>0$, $x-2\ne1$ $\Rightarrow$ $x>2$, $x\ne3$.\\[2pt]
+$\log_2(x+10)=2\log_2(x-2)=\log_2(x-2)^2$ $\Rightarrow$ $x+10=(x-2)^2$ $\Rightarrow$ $x^2-5x-6=0$ $\Rightarrow$ $x=6$ nebo $x=-1$\spatne.\\[2pt]
+Zkouška: $\dfrac{\log_216}{\log_24}=\dfrac42=2$\ok. \ $\K=\{6\}$.
+\proc{откуда условие $x\ne3$ и что было бы при $x=3$?}
+\end{priklad}
+
+\begin{tedty}{3}
+Vyřešte: a) $\dfrac{\log_5(x+3)}{\log_5(x-3)}=2$;\quad b) $\dfrac{\log(2x+3)}{\log x}=2$;\quad c) $\dfrac{\log_3(x^2-5)}{\log_3(x+1)}=1$.
+\end{tedty}
+
+\begin{priklad}{4}{substituce $t=\log_a x$}
+a) $\log_2^2x-3\log_2x+2=0$. \ Podmínky: $x>0$. \ $t=\log_2x$: $t^2-3t+2=0$, $t=1$ nebo $t=2$ $\Rightarrow$ $x=2$, $x=4$.\\
+b) $\log^2x-\log x^2-3=0$. \ Podmínky: $x>0$, поэтому $\log x^2=2\log x$. \ $t^2-2t-3=0$, $t=3$ nebo $t=-1$ $\Rightarrow$ $x=1000$, $x=\frac1{10}$.
+\proc{почему в b) можно заменить $\log x^2$ на $2\log x$, хотя в ловушках сказано «нельзя»?}
+\end{priklad}
+
+\begin{priklad}{5}{logaritmování}
+$x^{\log x}=100x$. \ Podmínky: $x>0$. Обе части положительны — логарифмируем:\\
+$(\log x)^2=\log100+\log x=2+\log x$ $\Rightarrow$ $t^2-t-2=0$ $\Rightarrow$ $t=2$ nebo $t=-1$ $\Rightarrow$ $x=100$, $x=\frac1{10}$.
+\proc{почему $x^{\log x}$ нельзя «просто» упростить без логарифмирования?}
+\end{priklad}
+
+\begin{tedty}{4}
+Vyřešte: a) $\log^2x-3\log x+2=0$;\quad b) $\log_3^2x-\log_3x^2=3$;\quad c) $x^{\log_2x}=16$;\quad d) $\log_2x+\log_x2=\frac52$.
+\end{tedty}
+
+\section{Blok III: Logaritmické nerovnice}
+
+\begin{objevna}{C}{Roste, nebo klesá?}
+Pro která $x$ platí $\log_2x>3$? A $\log_{1/2}x>3$? Nakreslete oba grafy (lekce 12) a vysvětlete, proč se znak „otočil“.
+\end{objevna}
+
+\nadpis{Неравенства и монотонность}
+\begin{minipage}[t]{0.58\linewidth}
+\begin{itemize}
+\item $a>1$ (функция растёт): $\log_a f>\log_a g \iff f>g>0$.
+\item $0<a<1$ (функция убывает): $\log_a f>\log_a g \iff 0<f<g$.
+\item Число записываем как логарифм: $3=\log_28$, \ $-1=\log_{1/3}3$.
+\item Условия ($f>0$, $g>0$) пересекаем с ответом.
+\item Квадратное относительно $\log$: замена $t=\log_a x$, решаем по $t$, затем переводим в $x$ (при $a>1$ знаки сохраняются).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5cm,axis lines=middle,xmin=0,xmax=11,ymin=-4.2,ymax=4.2,
+  xtick={1,8},xticklabels={1,8},ytick={-3,3},tick label style={font=\scriptsize},
+  xlabel={\scriptsize $x$},ylabel={\scriptsize $y$}]
+\fill[pecblue!18] (axis cs:8,0) rectangle (axis cs:11,4.2);
+\fill[pecred!18] (axis cs:0,-4.2) rectangle (axis cs:0.125,4.2);
+\addplot[pecblue,thick,domain=0.06:11,samples=120]{ln(x)/ln(2)} node[pos=0.93,above left,font=\scriptsize]{$\log_2x$};
+\addplot[pecred,thick,domain=0.06:11,samples=120]{-ln(x)/ln(2)} node[pos=0.93,below left,font=\scriptsize]{$\log_{1/2}x$};
+\addplot[pecgrey,dashed,domain=0:11]{3} node[pos=0.5,above,font=\scriptsize]{$y=3$};
+\addplot[only marks,mark size=1.5pt,black] coordinates {(8,3) (0.125,3)};
+\node[font=\scriptsize,pecred,anchor=west] at (axis cs:0.25,-3.4) {$0<x<\frac18$};
+\node[font=\scriptsize,pecblue,anchor=north] at (axis cs:9.5,-0.3) {$x>8$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{priklad}{6}{nerovnice}
+a) $\log_2(x-1)<3$: \ $0<x-1<2^3=8$ $\Rightarrow$ $x\in(1;9)$.\\
+b) $\log_{1/3}(2x+1)\ge-1$: основание $<1$, знак меняется: $0<2x+1\le\left(\frac13\right)^{-1}=3$ $\Rightarrow$ $x\in\left(-\frac12;1\right\rangle$.\\
+c) $\log(x+1)+\log(x-1)<\log8$: \ podmínky $x>1$; \ $x^2-1<8$ $\Rightarrow$ $-3<x<3$; с условием: $x\in(1;3)$.
+\proc{почему в c) ответ не $(-3;3)$?}
+\end{priklad}
+
+\begin{tedty}{5}
+Řešte: a) $\log_3(x+2)>2$;\quad b) $\log_{1/2}(x-3)>-2$;\quad c) $\ln(x^2-3)\le0$;\quad d) $\log_2x+\log_2(x-6)\le4$.
+\end{tedty}
+
+\begin{priklad}{7}{kvadratická nerovnice v logaritmu}
+$\log_3^2x-\log_3x-6\le0$. \ Podmínky: $x>0$. \ $t=\log_3x$: $t^2-t-6\le0$ $\Rightarrow$ $(t-3)(t+2)\le0$ $\Rightarrow$ $-2\le t\le3$ $\Rightarrow$ $3^{-2}\le x\le3^3$ $\Rightarrow$ $x\in\left\langle\frac19;27\right\rangle$.
+\proc{почему при переходе от $t$ к $x$ знаки неравенства не меняются?}
+\end{priklad}
+
+\begin{tedty}{6}
+Řešte: a) $\log_2^2x-\log_2x-2>0$;\quad b) $\log^2x+\log x\le2$.
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: ČTYŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «$\log_2x+\log_2(x-3)=2$ $\Rightarrow$ $x(x-3)=4$ $\Rightarrow$ $x=4$ nebo $x=-1$.»\\
+\textbf{Jana:} «$\log_{1/2}(x-1)>1$ $\Rightarrow$ $x-1>\frac12$ $\Rightarrow$ $x>\frac32$.»\\
+\textbf{Marek:} «$\dfrac{\log(x+3)}{\log x}=2$ $\Rightarrow$ $\log\dfrac{x+3}{x}=2$ $\Rightarrow$ $\dfrac{x+3}{x}=100$.»\\
+\textbf{Lukáš:} «$2\log x=\log9$ $\Rightarrow$ $\log x^2=\log9$ $\Rightarrow$ $x=\pm3$.»\\[2pt]
+Найдите ошибку в каждом решении и исправьте её.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{★ TAKTIKA U ZKOUŠKY: LOGARITMICKÁ ROVNICE ZA 4 MINUTY}
+\begin{enumerate}
+\item Условия: каждый аргумент $>0$; переменное основание $>0$ и $\ne1$; логарифм в знаменателе $\ne0$.
+\item Свести к виду «$\log=$ число» или «$\log=\log$» (свойства).
+\item Повторяется $\log x$ — замена $t$; $x$ и в основании степени, и в показателе — логарифмировать.
+\item Неравенство: основание $>1$ — знак сохраняется, $<1$ — меняется; ответ пересечь с условиями.
+\item Проверка корней по условиям — один из вариантов почти всегда «с лишним корнем».
+\end{enumerate}
+\end{tabbox}
+
+\section{Praxe II: podíl, substituce, nerovnice}
+
+\begin{tabbox}[pecblue]{JAKOU METODOU? (не решайте — только выберите метод)}
+A — определение ($\log=$ число), B — свойства (собрать в один логарифм), C — частное: $f=g^k$, D — замена $t=\log x$, E — логарифмирование, F — неравенство (монотонность).\par\smallskip
+1) $\log_4(x-1)=2$\qquad 2) $\log x+\log(x+9)=1$\qquad 3) $\dfrac{\log_2(x+2)}{\log_2x}=2$\\[2pt]
+4) $\log^2x=\log x+6$\qquad 5) $x^{\log_3x}=81$\qquad 6) $\log_{0,2}(x-1)>0$\\[2pt]
+Из лекции 12 (решите): 7) $\log_8 4$\qquad 8) definiční obor $\ln(4-x^2)$
+\end{tabbox}
+
+\begin{uloha}{Úloha 7: Substituce\vlastni}
+Součin všech řešení rovnice $\log_2^2x-5\log_2x+6=0$ je
+\opts{5}{6}{12}{32}{64}
+\end{uloha}
+
+\begin{uloha}{Úloha 8: Podíl logaritmů\vlastni}
+Množina řešení rovnice $\dfrac{\log_3(x+1)}{\log_3(x-1)}=2$ je
+\opts{$\{0;\,3\}$}{$\{3\}$}{$\{0\}$}{$\{2\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha 9: Logaritmování\vlastni}
+Kolik řešení má rovnice $x^{\log x}=1000x^2$?
+\opts{0}{1}{2}{3}{nekonečně mnoho}
+\end{uloha}
+
+\begin{uloha}{Úloha 10: Základ menší než 1\vlastni}
+Množina řešení nerovnice $\log_{1/2}(x-2)>-3$ je
+\opts{$(10;\infty)$}{$(2;10)$}{$(-\infty;10)$}{$(2;\infty)$}{$(-6;10)$}
+\end{uloha}
+
+\begin{uloha}{Úloha 11: Neostrá nerovnost\vlastni}
+Množina řešení nerovnice $\log_2(x-1)\le2$ je
+\opts{$(-\infty;5\rangle$}{$\langle1;5\rangle$}{$(1;5\rangle$}{$(1;5)$}{$\langle5;\infty)$}
+\end{uloha}
+
+\begin{uloha}{Úloha 12: Součet logaritmů\vlastni}
+Řešením rovnice $\log(x-2)+\log(x+1)=1$ je
+\opts{4 a $-3$}{$-3$}{4}{12}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha 13: Oba kořeny?\vlastni}
+Součet všech řešení rovnice $\log_2(x^2-4x)=5$ je
+\opts{8}{4}{$-4$}{12}{32}
+\end{uloha}
+
+\begin{uloha}{Úloha 14: Kvadratická nerovnice v logaritmu\vlastni}
+Množina řešení nerovnice $\log_3^2x-\log_3x-2<0$ je
+\opts{$(-1;2)$}{$\left(\frac13;9\right)$}{$(0;9)$}{$(3;9)$}{$\left(\frac19;3\right)$}
+\end{uloha}
+
+\begin{uloha}{Úloha 15: Kombinace vlastností\vlastni}
+Řešením rovnice $2\log x-\log(x-1)=\log4$ je
+\opts{2}{2 a $-2$}{4}{1}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha 16 (★ pro rychlé): Proměnný základ\vlastni}
+Množina řešení rovnice $\log_x(6-x)=2$ je
+\opts{$\{2\}$}{$\{-3\}$}{$\{-3;\,2\}$}{$\{6\}$}{$\emptyset$}
+\end{uloha}
+
+\section{Úlohy z reálných přijímacích testů ČVUT}
+
+\begin{tabbox}[pecpurple]{★ NA CO SI DÁT POZOR}
+\begin{itemize}
+\item Все четыре задачи — из настоящих образцов ČVUT; условия — дословно, варианты сохранены.
+\item FS ČVUT — открытая задача (ответ числом), FIT — пять вариантов, MÚVS — варианты a)–e).
+\item Похожие задачи всех лет — в банке задач на сайте (фильтр «Téma 13»).
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha 17 --- FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ-3 (příklad 4, 2 body)}
+V oboru $\R$ řešte rovnici $\log_4x-\log_4(2-x)=1$.
+\end{uloha}
+
+\begin{uloha}{Úloha 18 --- FIT ČVUT, vzorová přijímací zkouška pro rok 2020 (příklad 12, 7 bodů)}
+Rozhodněte, které tvrzení o řešeních rovnice $\dfrac{\log_3(5x+4)}{\log_3(x-4)}=2$ je pravdivé.
+\begin{tvrzeni}
+\item Rovnice nemá řešení.
+\item Součet všech řešení je 13.
+\item Rovnice má jedno řešení.
+\item Žádná z ostatních možností není správná.
+\item Rovnice má dvě řešení a jejich součet je 11.
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 19 --- FIT ČVUT, vzorová přijímací zkouška pro rok 2023 (příklad 8, 7 bodů)}
+Najděte všechna reálná řešení nerovnice $\log_{\frac12}(x^2)-\log_{\frac12}(x-1)<0$.
+\begin{tvrzeni}
+\item $x\in(0,1)$
+\item Žádná z ostatních možností není správná.
+\item Všechna reálná čísla.
+\item $x\in(-\infty,-1)$
+\item $x\in(1,\infty)$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 20 --- MÚVS ČVUT, vzorový test z matematiky AR 2025/26, Ekonomika a management (úloha 8, 1 bod)}
+Množina všech reálných čísel, pro která platí $\log_2^2x-\log_2x-2<0$, je rovna množině
+\begin{tvrzenimala}
+\item $(-\infty,+\infty)$
+\item $\emptyset$
+\item $(-\infty,1)\cup(2,\infty)$
+\item $\left(\frac12,\ 4\right)$
+\item žádná z odpovědí a), b), c), d) není správná
+\end{tvrzenimala}
+\end{uloha}
+
+\zdroj{Zdroje: FS ČVUT — Přijímací zkouška z matematiky 2026 (fs.cvut.cz); FIT ČVUT — Vzorové přijímací zkoušky pro rok 2020 a 2023 (fit.cvut.cz); MÚVS ČVUT — Vzorový test z matematiky AR 2025/26 (muvs.cvut.cz). Ötzi: Jihotyrolské archeologické muzeum (iceman.it). Radiokarbonová metoda: W.\,F. Libby, Nobelova cena za chemii 1960.}
+
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+$\log_a f=c \iff f=a^c$\\
+$\log_a f=\log_a g \iff f=g$, \ $f>0$\\
+Сначала \textbf{условия}, в конце \textbf{проверка}\\
+$\log f+\log g=\log(fg)$ — только при $f,g>0$\\
+$2\log x=\log x^2$ — только при $x>0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+$\dfrac{\log_a f}{\log_a g}=k \iff f=g^k$ \ ($g>0$, $g\ne1$)\\
+$t=\log_a x$ — квадратное уравнение по $t$\\
+$x^{\log x}$ — логарифмировать обе части\\
+$a>1$: \ $\log_a f>\log_a g \iff f>g>0$\\
+$0<a<1$: \ $\log_a f>\log_a g \iff 0<f<g$
+\end{minipage}
+\end{tabbox}
+
+\needspace{9\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & решать $\log_a f=c$ и $\log f=\log g$ & пример 1 $\to$ úlohy 1, 2, 6\\
+\zaskrtni & собирать сумму и разность в один логарифм, отсеивать лишние корни & пример 2 $\to$ úlohy 3–5, 12, 13, 15, 17\\
+\zaskrtni & решать уравнения с частным логарифмов & пример 3 $\to$ úlohy 8, 18\\
+\zaskrtni & применять замену и логарифмирование & примеры 4, 5 $\to$ úlohy 7, 9, 16\\
+\zaskrtni & решать логарифмические неравенства & примеры 6, 7 $\to$ úlohy 10, 11, 14, 19, 20\\
+\end{tabularx}
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 13 dostanete na samostatném listu. Příště: téma 14 „Goniometrické funkce“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+logaritmická rovnice & логарифмическое уравнение & substituce & замена переменной \\
+logaritmická nerovnice & логарифмическое неравенство & logaritmovat & логарифмировать \\
+podmínky (řešitelnosti) & условия (область допустимых значений) & podíl / součin logaritmů & частное / произведение логарифмов \\
+zkouška & проверка & množina řešení & множество решений \\
+kořen rovnice & корень уравнения & rovnice nemá řešení & уравнение не имеет решений \\
+součet / součin všech řešení & сумма / произведение всех решений & poločas rozpadu & период полураспада \\
+\bottomrule
+\end{tabularx}}
+
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к тестовым úlohám 1–20 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Opakování & a) 5; b) $-2$; c) $\log_636=2$; d) $(-\infty;5)$; e) $x=\log_310=\frac1{\log3}\approx2,10$; f) $\log_{0,5}3<\log_{0,5}2$ (основание $<1$).\\
+Objevné A–C & A) a) 32; b) 0,01; c) 10; d) 7; e) $\log_2(x^2)=2$: $x=\pm2$ — два решения; $2\log_2x=2$: только $x=2$ — $\log_2x$ требует $x>0$, а $\log_2x^2$ — только $x\ne0$. \ B) $\frac{\log_29}{\log_23}=\frac{2\log_23}{\log_23}=2$; $\log_29-\log_23=\log_23\approx1,58$; $\log_2x=2\log_23=\log_29$, $x=9$. \ C) $\log_2x>3 \iff x>8$; $\log_{1/2}x>3 \iff 0<x<\frac18$ — функция $\log_{1/2}x$ убывает.\\
+Teď ty 1–2 & 1) a) $\frac{26}3$; b) $-1$; c) 7 ($x=-1$ не подходит: $6x<0$); d) $\pm1$. \ 2) a) 5 ($-2$\spatne); b) 3; c) 1 ($-5$\spatne); d) 3 ($-2$\spatne).\\
+Z historie & 1) 25\,\% $=\frac14$ — два полураспада, 11\,460 лет; 12,5\,\% $=\frac18$ — три, 17\,190 лет. 2) $66\,000\,000:5730\approx11\,500$ полураспадов — остаётся $\left(\frac12\right)^{11\,500}$, ничего не измерить (предел метода — около 50\,000 лет). 3) $\left(\frac12\right)^{1000/5730}=10^{-0,301\cdot0,1745}\approx10^{-0,053}\approx0,886$ — примерно на 11,4\,\%.\\
+Mat. pauza & 1) $10^{7-2}=10^5=100\,000$ раз. 2) в $10^{0,1}\approx1,26$ раза — на 26\,\%. 3) $[\mathrm H^+]=1000\cdot10^{-7}=10^{-4}$ $\Rightarrow$ pH 4.\\
+Teď ty 3–4 & 3) a) 6 (1\spatne); b) 3 ($-1$\spatne); c) 3 ($-2$\spatne: $x+1<0$). \ 4) a) 10; 100. \ b) 27; $\frac13$. \ c) 4; $\frac14$. \ d) 4; $\sqrt2$ ($t+\frac1t=\frac52$ $\Rightarrow$ $t=2$ nebo $t=\frac12$).\\
+Teď ty 5–6 & 5) a) $(7;\infty)$; b) $(3;7)$; c) $\langle-2;-\sqrt3)\cup(\sqrt3;2\rangle$; d) $(6;8\rangle$. \ 6) a) $\left(0;\frac12\right)\cup(4;\infty)$; b) $\left\langle\frac1{100};10\right\rangle$.\\
+Najdi chybu & Petr: $x=-1$ не входит в условия ($x>3$): $\K=\{4\}$. Jana: основание $<1$, знак меняется: $0<x-1<\frac12$, $x\in\left(1;\frac32\right)$. Marek: частное логарифмов — не логарифм частного: $\log(x+3)=2\log x$ $\Rightarrow$ $x+3=x^2$ $\Rightarrow$ $x=\frac{1+\sqrt{13}}2$ (второй корень $<0$). Lukáš: $2\log x$ требует $x>0$ $\Rightarrow$ только $x=3$.\\
+Jakou metodou? & 1 A; 2 B; 3 C; 4 D; 5 E (или D после логарифмирования); 6 F. Из лекции 12: 7) $\frac23$; 8) $(-2;2)$.\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–20]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 B & $x-3=16$, $x=19$ & 11 C & $0<x-1\le4$ $\Rightarrow$ $(1;5\rangle$\\
+2 B & $x^2=121$; оба корня дают аргумент $100>0$ & 12 C & $x^2-x-12=0$: 4; $-3$\spatne\ ($x>2$)\\
+3 B & $x^2-8x-9=0$: 9; $-1$\spatne\ ($x>8$) & 13 B & $x^2-4x-32=0$: $8$ и $-4$, оба подходят; сумма 4\\
+4 A & $\frac{x+7}x=8$, $x=1$ & 14 B & $-1<t<2$ $\Rightarrow$ $\frac13<x<9$\\
+5 C & $x^2-2x-3=0$: 3; $-1$\spatne & 15 A & $\frac{x^2}{x-1}=4$ $\Rightarrow$ $(x-2)^2=0$, $x=2$\\
+6 C & $\log_3x=2$, $x=9$ & 16 A & $6-x=x^2$: 2; $-3$\spatne\ (основание $>0$, $\ne1$)\\
+7 D & $t=2$, $t=3$: $x=4$, $8$; $4\cdot8=32$ & 17 & $\frac x{2-x}=4$, $x=\frac85\in(0;2)$\\
+8 B & $x+1=(x-1)^2$: 3; $0$\spatne\ ($x>1$, $x\ne2$) & 18 C & $x^2-13x+12=0$: 12; $1$\spatne\ ($x>4$, $x\ne5$)\\
+9 C & $t^2-2t-3=0$: $x=1000$, $\frac1{10}$ & 19 E & $x>1$; $\frac{x^2}{x-1}>1 \iff x^2-x+1>0$ — всегда\\
+10 B & $0<x-2<8$ $\Rightarrow$ $(2;10)$ & 20 d & $-1<t<2$ $\Rightarrow$ $\left(\frac12;4\right)$\\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом: \texttt{check\_13.py}, \texttt{plug\_13.py}.
+\end{ucitel}
+
+\end{document}
