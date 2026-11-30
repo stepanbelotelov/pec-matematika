@@ -472,7 +472,8 @@ mtable[rowlines^="solid"][columnlines^="solid"]:not([rowlines*="none"]):not([col
 .pb-task math { font-family: "Noto Sans Math", math; }
 .pb-task .m.pb-f { display: inline-block; padding: 0 6px; margin: 0 1px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); white-space: nowrap; line-height: 1.5; vertical-align: baseline; color: var(--fg) }
 .pb-task .pb-fgroup { display: grid; gap: 8px; justify-items: start; margin: 8px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); overflow-x: auto; color: var(--fg) }
-.pb-task .pb-fgroup .m { display: inline-block; white-space: nowrap }
+.pb-task .pb-fgroup .m { display: inline; white-space: normal } /* длинная формула переносится в местах, которые расставляет typeset (после =, <, запятой) */
+.pb-task .m.pb-f { max-width: 100%; overflow-x: auto; vertical-align: middle }
 .pb-task .pb-fgroup math { math-style: normal; font-size: 1.12em }
 .pb-task .pb-fgroup .pb-punct { margin-left: 1px }
 .pb-task .eopts.pb-short { grid-template-columns: repeat(var(--pbn, 4), minmax(0, 1fr)) }
