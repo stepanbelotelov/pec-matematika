@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Math&display=swap">
 <style>
 /* Layout: тёмная полоса как титул листов курса + числовая ось курса (1…35); ниже «тема недели» и темы по месяцам на клетчатой бумаге; шпаргалка и самопроверка — в выезжающей панели */
 :root {
@@ -853,6 +853,25 @@ mtable[rowlines^="solid"][columnlines^="solid"]:not([rowlines*="none"]):not([col
 /* VŠE: модуль — обычная плитка сетки (не полоса во всю ширину), кнопка как у соседних плиток */
 .line-vse .bankmod > .foot { align-self: stretch; margin-top: auto; padding-top: 8px }
 
+
+/* ===== Банк задач: формулы в окошке (вариант B) — чип в строке, длинная формула отдельной строкой ===== */
+.pb-task math { font-family: "Noto Sans Math", math; }
+.pb-task .m.pb-f { display: inline-block; padding: 0 6px; margin: 0 1px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); white-space: nowrap; line-height: 1.5; vertical-align: baseline; color: var(--fg) }
+.pb-task .pb-fgroup { display: grid; gap: 8px; justify-items: start; margin: 8px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); overflow-x: auto; color: var(--fg) }
+.pb-task .pb-fgroup .m { display: inline; white-space: normal } /* длинная формула переносится в местах, которые расставляет typeset (после =, <, запятой) */
+.pb-task .m.pb-f { max-width: 100%; overflow-x: auto; vertical-align: middle }
+.pb-task .pb-fgroup math { math-style: normal; font-size: 1.12em }
+.pb-task .pb-fgroup .pb-punct { margin-left: 1px }
+.pb-task .eopts.pb-short { grid-template-columns: repeat(var(--pbn, 4), minmax(0, 1fr)) }
+.pb-task .eopts.pb-short.pb-many { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) }
+@media (max-width: 480px) {
+  .pb-task .eopts.pb-short[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .pb-task .eopts.pb-short[data-n="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .pb-task .eopts.pb-short[data-n="5"] .eopt:not(.pb-wide) { grid-column: span 2 }
+}
+.pb-task .eopts.pb-short .pb-wide { grid-column: 1 / -1 }
+.line-cvut .pb-task .m.pb-f { border-radius: 0; border-color: var(--line-hi); background: rgba(92,225,230,.07) }
+.line-cvut .pb-task .pb-fgroup { border-radius: 0; border-color: var(--line-hi); background: rgba(92,225,230,.06) }
 </style>
 
 </head><body><!--BODY-->
@@ -1690,7 +1709,7 @@ function showBank() {
   function renderMore(focusNew) {
     const chunk = shownAll.slice(rendered, rendered + PB_PAGE); if (!chunk.length) return;
     const cards = chunk.map((t) => pbCard(t, paintStat)); const frag = document.createDocumentFragment(); cards.forEach((c) => frag.append(c)); list.append(frag);
-    rendered += chunk.length; cards.forEach((c) => typeset(c));
+    rendered += chunk.length; cards.forEach((c) => pbTypeset(c));
     const rest = shownAll.length - rendered; moreWrap.hidden = rest <= 0;
     more.textContent = `Показать ещё ${Math.min(PB_PAGE, rest)} (осталось ${rest})`;
     if (focusNew) { cards[0].tabIndex = -1; cards[0].focus(); }
@@ -1731,18 +1750,89 @@ function showBank() {
   }
   draw();
 }
+
+/* ---- банк: формулы в окошке (вариант B). Короткая формула — чип в строке; дробь, корень, система, множество
+   или длинное выражение — отдельной строкой; несколько таких подряд — одно окошко, по строке на формулу. ---- */
+function pbIsBlock(tex) {
+  const t = tex.trim();
+  if (/^\\[dt]?frac\s*\{?-?\d+\}?\s*\{?\d+\}?$/.test(t)) return false; // ½ в тексте остаётся в строке
+  if (/\\[dt]?frac|\\sqrt|\\begin|\\cases|\\binom|\\sum|\\int|\\lim|\\overline/.test(t)) return true;
+  if (/\\\{/.test(t) && t.length > 12) return true;
+  return t.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}\s]/g, "").length > 28;
+}
+function pbArrange(box) {
+  const ms = [...box.querySelectorAll(".m[data-tex]")];
+  if (!ms.length) return;
+  const lone = (t) => /^\s*(-?\d+([.,]\d+)?|[A-Za-z]|\\[a-zA-Z]+)\s*$/.test(t);
+  ms.forEach((s) => s.classList.add(lone(s.dataset.tex) ? "pb-fs" : pbIsBlock(s.dataset.tex) ? "pb-fb" : "pb-f"));
+  // знак препинания сразу после отдельной формулы переезжает в её окошко
+  box.querySelectorAll(".m.pb-fb").forEach((s) => {
+    const n = s.nextSibling;
+    if (n && n.nodeType === 3) { const m = /^\s*([,.;:])/.exec(n.data); if (m) { s.after(el("span", "pb-punct", m[1])); n.data = n.data.slice(m[0].length); } }
+  });
+  // подряд идущие отдельные формулы (между ними только пробелы) — в одно окошко
+  box.querySelectorAll(".m.pb-fb").forEach((s) => {
+    if (s.closest(".pb-fgroup")) return;
+    const g = el("span", "pb-fgroup"); s.before(g);
+    let cur = s;
+    while (cur) {
+      const line = el("span", "pb-fline"); let next = cur.nextSibling;
+      line.append(cur);
+      if (next && next.nodeType === 1 && next.classList.contains("pb-punct")) { const nn = next.nextSibling; line.append(next); next = nn; }
+      g.append(line);
+      let probe = next;
+      while (probe && probe.nodeType === 3 && !probe.data.trim()) probe = probe.nextSibling;
+      if (probe && probe.nodeType === 1 && probe.classList.contains("pb-fb")) { let w = next; while (w !== probe) { const ww = w.nextSibling; w.remove(); w = ww; } cur = probe; } else cur = null;
+    }
+  });
+}
+// короткие варианты (числа, короткие выражения) — в ряд; длинные («jiná odpověď») — на всю ширину
+function pbShortOpts(ops) {
+  const items = [...ops.querySelectorAll(".eopt")];
+  const len = (b) => { const c = b.lastElementChild.cloneNode(true); c.querySelectorAll(".m[data-tex]").forEach((m) => { m.textContent = m.dataset.tex; }); return (c.textContent || "").trim(); };
+  const short = items.filter((b) => { const s = len(b), tex = [...b.querySelectorAll(".m[data-tex]")].map((m) => m.dataset.tex).join(""); return s.length <= 8 && !/\\[dt]?frac|\\sqrt/.test(tex); });
+  if (short.length < 3) return;
+  ops.classList.add("pb-short"); ops.dataset.n = short.length;
+  if (short.length > 5) ops.classList.add("pb-many"); else ops.style.setProperty("--pbn", short.length);
+  items.forEach((b) => { if (!short.includes(b)) b.classList.add("pb-wide"); });
+}
+// после KaTeX: минус у отрицательного числа без пробелов, тонкий пробел после log / ln / sin
+function pbMathFix(root) {
+  root.querySelectorAll(".pb-task math mo, .pb-res math mo").forEach((mo) => {
+    const t = mo.textContent;
+    if (t === "⁡") { mo.setAttribute("rspace", "0.17em"); return; }
+    if (t !== "−" && t !== "-") return;
+    const p = mo.previousElementSibling, n = mo.nextElementSibling;
+    const afterOpen = !p || (p.tagName.toLowerCase() === "mo" && !/^[)\]}⟩|!′'″]$/.test(p.textContent.trim()));
+    if (afterOpen && n) { mo.setAttribute("form", "prefix"); mo.setAttribute("lspace", "0"); mo.setAttribute("rspace", "0"); }
+  });
+}
+const PB_DS = { C: "\u2102", H: "\u210D", N: "\u2115", P: "\u2119", Q: "\u211A", R: "\u211D", Z: "\u2124" };
+const PB_FN = /^(log|ln|lg|sin|cos|tg|cotg|tan|cot|exp)$/;
+function pbMathFix2(root) {
+  root.querySelectorAll(".pb-task mi[mathvariant='double-struck'], .pb-res mi[mathvariant='double-struck']").forEach((mi) => {
+    mi.textContent = [...mi.textContent].map((c) => PB_DS[c] || (/[A-Z]/.test(c) ? String.fromCodePoint(0x1D538 + c.charCodeAt(0) - 65) : c)).join("");
+    mi.removeAttribute("mathvariant");
+  });
+  root.querySelectorAll(".pb-task math mi, .pb-res math mi").forEach((mi) => {
+    const p = mi.previousElementSibling;
+    if (PB_FN.test(mi.textContent) && p && p.tagName.toLowerCase() === "mn") { const sp = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mspace"); sp.setAttribute("width", "0.17em"); mi.before(sp); }
+  });
+}
+function pbTypeset(root) { typeset(root); pbMathFix(root); pbMathFix2(root); }
+
 function pbCard(t, onChange) {
   const card = el("article", "etask pb-task"); card.id = "pb-" + t.id;
   const eh = el("div", "eh"); eh.append(el("b", null, t.n ? `Téma ${t.n}` : "Ostatní")); const src = el("span"); src.textContent = t.src; eh.append(src);
   const meta = el("div", "pb-meta"); meta.append(pbPips(t.level)); if (pbAhead(t)) meta.append(el("span", "pb-ahead", "тема ещё впереди"));
   if (t.also_in && t.also_in.length) meta.append(el("span", "pb-also", "Также: " + t.also_in.join("; ")));
-  const bd = el("div", "ebody"); bd.innerHTML = t.body;
+  const bd = el("div", "ebody"); bd.innerHTML = t.body; pbArrange(bd);
   const res = el("div", "pb-res");
   const focusRes = () => { res.tabIndex = -1; res.focus(); }; // keyboard / screen reader land on the verdict and solution
   card.append(eh, meta, bd);
   // у части задач (VUT FSI/FEKT) решения ещё нет: без этой проверки в блоке стояло «undefined»
-  const solBlock = () => { const s = el("div", "esol pb-esol"); if (t.sol) s.innerHTML = "<b>Решение</b>" + t.sol; else s.append(el("b", null, "Решение"), t.opts && t.opts.length ? "пока не записано — верный вариант отмечен выше." : "пока не записано — сверьтесь с ответом выше."); return s; };
-  const again = () => { const b = el("button", "chip plain", "Решить заново"); b.type = "button"; b.addEventListener("click", () => { delete pbState[t.id]; pbSave(); const nc = pbCard(t, onChange); card.replaceWith(nc); typeset(nc); onChange(); renderMods(); const f = nc.querySelector(".eopt, .pb-res .btn"); if (f) f.focus(); }); return b; };
+  const solBlock = () => { const s = el("div", "esol pb-esol"); if (t.sol) s.innerHTML = "<b>Решение</b>" + t.sol; else s.append(el("b", null, "Решение"), t.opts && t.opts.length ? "пока не записано — верный вариант отмечен выше." : "пока не записано — сверьтесь с ответом выше."); pbArrange(s); return s; };
+  const again = () => { const b = el("button", "chip plain", "Решить заново"); b.type = "button"; b.addEventListener("click", () => { delete pbState[t.id]; pbSave(); const nc = pbCard(t, onChange); card.replaceWith(nc); pbTypeset(nc); onChange(); renderMods(); const f = nc.querySelector(".eopt, .pb-res .btn"); if (f) f.focus(); }); return b; };
   if (t.opts && t.opts.length) {
     const ops = el("div", "eopts");
     t.opts.forEach((h, j) => {
@@ -1752,6 +1842,7 @@ function pbCard(t, onChange) {
       b.addEventListener("click", () => { if (pbState[t.id]) return; pbState[t.id] = { a: L, ok: L === t.key }; pbSave(); paint(); onChange(); renderMods(); focusRes(); });
       ops.append(b);
     });
+    pbShortOpts(ops);
     card.append(ops, res);
     const paint = () => {
       const r = pbState[t.id]; if (!r) return;
@@ -1759,7 +1850,7 @@ function pbCard(t, onChange) {
       ops.querySelectorAll(".eopt").forEach((b) => { b.disabled = true; if (b.dataset.l === t.key) b.classList.add("correct"); else if (b.dataset.l === r.a) b.classList.add("chosen-wrong"); });
       res.replaceChildren();
       const f = el("div", "btns"); f.append(el("span", "etag", r.ok ? "верно" : `ваш ответ ${r.a} · верно ${t.key}`), again());
-      res.append(solBlock(), f); typeset(res);
+      res.append(solBlock(), f); pbTypeset(res);
     };
     paint();
   } else {
@@ -1772,7 +1863,7 @@ function pbCard(t, onChange) {
         b.addEventListener("click", () => { pbState[t.id] = { shown: true }; pbSave(); paint(); focusRes(); });
         const f = el("div", "btns"); f.append(el("span", "note", "Задача без вариантов: решите и сверьтесь с ответом."), b); res.append(f); return;
       }
-      const a = el("div", "pb-open-a"); a.innerHTML = "<b>Ответ:</b> " + t.answer; res.append(a, solBlock());
+      const a = el("div", "pb-open-a"); a.innerHTML = "<b>Ответ:</b> " + t.answer; pbArrange(a); res.append(a, solBlock());
       const f = el("div", "btns");
       if (r.ok == null) {
         const y = el("button", "chip", "У меня так же"), n = el("button", "chip plain", "У меня иначе"); y.type = n.type = "button";
@@ -1780,7 +1871,7 @@ function pbCard(t, onChange) {
         n.addEventListener("click", () => { pbState[t.id] = { shown: true, ok: false }; pbSave(); paint(); onChange(); renderMods(); focusRes(); });
         f.append(y, n);
       } else { card.classList.add(r.ok ? "right" : "wrong"); f.append(el("span", "etag", r.ok ? "решено верно" : "ошибка — разберите решение"), again()); }
-      res.append(f); typeset(res);
+      res.append(f); pbTypeset(res);
     };
     paint();
   }
