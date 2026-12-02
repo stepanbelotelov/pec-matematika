@@ -79,7 +79,8 @@
 \renewcommand\headrulewidth{0.4pt}
 \renewcommand\headrule{{\color{pecgrey!60}\hrule height\headrulewidth width\headwidth}}
 \fancyhead[L]{\sffamily\footnotesize\color{pecgrey}Matematika · přípravný kurz \peclinie\pecverze}
-\fancyhead[R]{\sffamily\footnotesize\color{pecgrey}Lekce \pectema: \pecnazev}
+\newcommand\pecdruh{Lekce}
+\fancyhead[R]{\sffamily\footnotesize\color{pecgrey}\pecdruh\ \pectema: \pecnazev}
 \fancyfoot[C]{\sffamily\footnotesize\color{pecgrey}\thepage}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\footnotesize\color{pecgrey}\thepage}\renewcommand\headrulewidth{0pt}}
 
@@ -147,6 +148,26 @@
   before skip=1pt,after skip=6pt plus 2pt,fontupper=\small,
   before upper={{\sffamily\bfseries\color{pecteal}Důkaz#1.}\ },after upper={\nobreak\hfill{\color{pecteal}$\blacksquare$}}}
 
+
+% Záhlaví domácího úkolu: \pecduzahlavi{Název tématu}{podtitul}  (DÚ má jednu verzi, s řešeními na konci)
+\newcommand\pecduzahlavi[2]{%
+  \gdef\pecnazev{#1}\gdef\pecdruh{Domácí úkol}\gdef\pecverze{}%
+  \begin{tcolorbox}[enhanced,colback=pecdark,colframe=pecdark,arc=3mm,boxrule=0pt,
+      left=6mm,right=6mm,top=4.5mm,bottom=4.5mm]
+    {\sffamily\footnotesize\color{white!78!pecdark}\addfontfeatures{LetterSpace=6}%
+      TÉMA \pectema\ z 35 \ · \ DOMÁCÍ ÚKOL \ · \ LINIE \peclinie}\par\vspace{5pt}
+    {\pecsemi\fontsize{21}{24}\selectfont\color{white}Domácí úkol k lekci \pectema}\par\vspace{3pt}
+    {\sffamily\small\color{white!85!pecdark}#1: #2}
+  \end{tcolorbox}\vspace{1mm}}
+% Část DÚ: \cast{A}{Základ (povinné)}{≈ 50 min}
+\newcommand\cast[3]{\par\needspace{8\baselineskip}\medskip
+  {\sffamily\bfseries\large\color{pecdark}Část #1\ \ #2\hfill{\normalsize\mdseries\color{pecgrey}#3}}\par
+  \nobreak\vspace{2pt}\nobreak{\color{pecblue}\hrule height 0.9pt}\nobreak\vspace{6pt}\nobreak}
+% Zajímavá úloha bez možností: \begin{zajimava}{C1}{Název}
+\newtcolorbox{zajimava}[2]{enhanced,colback=pectealbg,colframe=pecteal!40,boxrule=0.5pt,arc=1.5mm,
+  left=3mm,right=3mm,top=1.2mm,bottom=1.6mm,before skip=5pt plus 2pt,after skip=5pt plus 2pt,
+  colbacktitle=pectealbg,coltitle=pecteal,fonttitle=\sffamily\bfseries\small,toptitle=0.6mm,bottomtitle=0mm,title={#1\ \ #2}}
+
 % Pro učitele (ve studentské verzi se vynechá)
 \ifdefined\pecstudent
   \NewEnviron{ucitel}[1][]{}
@@ -180,7 +201,10 @@
   \optlab{a}#1 & \optlab{b}#2 & \optlab{c}#3 & \optlab{d}#4
   \end{tabularx}\par}
 % tvrzení A)–E) pod sebou; [a] = malá písmena
-\newenvironment{tvrzeni}[1][A]{\begin{enumerate}[label=\textbf{\Alph*)},leftmargin=2.2em,itemsep=1pt,topsep=3pt]}{\end{enumerate}}
+% tvrzení A)–E) pod sebou; \begin{tvrzeni}[a] = malá písmena a)–e) (keys.py čte obojí)
+\newenvironment{tvrzeni}[1][A]{\def\pecarg{#1}\def\pecmala{a}%
+  \ifx\pecarg\pecmala\begin{enumerate}[label=\textbf{\alph*)},leftmargin=2.2em,itemsep=1pt,topsep=3pt]%
+  \else\begin{enumerate}[label=\textbf{\Alph*)},leftmargin=2.2em,itemsep=1pt,topsep=3pt]\fi}{\end{enumerate}}
 \newenvironment{tvrzenimala}{\begin{enumerate}[label=\textbf{\alph*)},leftmargin=2.2em,itemsep=1pt,topsep=3pt]}{\end{enumerate}}
 
 % ---------- drobnosti ----------

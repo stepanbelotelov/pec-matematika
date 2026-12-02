@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec}
+\pecnastav{VSE}{13}
+\pecnovyvzhled
+
+\begin{document}
+
+\pecduzahlavi{Logaritmické rovnice a nerovnice}{условия и проверка корней, неравенства, замена, «через сколько лет?»}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 12) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 35 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора — как на экзамене VŠE. Где нужно, даны значения логарифмов.
+\item В каждой задаче сначала выпишите \textbf{условия} (\cz{podmínky}), в конце сделайте \textbf{проверку} (\cz{zkouška}). Ответы и решения — в конце листа: сначала решите сами, потом проверяйте.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item Части A–C — vlastní úlohy. В части D: D1–D4 — дословно из вступительных тестов PEF ČZU (тот же формат, что у VŠE), D5–D8 — vlastní úlohy в стиле теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Definice}
+Řešením rovnice $\log_2(x+3)=4$ je
+\opts{$13$}{$16$}{$5$}{$11$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Kvadratický argument}
+Množina řešení rovnice $\log_3(x^2-8)=0$ je
+\opts{$\{3\}$}{$\{-3;\,3\}$}{$\{-3\}$}{$\emptyset$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Součet logaritmů}
+Množina řešení rovnice $\log_2x+\log_2(x-2)=3$ je
+\opts{$\{4;\,-2\}$}{$\{-2\}$}{$\{4\}$}{$\{2\}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Rozdíl logaritmů}
+Řešením rovnice $\log(x+9)-\log x=1$ je
+\opts{$9$}{$10$}{$0$}{$1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Dvojnásobek logaritmu}
+Množina řešení rovnice $2\log_3x=\log_3(5x-6)$ je
+\opts{$\{2\}$}{$\{3\}$}{$\{6\}$}{$\{-2;\,-3\}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Rovnost logaritmů}
+Řešením rovnice $\log_5(2x-1)=\log_5(x+2)$ je
+\opts{$3$}{$1$}{$-3$}{$5$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Nerovnice}
+Množina řešení nerovnice $\log_2(x-1)\ge3$ je
+\opts{$(1;9\rangle$}{$\langle8;\infty)$}{$(9;\infty)$}{$\langle9;\infty)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Základ menší než 1}
+Množina řešení nerovnice $\log_{0,5}(x+1)>-2$ je
+\opts{$(3;\infty)$}{$(-1;3)$}{$(-\infty;3)$}{$(0;3)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Substituce}
+Součin všech řešení rovnice $\log^2x-5\log x+6=0$ je
+\opts{$5$}{$6$}{$1100$}{$10^5$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Kvadratická nerovnice v logaritmu}
+Množina řešení nerovnice $\log_2^2x-\log_2x-6<0$ je
+\opts{$(-2;3)$}{$\left(\frac14;8\right)$}{$(0;8)$}{$(4;8)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Kolik let?}
+Vklad $50\,000$ Kč se úročí $4\,\%$ ročně. Po kolika celých letech poprvé přesáhne $70\,000$ Kč? ($\log1,4\approx0,146$; $\log1,04\approx0,0170$)
+\opts{$7$}{$8$}{$9$}{$10$}{$14$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Inflace}
+Ceny rostou o $2\,\%$ ročně. Za kolik celých let vzrostou poprvé alespoň o polovinu? ($\log1,5\approx0,1761$; $\log1,02\approx0,0086$)
+\opts{$20$}{$21$}{$25$}{$50$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Logaritmování}
+Kolik řešení má rovnice $x^{\log x}=100$?
+\opts{$0$}{$1$}{$3$}{nekonečně mnoho}{$2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Součet logaritmů}
+Množina řešení rovnice $\log(x-3)+\log(x+3)=\log16$ je
+\opts{$\{-5;\,5\}$}{$\{-5\}$}{$\{5\}$}{$\{4\}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 12}
+$\log_232-\log_39=$
+\opts{$3$}{$\log23$}{$7$}{$1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 12}
+Definiční obor funkce $f(x)=\ln(6-2x)$ je
+\opts{$(3;\infty)$}{$(-\infty;3\rangle$}{$(-\infty;3)$}{$(-\infty;6)$}{jiná odpověď}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Proměnný základ}
+Množina řešení rovnice $\log_x(x+6)=2$ je
+\opts{$\{3\}$}{$\{-2;\,3\}$}{$\{-2\}$}{$\{6\}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Různé základy mocnin}
+Řešením rovnice $3^x=2^{x+1}$ je
+\opts{$x=\log_32$}{$x=\log_{1,5}2$}{$x=2$}{$x=\log2$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Soustava}
+Pro řešení $[x;y]$ soustavy $\log x+\log y=3$, \ $x=10y$ platí $x+y=$
+\opts{$20$}{$1010$}{$1100$}{$110$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Nerovnice s kvadratickým argumentem}
+Množina řešení nerovnice $\log_{1/3}(x^2-8)\ge-2$ je
+\opts{$\langle-\sqrt{17};-2\sqrt2)\cup(2\sqrt2;\sqrt{17}\rangle$}{$\langle-\sqrt{17};\sqrt{17}\rangle$}{$(-\infty;-2\sqrt2)\cup(2\sqrt2;\infty)$}{$(2\sqrt2;\sqrt{17}\rangle$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Ztráta hodnoty}
+Auto ztrácí každý rok $15\,\%$ své hodnoty. Po kolika celých letech bude mít poprvé méně než polovinu původní hodnoty? ($\log2\approx0,301$; $\log0,85\approx-0,0706$)
+\opts{$3$}{$4$}{$5$}{$6$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Podmínky v nerovnici}
+Množina řešení nerovnice $\log_2(x-1)+\log_2(x+1)\le3$ je
+\opts{$\langle-3;3\rangle$}{$(1;3)$}{$(-1;3\rangle$}{$(1;3\rangle$}{jiná odpověď}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Pravidlo 70, nebo 72?}
+Při malém úroku $p\,\%$ se vklad zdvojnásobí přibližně za $\frac{100\ln2}{p}$ let. Spočítejte $100\ln2$ ($\ln2\approx0,693$). Proč bankéři přesto používají „pravidlo 72“? (Nápověda: zkuste $p=6$ a $p=8$ — čísla dělitelná beze zbytku.)
+\end{zajimava}
+
+\begin{zajimava}{C2}{Světová populace}
+V roce 1974 žily na Zemi 4 miliardy lidí, v roce 2022 osm miliard. Jaký byl průměrný roční růst v procentech? ($2^{1/48}\approx1,0145$.)
+\end{zajimava}
+
+\begin{zajimava}{C3}{Řetízek}
+Spočítejte $\log_23\cdot\log_34\cdot\log_45\cdots\log_{15}16$. (Převeďte na desítkové logaritmy — co se vykrátí?)
+\end{zajimava}
+
+\begin{zajimava}{C4}{Najdi chybu v „důkazu“}
+„$2>1$, tedy $2\log\frac12>\log\frac12$, tedy $\log\frac14>\log\frac12$, tedy $\frac14>\frac12$.“ Kde je chyba?
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 35 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Обе задачи кафедры математики VŠE на логарифмические уравнения и неравенства (vzor B, úloha 4 и vzorový test FMV, příklad 7) мы разобрали в лекции 13.
+\item Поэтому D1–D4 — дословно из вступительных тестов PEF ČZU: экономический факультет, тот же формат (варианты a–e, «žádná z uvedených odpovědí»).
+\item D5–D8 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- PEF ČZU, vzorové příklady k přijímací zkoušce (příklad 15)}
+Rovnice $\log_3(27x)+\log_3(x^2)=15$ má jediný kořen, který leží v intervalu:
+\begin{tvrzeni}[a]
+\item $(71,83)$
+\item $(49,57)$
+\item $(27,50)$
+\item $(3,15)$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- PEF ČZU, vzorové příklady k přijímací zkoušce (příklad 6)}
+Rozhodněte, která $x,y\in R$ jsou řešením dané soustavy rovnic $\log_{\frac13}x-\log_{\frac13}y=0\wedge y^2-2x-3=0$:
+\begin{tvrzeni}[a]
+\item $x=y=0$
+\item $x=y=3$
+\item $x=0,\ y=3$
+\item $x=3,\ y=0$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- PEF ČZU, přijímací řízení 2017/2018, Matematika 1 (příklad 3)}
+Rozhodněte, která $x,y\in R$ jsou řešením soustavy rovnic $\log_3x-\log_3y=0\ \wedge\ 6x^2-11y^2+10=0$:
+\begin{tvrzeni}[a]
+\item soustava nemá řešení v $R^2$
+\item $x=y=\sqrt{2}$
+\item $x=y=-\sqrt{2}$
+\item $x=\sqrt{2},\ y=-\sqrt{2}$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- PEF ČZU, přijímací řízení 2017/2018, Matematika 1 (příklad 7)}
+Množinou všech reálných čísel vyhovujících nerovnici $\frac{3+2\log x}{3}\le5$ je množina:
+\begin{tvrzeni}[a]
+\item $(-\infty;6\rangle$
+\item $(0;6\rangle$
+\item $(-\infty;2^6\rangle$
+\item $(0;10^6\rangle$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+Všechna řešení rovnice $\log_2(x+3)+\log_2(x-3)=4$ leží v intervalu
+\begin{tvrzeni}[a]
+\item $\langle-5;0)$
+\item $\langle0;4)$
+\item $\langle4;6)$
+\item $\langle6;\infty)$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Množina všech reálných čísel, pro která platí $\log_2^2x-4\le0$, je
+\begin{tvrzeni}[a]
+\item $\langle-2;2\rangle$
+\item $\left\langle\frac14;4\right\rangle$
+\item $(0;4\rangle$
+\item $\langle4;\infty)$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- ve stylu testu VŠE (vlastní úloha)}
+Vklad $100\,000$ Kč se úročí $5\,\%$ ročně. Po kolika celých letech poprvé přesáhne $150\,000$ Kč? ($\log1,5\approx0,1761$; $\log1,05\approx0,0212$)
+\begin{tvrzeni}[a]
+\item $8$
+\item $10$
+\item $9$
+\item $7$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D8 --- ve stylu testu VŠE (vlastní úloha)}
+Součet všech řešení rovnice $\log^2x-\log x^3+2=0$ je
+\begin{tvrzeni}[a]
+\item $3$
+\item $1000$
+\item $11$
+\item $30$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČZU v Praze, PEF — Matematika: vzorové příklady k přijímací zkoušce; Přijímací řízení 2017/2018 – Matematika 1 (pef.czu.cz). Úlohy A–C a D5–D8 jsou vlastní.}
+
+{\small\textit{Příště: téma 14 „Goniometrické funkce“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- A}. $x+3=2^4=16$, $x=13$.
+\item \textbf{A2~--- B}. $x^2-8=3^0=1$, $x=\pm3$; в обоих случаях аргумент равен $1>0$.
+\item \textbf{A3~--- C}. Условия: $x>2$. $x(x-2)=8$: $x=4$, $x=-2$\spatne.
+\item \textbf{A4~--- D}. Условия: $x>0$. $\frac{x+9}x=10$, $x+9=10x$, $x=1$.
+\item \textbf{A5~--- E}. Условия: $x>\frac65$. $x^2=5x-6$: $x=2$, $x=3$ — подходят оба, а варианта $\{2;3\}$ среди A–D нет.
+\item \textbf{A6~--- A}. $2x-1=x+2$, $x=3$; аргументы $5>0$.
+\item \textbf{A7~--- D}. $x-1\ge2^3=8$, $x\ge9$ (условие $x>1$ выполнено).
+\item \textbf{A8~--- B}. Основание $<1$, знак меняется: $0<x+1<0,5^{-2}=4$. Ловушка: A — знак не поменяли.
+\item \textbf{A9~--- D}. $t=\log x$: $t=2$, $t=3$ $\Rightarrow$ $x=100$, $x=1000$; произведение $10^5$. Ловушка: B — произведение корней по $t$.
+\item \textbf{A10~--- B}. $-2<\log_2x<3$, $\frac14<x<8$. Ловушка: A — ответ по $t$.
+\item \textbf{A11~--- C}. $50\,000\cdot1,04^n>70\,000$, $1,04^n>1,4$, $n>\frac{0,146}{0,0170}\approx8,6$ — 9 лет (округляем вверх). Ловушка: D — 10 лет вышло бы при простых процентах ($+2000$ Kč в год), а проценты сложные.
+\item \textbf{A12~--- B}. $1,02^n\ge1,5$, $n\ge\frac{0,1761}{0,0086}\approx20,5$ — 21 год (округляем вверх).
+\item \textbf{A13~--- E}. $(\log x)^2=2$, $\log x=\pm\sqrt2$ — два решения.
+\item \textbf{A14~--- C}. Условия: $x>3$. $x^2-9=16$: $x=5$, $x=-5$\spatne.
+\item \textbf{A15~--- A}. $5-2=3$.
+\item \textbf{A16~--- C}. $6-2x>0$, $x<3$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- A}. Условия: $x>0$, $x\ne1$. $x^2=x+6$: $x=3$, $x=-2$\spatne.
+\item \textbf{B2~--- B}. $x\log3=(x+1)\log2$, $x(\log3-\log2)=\log2$, $x=\frac{\log2}{\log1,5}=\log_{1,5}2$.
+\item \textbf{B3~--- D}. $xy=1000$, $x=10y$: $10y^2=1000$, $y=10$, $x=100$; $x+y=110$.
+\item \textbf{B4~--- A}. Основание $<1$: $0<x^2-8\le\left(\frac13\right)^{-2}=9$, $8<x^2\le17$.
+\item \textbf{B5~--- C}. $0,85^n<0,5$, $n>\frac{-0,301}{-0,0706}\approx4,3$ — через 5 лет. Деление на $\log0,85<0$ меняет знак!
+\item \textbf{B6~--- D}. Условия: $x>1$. $x^2-1\le8$, $-3\le x\le3$; с условием $(1;3\rangle$. Ловушка: A — без условий.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $100\ln2\approx69,3$ — «правило 70» точнее при малых процентах. Но 72 делится на 2, 3, 4, 6, 8, 9, 12 — считать в уме проще, а при 6–10 \% годовых оно и точнее.
+\item \textbf{C2}. $(1+i)^{48}=2$, $1+i=2^{1/48}\approx1,0145$ — около $1,45\,\%$ в год.
+\item \textbf{C3}. $\frac{\log3}{\log2}\cdot\frac{\log4}{\log3}\cdots\frac{\log16}{\log15}=\frac{\log16}{\log2}=\log_216=4$.
+\item \textbf{C4}. $\log\frac12<0$: умножение неравенства $2>1$ на отрицательное число меняет знак.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- a)}. $3+\log_3x+2\log_3x=15$, $\log_3x=4$, $x=81\in(71,83)$.
+\item \textbf{D2~--- b)}. Из первого уравнения $x=y>0$; $x^2-2x-3=0$: $x=3$ ($-1$\spatne).
+\item \textbf{D3~--- b)}. $x=y>0$; $-5x^2+10=0$, $x=\sqrt2$ ($-\sqrt2$\spatne: логарифм отрицательного числа).
+\item \textbf{D4~--- d)}. $3+2\log x\le15$, $\log x\le6$, $0<x\le10^6$. Ловушка: b) — ответ по $\log x$.
+\item \textbf{D5~--- c)}. Условия: $x>3$. $x^2-9=16$, $x=5\in\langle4;6)$.
+\item \textbf{D6~--- b)}. $-2\le\log_2x\le2$, $\frac14\le x\le4$. Ловушка: a) — ответ по $t$.
+\item \textbf{D7~--- c)}. $1,05^n>1,5$, $n>\frac{0,1761}{0,0212}\approx8,3$ — 9 лет.
+\item \textbf{D8~--- e)}. При $x>0$: $\log x^3=3\log x$; $t^2-3t+2=0$: $x=10$, $x=100$; сумма $110$ — среди a)–d) её нет. Ловушка: a) — сумма по $t$.
+\end{itemize}
+
+\end{document}

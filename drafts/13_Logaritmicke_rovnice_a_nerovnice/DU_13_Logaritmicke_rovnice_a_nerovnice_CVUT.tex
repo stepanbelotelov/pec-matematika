@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec}
+\pecnastav{CVUT}{13}
+\pecnovyvzhled
+
+\begin{document}
+
+\pecduzahlavi{Logaritmické rovnice a nerovnice}{условия и проверка, частное логарифмов, замена, логарифмирование, неравенства}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 12) & ≈ 50 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи из настоящих тестов ČVUT — обязательно & ≈ 40 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора — как на экзамене. Где нужно, даны значения логарифмов.
+\item В каждой задаче сначала выпишите \textbf{условия} (\cz{podmínky}), в конце сделайте \textbf{проверку} (\cz{zkouška}). Ответы и решения — в конце листа: сначала решите сами, потом проверяйте.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item Части A–C — vlastní úlohy; часть D — дословно из тестов ČVUT (источники указаны у каждой задачи).
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 50 min}
+
+\begin{uloha}{Úloha A1: Definice}
+Řešením rovnice $\log_3(2x-1)=2$ je
+\opts{$5$}{$4$}{$3,5$}{$9$}{$10$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Kvadratický argument}
+Množina řešení rovnice $\log_2(x^2-x)=1$ je
+\opts{$\{2\}$}{$\{-1\}$}{$\{-1;\,2\}$}{$\{1;\,-2\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Součet logaritmů}
+Množina řešení rovnice $\log x+\log(x+21)=2$ je
+\opts{$\{4;\,-25\}$}{$\{-25\}$}{$\{25\}$}{$\{4\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Rozdíl logaritmů}
+Řešením rovnice $\log_3(x+10)-\log_3(x-2)=2$ je
+\opts{$3,5$}{$2$}{$7$}{$4$}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Dvojnásobek logaritmu}
+Množina řešení rovnice $2\log_5x=\log_5(x+12)$ je
+\opts{$\{-3;\,4\}$}{$\{-3\}$}{$\{3\}$}{$\{12\}$}{$\{4\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Rovnost logaritmů}
+Řešením rovnice $\log_2(3x+1)=\log_2(x+7)$ je
+\opts{$6$}{$2$}{$4$}{rovnice nemá řešení}{$3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Počet řešení}
+Kolik řešení má rovnice $\log(x^2)=2$?
+\opts{$0$}{$1$}{$2$}{$3$}{nekonečně mnoho}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Podíl logaritmů}
+Množina řešení rovnice $\dfrac{\log_3(x+6)}{\log_3x}=2$ je
+\opts{$\{-2;\,3\}$}{$\{3\}$}{$\{-2\}$}{$\{6\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Substituce}
+Součet všech řešení rovnice $\log_3^2x-3\log_3x+2=0$ je
+\opts{$3$}{$9$}{$27$}{$12$}{$6$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Substituce a vlastnosti}
+Součin všech řešení rovnice $\log^2x-\log x^2=8$ je
+\opts{$100$}{$10$}{$10\,000$}{$-8$}{$0,01$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Logaritmování}
+Množina řešení rovnice $x^{\log x}=10\,000$ je
+\opts{$\{100\}$}{$\left\{100;\,\frac1{100}\right\}$}{$\{10\,000\}$}{$\{2;\,-2\}$}{$\{10;\,0,1\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Nerovnice}
+Množina řešení nerovnice $\log_2(x+1)<3$ je
+\opts{$(-\infty;7)$}{$(-1;8)$}{$(-1;7)$}{$(0;7)$}{$(7;\infty)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Základ menší než 1}
+Množina řešení nerovnice $\log_{1/3}(x-1)\ge-2$ je
+\opts{$\langle10;\infty)$}{$(1;10\rangle$}{$(-\infty;10\rangle$}{$(1;7\rangle$}{$(1;10)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Kvadratická nerovnice v logaritmu}
+Množina řešení nerovnice $\log_2^2x-3\log_2x+2\le0$ je
+\opts{$\langle1;2\rangle$}{$(0;4\rangle$}{$\langle2;4\rangle$}{$(2;4)$}{$\langle4;\infty)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 12}
+$\log_48=$
+\opts{$2$}{$\frac32$}{$\frac23$}{$32$}{$\frac12$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 12}
+Definiční obor funkce $f(x)=\log(x^2-9)$ je
+\opts{$(-3;3)$}{$(3;\infty)$}{$\langle-3;3\rangle$}{$(-\infty;-3)\cup(3;\infty)$}{$\R\setminus\{\pm3\}$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Proměnný základ}
+Množina řešení rovnice $\log_x(2x+3)=2$ je
+\opts{$\{-1;\,3\}$}{$\{3\}$}{$\{-1\}$}{$\{1;\,3\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Různé základy mocnin}
+Řešením rovnice $2^x=5^{x-1}$ je
+\opts{$x=\log_{2,5}5$}{$x=\log_25$}{$x=\frac52$}{$x=\log5-\log2$}{$x=1$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Absolutní hodnota}
+Množina řešení nerovnice $\log_3|x+1|\le1$ je
+\opts{$\langle-4;2\rangle$}{$(-4;2)$}{$\langle-4;-1)\cup(-1;2\rangle$}{$(-1;2\rangle$}{$\langle-2;4\rangle$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Soustava}
+Pro řešení $[x;y]$ soustavy $\log x+\log y=2$, \ $x-y=15$ platí $x+y=$
+\opts{$15$}{$35$}{$20$}{$25$}{$-25$}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Logaritmus a jeho převrácená hodnota}
+Množina řešení nerovnice $\log_2x+\log_x2\le\frac52$ je
+\opts{$\langle\sqrt2;4\rangle$}{$(0;1)\cup\langle\sqrt2;4\rangle$}{$(0;4\rangle$}{$(1;4\rangle$}{$\left\langle\frac12;2\right\rangle$}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Exponent pod logaritmem}
+Řešením rovnice $\log_3(3^x-6)=x-1$ je
+\opts{$0$}{$1$}{$\log_36$}{$2$}{rovnice nemá řešení}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Turínské plátno}
+V roce 1988 tři laboratoře změřily, že ve vláknech Turínského plátna zbývá asi $92\,\%$ původního uhlíku-14. Poločas rozpadu je $5730$ let. Kolik let bylo plátnu? Ze kterého století pochází? ($\log0,92\approx-0,0362$, $\log2\approx0,301$.)
+\end{zajimava}
+
+\begin{zajimava}{C2}{Moorův zákon}
+První mikroprocesor (1971) měl asi $2300$ tranzistorů a jejich počet se zdvojnásoboval každé dva roky. Ve kterém roce podle tohoto pravidla měl čip $10^{10}$ tranzistorů? ($\log2300\approx3,362$, $\log2\approx0,301$.) Porovnejte se skutečností: takové čipy se objevily kolem roku 2015.
+\end{zajimava}
+
+\begin{zajimava}{C3}{Tři základy}
+Řešte rovnici $\log_2x+\log_4x+\log_{16}x=7$. (Převeďte všechny logaritmy na základ $2$.)
+\end{zajimava}
+
+\begin{zajimava}{C4}{Kam zmizel kořen?}
+Rovnice $x^2=4$ má dva kořeny, ale rovnice $\log_x4=2$ jen jeden. Proč?
+\end{zajimava}
+
+\begin{zajimava}{C5}{Najdi chybu v „důkazu“}
+„$\log1=\log\bigl((-1)^2\bigr)=2\log(-1)$, a protože $\log1=0$, je $\log(-1)=0$, tedy $-1=10^0=1$.“ Kde je chyba?
+\end{zajimava}
+
+\cast{D}{Úlohy z testů ČVUT}{≈ 40 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Все задачи — дословно из настоящих тестов ČVUT; варианты сохранены. В лекции 13 разобраны FIT 2020 и 2023, FS 2026 CZ–3 и MÚVS — здесь их «соседи» из других лет и вариантов.
+\item FIT — пять вариантов A–E, среди них всегда «Žádná z ostatních možností není správná». FJFI — варианты a–e. FS — открытая задача, ответ числом.
+\item D6 и D7 — с одного экзамена FS 2026 (варианты CZ–1 и CZ–6): обратите внимание на знак корня в D7.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- FIT ČVUT, vzorová přijímací zkouška pro rok 2022 (příklad 7, 7 bodů)}
+Rozhodněte, které tvrzení o řešeních rovnice $\dfrac{\log_3(6x-2)}{\log_3(x-3)}=2$ je pravdivé.
+\begin{tvrzeni}
+\item Rovnice má jedno řešení.
+\item Rovnice nemá řešení.
+\item Žádná z ostatních možností není správná.
+\item Součet všech řešení je 12.
+\item Rovnice má dvě řešení a jejich součin je 10.
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- FIT ČVUT, vzorová přijímací zkouška pro rok 2027 (příklad 7, 7 bodů)}
+Pro řešení rovnice $\dfrac{\log_3^2(9x)}{\log_3(81x^2)}=\dfrac32$ platí:
+\begin{tvrzeni}
+\item Rovnice má řešení menší než $\frac19$.
+\item Řešení je nekonečně mnoho.
+\item Žádná z ostatních možností není správná.
+\item Rovnice nemá řešení.
+\item Součin všech různých řešení je $\frac13$.
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- FIT ČVUT, vzorová přijímací zkouška pro rok 2017 (příklad 14, 5 bodů)}
+Najděte všechna reálná řešení nerovnice $\log_{\frac13}(x+1)-\log_{\frac13}(x-1)\ge\log_{\frac13}x\,.$
+\begin{tvrzeni}
+\item $x\in(1,1+\sqrt2\rangle$
+\item $x\in(-\infty,1-\sqrt2\rangle\cup\langle1,1+\sqrt2\rangle$
+\item $x\in\left\langle\frac{1-\sqrt5}{2},\frac{1+\sqrt5}{2}\right\rangle$
+\item $x\in\langle1+\sqrt2,+\infty)$
+\item Žádná z ostatních možností není správná.
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- FJFI ČVUT, přijímací zkouška z matematiky, varianta 1 (příklad 5, 2 body)}
+Řešte v $\mathbb{R}$ $\log_2(4x-4)-\log_2(3-x)=2$
+\begin{tvrzeni}[a]
+\item $1$
+\item $4$
+\item $0$
+\item $2$
+\item $3$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- FJFI ČVUT, přijímací zkouška z matematiky, varianta 2 (příklad 5, 2 body)}
+Řešte v $\mathbb{R}$ $\log(2x+9)-2\log x+\log(x-4)=2-\log50$
+\begin{tvrzeni}[a]
+\item $36$
+\item $42$
+\item $18$
+\item $20$
+\item $10$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ-1 (příklad 4, 2 body)}
+V oboru $\mathbb R$ řešte rovnici $\dfrac{\log_5(15+x^2)}{\log_5(5-x)}=2$.
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ-6 (příklad 4, 2 body)}
+V oboru $\mathbb R$ řešte rovnici $\log_4(2+4x^2)=2\log_4(1-2x)$.
+\end{uloha}
+
+\zdroj{Zdroje: FIT ČVUT — Vzorové přijímací zkoušky z matematiky pro rok 2017, 2022 a 2027 (fit.cvut.cz); FJFI ČVUT — Přijímací zkouška z matematiky, varianty 1 a 2 (fjfi.cvut.cz); FS ČVUT — Přijímací zkouška z matematiky 2026, verze CZ–1 a CZ–6 (fs.cvut.cz). Úlohy A–C jsou vlastní. Turínské plátno: P.\,E. Damon a kol., Nature 337 (1989).}
+
+{\small\textit{Příště: téma 14 „Goniometrické funkce“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- A}. $2x-1=3^2=9$, $x=5$; условие $2x-1>0$ выполнено.
+\item \textbf{A2~--- C}. $x^2-x=2$, $x^2-x-2=0$: $x=2$, $x=-1$. В обоих случаях аргумент равен $2>0$ — оба корня подходят. Ловушка: A — отбросили отрицательный корень «на всякий случай».
+\item \textbf{A3~--- D}. Условия: $x>0$. $x(x+21)=100$, $x^2+21x-100=0$: $x=4$, $x=-25$\spatne. Ловушка: A — без проверки.
+\item \textbf{A4~--- A}. Условия: $x>2$. $\frac{x+10}{x-2}=9$, $x+10=9x-18$, $x=\frac72$.
+\item \textbf{A5~--- E}. Условия: $x>0$. $x^2=x+12$: $x=4$, $x=-3$\spatne.
+\item \textbf{A6~--- E}. $3x+1=x+7$, $x=3$; аргументы $10>0$.
+\item \textbf{A7~--- C}. $x^2=100$, $x=\pm10$ — оба подходят: $\log(x^2)$ определён при $x\ne0$. Ловушка: B — «$\log x^2=2\log x$», и потеряли $x=-10$.
+\item \textbf{A8~--- B}. Условия: $x>0$, $x\ne1$. $\log_3(x+6)=\log_3x^2$, $x^2-x-6=0$: $x=3$, $x=-2$\spatne.
+\item \textbf{A9~--- D}. $t=\log_3x$: $t=1$, $t=2$ $\Rightarrow$ $x=3$, $x=9$; сумма $12$.
+\item \textbf{A10~--- A}. При $x>0$: $\log x^2=2\log x$; $t^2-2t-8=0$: $t=4$, $t=-2$ $\Rightarrow$ $x=10^4$, $x=10^{-2}$; произведение $10^2=100$.
+\item \textbf{A11~--- B}. Логарифмируем: $(\log x)^2=4$, $\log x=\pm2$. Ловушка: D — ответ по $t$, а не по $x$.
+\item \textbf{A12~--- C}. $0<x+1<8$.
+\item \textbf{A13~--- B}. Основание $<1$: $0<x-1\le\left(\frac13\right)^{-2}=9$. Ловушка: A — знак не поменяли.
+\item \textbf{A14~--- C}. $1\le\log_2x\le2$, $2\le x\le4$. Ловушка: A — ответ по $t$.
+\item \textbf{A15~--- B}. $\log_48=\frac{\log_28}{\log_24}=\frac32$.
+\item \textbf{A16~--- D}. $x^2-9>0$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- B}. Условия: $x>0$, $x\ne1$, $2x+3>0$. $x^2=2x+3$: $x=3$, $x=-1$\spatne\ (основание $<0$).
+\item \textbf{B2~--- A}. Логарифмируем: $x\log2=(x-1)\log5$, $x(\log5-\log2)=\log5$, $x=\frac{\log5}{\log2,5}=\log_{2,5}5$.
+\item \textbf{B3~--- C}. $0<|x+1|\le3$: $-4\le x\le2$ и $x\ne-1$. Ловушка: A — забыли, что $|x+1|>0$.
+\item \textbf{B4~--- D}. $xy=100$, $x=y+15$: $y^2+15y-100=0$, $y=5$ ($-20$\spatne), $x=20$; $x+y=25$.
+\item \textbf{B5~--- B}. $t=\log_2x\ne0$, $t+\frac1t\le\frac52$. При $t>0$: $2t^2-5t+2\le0$, $\frac12\le t\le2$, $x\in\langle\sqrt2;4\rangle$. При $t<0$ левая часть отрицательна — неравенство верно: $x\in(0;1)$. Ловушка: A — умножили на $t$, не проверив знак.
+\item \textbf{B6~--- D}. $3^x-6=3^{x-1}$ $\Rightarrow$ $\frac23\cdot3^x=6$, $3^x=9$, $x=2$; аргумент $3>0$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $t=5730\cdot\frac{\log0,92}{\log0,5}\approx5730\cdot\frac{0,0362}{0,301}\approx690$ лет — XIII–XIV век (радиоуглеродная датировка 1988 года: 1260–1390).
+\item \textbf{C2}. $2300\cdot2^{(t-1971)/2}=10^{10}$ $\Rightarrow$ $\frac{t-1971}2=\frac{10-3,362}{0,301}\approx22$, $t\approx2015$ — прогноз почти совпал с жизнью.
+\item \textbf{C3}. $\log_4x=\frac12\log_2x$, $\log_{16}x=\frac14\log_2x$: $\frac74\log_2x=7$, $\log_2x=4$, $x=16$.
+\item \textbf{C4}. Основание логарифма должно быть $>0$ и $\ne1$: $x=-2$ не годится.
+\item \textbf{C5}. $\log\bigl((-1)^2\bigr)=2\log|{-1}|$, а не $2\log(-1)$: правило $\log a^2=2\log a$ верно только при $a>0$.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- A}. Условия: $x>3$, $x\ne4$. $6x-2=(x-3)^2$, $x^2-12x+11=0$: $x=11$, $x=1$\spatne. Ловушка: E — без условий «два решения».
+\item \textbf{D2~--- C}. $t=\log_3x$: $\frac{(2+t)^2}{2(2+t)}=\frac32$ при $t\ne-2$ $\Rightarrow$ $2+t=3$, $t=1$, $x=3$ — одно решение, ни A, ни E не подходят.
+\item \textbf{D3~--- D}. Условия: $x>1$. $\log_{1/3}\frac{x+1}{x-1}\ge\log_{1/3}x$; основание $<1$: $\frac{x+1}{x-1}\le x$, $x^2-2x-1\ge0$, $x\ge1+\sqrt2$. Ловушка: A — знак не поменяли.
+\item \textbf{D4~--- d)}. Условия: $1<x<3$. $\frac{4x-4}{3-x}=4$, $4x-4=12-4x$, $x=2$.
+\item \textbf{D5~--- a)}. Условия: $x>4$. $\log\frac{(2x+9)(x-4)}{x^2}=\log\frac{100}{50}=\log2$: $2x^2+x-36=2x^2$, $x=36$.
+\item \textbf{D6}. $x=1$. Условия: $x<5$, $5-x\ne1$. $15+x^2=(5-x)^2$, $10x=10$.
+\item \textbf{D7}. $x=-\frac14$. Условие: $x<\frac12$. $2+4x^2=(1-2x)^2$, $4x=-1$. Отрицательный корень подходит: $1-2x=\frac32>0$.
+\end{itemize}
+
+\end{document}
