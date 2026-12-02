@@ -1,4 +1,6 @@
 [
+ {"date": "2026-12-02", "line": "ČVUT", "title": "Открыта тема 13", "text": "Logaritmické rovnice a nerovnice: лекция с разобранными примерами, задачами FS, FIT и MÚVS, карточка формул и словарик.", "link": "#lekce-13"},
+ {"date": "2026-12-02", "line": "VŠE", "title": "Открыта тема 13", "text": "Logaritmické rovnice a nerovnice: лекция с разобранными примерами и задачами VŠE, «через сколько лет?», карточка формул и словарик.", "link": "#lekce-13"},
  {"date": "2026-11-28", "line": "ČVUT", "title": "В банке задачи ČZU", "text": "Добавлены задачи přijímaček Technické fakulty ČZU.", "link": "#banka"},
  {"date": "2026-11-28", "line": "VŠE", "title": "В банке задачи ČZU", "text": "Добавлены задачи přijímaček PEF ČZU.", "link": "#banka"},
  {"date": "2026-11-27", "line": "ČVUT", "title": "Банк задач вырос до 1400+ задач", "text": "Задачи ČVUT, VUT, VŠB, TUL и VŠCHT по всем 35 темам и наши задачи того же типа (кнопка «Vlastní»). Фильтр по вузу, уровню и теме. Банк открывается быстрее.", "link": "#banka"},
