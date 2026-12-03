@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Переносит темы 13 и 14 (лекции, ДЗ 13, скрипты проверки) в папку курса PEC на вашем компьютере.
+
+Запуск из распакованного архива:
+    python3 sync_pec.py /путь/к/PEC            # только показывает, что будет сделано
+    python3 sync_pec.py /путь/к/PEC --apply    # делает
+
+Что делает (по правилам CLAUDE_CODE.md):
+  1. Ваши старые папки 13_…/14_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
+  2. Копирует новые папки 13_Logaritmicke_rovnice_a_nerovnice/ и 14_Goniometricke_funkce/.
+  3. Кладёт стиль новых лекций как _Styl/pec2.sty — ваш _Styl/pec.sty не трогается.
+  4. _Web/gen.py: "upto" → 14 для обеих линий (старая версия — в _archiv/).
+  5. Kurz_CVUT.tex и Kurz_VSE.tex не трогает (книги собираются с вашим pec.sty, а новые лекции — с pec2.sty).
+  6. README.md: запись в журнал.
+Ничего не удаляет; каждый изменённый файл сначала копируется в _archiv/ с датой в имени.
+"""
+import os, re, sys, shutil, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOPICS = ["13_Logaritmicke_rovnice_a_nerovnice", "14_Goniometricke_funkce"]
+LECTURES_UNUSED = {"CVUT": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_CVUT",
+                     "14_Goniometricke_funkce/Lekce_14_Goniometricke_funkce_CVUT"],
+            "VSE": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_VSE",
+                    "14_Goniometricke_funkce/Lekce_14_Goniometricke_funkce_VSE"]}
+TODAY = datetime.date.today().isoformat()
+JOURNAL = (f"\n- {TODAY} — Темы 13 «Logaritmické rovnice a nerovnice» и 14 «Goniometrické funkce» написаны заново "
+           "(обе линии, вёрстка v2, стиль `_Styl/pec2.sty`). Лекция 14 построена на выводе формул (V1–V20). "
+           "ДЗ 13 написано (части A–D), ДЗ 14 — ещё нет. Ответы проверены: check_13.py, plug_13.py, check_du13.py, check_14.py. "
+           "На сайте открыты лекции 13 и 14 и ДЗ 13 (PR #25, #26, #27), в gen.py upto = 14. "
+           "Старые версии папок 13 и 14 — в `_archiv/`.\n")
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    pec = os.path.abspath(sys.argv[1]); apply = "--apply" in sys.argv
+    if not os.path.isfile(os.path.join(pec, "_Web", "gen.py")):
+        sys.exit(f"{pec}: это не папка курса (нет _Web/gen.py).")
+    arch = os.path.join(pec, "_archiv")
+    plan = []
+
+    def archive(path):
+        name = os.path.basename(path.rstrip(os.sep))
+        stem, ext = os.path.splitext(name) if os.path.isfile(path) else (name, "")
+        dst = os.path.join(arch, f"{stem}_{TODAY}{ext}"); k = 2
+        while os.path.exists(dst):
+            dst = os.path.join(arch, f"{stem}_{TODAY}_{k}{ext}"); k += 1
+        plan.append(f"в архив: {os.path.relpath(path, pec)} → {os.path.relpath(dst, pec)}")
+        if apply:
+            os.makedirs(arch, exist_ok=True)
+            (shutil.move if os.path.isdir(path) else shutil.copy2)(path, dst)
+
+    # 1–2. папки тем
+    for t in TOPICS:
+        dst = os.path.join(pec, t)
+        if os.path.exists(dst):
+            archive(dst)
+        plan.append(f"копирую: {t}/ ({len(os.listdir(os.path.join(HERE, t)))} файлов)")
+        if apply:
+            shutil.copytree(os.path.join(HERE, t), dst)
+
+    # 3. стиль
+    sty = os.path.join(pec, "_Styl", "pec2.sty")
+    if os.path.exists(sty):
+        archive(sty)
+    plan.append("копирую: _Styl/pec2.sty (ваш _Styl/pec.sty не меняется)")
+    if apply:
+        os.makedirs(os.path.dirname(sty), exist_ok=True); shutil.copy2(os.path.join(HERE, "_Styl", "pec2.sty"), sty)
+
+    # 4. gen.py: upto -> 14
+    gen = os.path.join(pec, "_Web", "gen.py"); s = open(gen, encoding="utf-8").read()
+    s2 = re.sub(r'("(?:VSE|CVUT)":\s*\{\s*"upto":\s*)\d+', lambda m: m.group(1) + "14", s)
+    if s2 != s:
+        archive(gen); plan.append('gen.py: "upto" → 14 для VSE и CVUT')
+        if apply: open(gen, "w", encoding="utf-8").write(s2)
+    else:
+        plan.append('gen.py: "upto" уже 14 (или формат LINES другой — проверьте вручную)')
+
+    # 5. Kurz_*.tex — НЕ меняем: книги грузят ваш _Styl/pec.sty, а новые лекции написаны для pec2.sty
+    #    (имена команд частично совпадают, поэтому подключить оба стиля в одной книге нельзя).
+    plan.append("Kurz_CVUT.tex / Kurz_VSE.tex не меняются: новые лекции собраны со стилем pec2.sty. "
+                "Чтобы добавить их в книгу, нужно сначала перевести лекции на ваш pec.sty (или собрать книгу 13–14 отдельно).")
+
+    # 6. README
+    rd = os.path.join(pec, "README.md")
+    if os.path.exists(rd):
+        r = open(rd, encoding="utf-8").read()
+        if "Темы 13 «Logaritmické rovnice a nerovnice» и 14" not in r:
+            archive(rd); plan.append("README.md: запись в журнал")
+            if apply: open(rd, "a", encoding="utf-8").write(JOURNAL)
+    else:
+        plan.append("README.md не найден — запись в журнал пропущена")
+
+    print(("СДЕЛАНО" if apply else "ПЛАН (ничего не изменено; для выполнения добавьте --apply)") + f" — {pec}")
+    for p in plan:
+        print("  •", p)
+    if apply:
+        print("\nДальше: в клоне сайта сделайте `git pull` (сайт уже обновлён), затем можно запускать gen.py как обычно.")
+
+if __name__ == "__main__":
+    main()
