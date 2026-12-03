@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Переносит темы 13 и 14 (лекции, ДЗ 13, скрипты проверки) в папку курса PEC на вашем компьютере.
+"""Переносит темы 13 и 14 (лекции, ДЗ 13 и 14, скрипты проверки) в папку курса PEC на вашем компьютере.
 
 Запуск из распакованного архива:
     python3 sync_pec.py /путь/к/PEC            # только показывает, что будет сделано
@@ -25,8 +25,8 @@ LECTURES_UNUSED = {"CVUT": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logari
 TODAY = datetime.date.today().isoformat()
 JOURNAL = (f"\n- {TODAY} — Темы 13 «Logaritmické rovnice a nerovnice» и 14 «Goniometrické funkce» написаны заново "
            "(обе линии, вёрстка v2, стиль `_Styl/pec2.sty`). Лекция 14 построена на выводе формул (V1–V20). "
-           "ДЗ 13 написано (части A–D), ДЗ 14 — ещё нет. Ответы проверены: check_13.py, plug_13.py, check_du13.py, check_14.py. "
-           "На сайте открыты лекции 13 и 14 и ДЗ 13 (PR #25, #26, #27), в gen.py upto = 14. "
+           "ДЗ 13 и 14 написаны (части A–D). Ответы проверены: check_13.py, plug_13.py, check_du13.py, check_14.py, check_du14.py. "
+           "На сайте открыты лекции и ДЗ 13 и 14 (PR #25–#28), в gen.py upto = 14. "
            "Старые версии папок 13 и 14 — в `_archiv/`.\n")
 
 def main():

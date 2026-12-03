@@ -1,6 +1,6 @@
 # Лекции 13 и 14 (вёрстка v2) — рабочая папка
 
-На сайте открыты лекции 13 и 14 и ДЗ 13 (PR #25, #26, #27). ДЗ к теме 14 пока не написано.
+На сайте открыты лекции и ДЗ 13 и 14 (PR #25–#28).
 
 **Синхронизация с папкой курса на компьютере:** `python3 sync_pec.py /путь/к/PEC` (план) и `… --apply` (выполнить). Старые папки уходят в `_archiv/` с датой, `gen.py` получает `"upto": 14`, стиль кладётся как `_Styl/pec2.sty` рядом с вашим `pec.sty`. Книги `Kurz_*.tex` не меняются: они собраны с `pec.sty`.
 
@@ -78,4 +78,5 @@ python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/check_13.py   # 70 из 70
 python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/plug_13.py    # 48 из 48
 python3 drafts/13_Logaritmicke_rovnice_a_nerovnice/check_du13.py # 76 из 76 (несколько минут)
 python3 drafts/14_Goniometricke_funkce/check_14.py               # 185 из 185 (вкл. каждую формулу цепочки выводов)
+python3 drafts/14_Goniometricke_funkce/check_du14.py             # 81 из 81
 ```
