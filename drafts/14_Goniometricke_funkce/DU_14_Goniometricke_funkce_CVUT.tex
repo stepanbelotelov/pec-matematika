@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{14}
+\pecnovyvzhled
+
+\begin{document}
+
+\pecduzahlavi{Goniometrické funkce}{значения по окружности, множество значений и период, тождества, формулы приведения, сложения и двойного угла}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 13) & ≈ 50 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи из настоящих тестов технических вузов — обязательно & ≈ 35 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора — как на экзамене. Рисуйте единичную окружность: знак — по четверти, величина — по таблице.
+\item Как в лекции: если формула забылась — выведите её (карта выводов V1–V20 в лекции 14). В решениях в конце листа указано, какая формула где использована.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item Части A–C — vlastní úlohy; часть D — дословно из тестов FEL ČVUT и VUT (источник у каждой задачи).
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 50 min}
+
+\begin{uloha}{Úloha A1: Radiány}
+Úhel $300^\circ$ v obloukové míře je
+\opts{$\frac{5\pi}3$}{$\frac{5\pi}6$}{$\frac{3\pi}5$}{$\frac{4\pi}3$}{$\frac{7\pi}4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Hodnota}
+$\sin\frac{4\pi}3=$
+\opts{$\frac{\sqrt3}2$}{$-\frac12$}{$-\frac{\sqrt3}2$}{$\frac12$}{$-\frac{\sqrt2}2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Záporný úhel}
+$\cos\left(-\frac{3\pi}4\right)=$
+\opts{$\frac{\sqrt2}2$}{$-\frac{\sqrt2}2$}{$-\frac12$}{$\frac{\sqrt3}2$}{$1$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Tangens}
+$\tg\frac{11\pi}6=$
+\opts{$\sqrt3$}{$-\sqrt3$}{$\frac{\sqrt3}3$}{$-\frac{\sqrt3}3$}{není definován}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Velký úhel}
+$\sin\frac{23\pi}6=$
+\opts{$\frac12$}{$\frac{\sqrt3}2$}{$-\frac{\sqrt3}2$}{$0$}{$-\frac12$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Obor hodnot}
+Obor hodnot funkce $f(x)=2-5\sin x$ je
+\opts{$\langle-3;7\rangle$}{$\langle-5;5\rangle$}{$\langle2;7\rangle$}{$\langle-7;3\rangle$}{$\R$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Perioda kosinu}
+Nejmenší perioda funkce $y=\cos(4x-1)$ je
+\opts{$4\pi$}{$\pi$}{$\frac\pi2$}{$2\pi$}{$\frac\pi4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Perioda tangenty}
+Nejmenší perioda funkce $y=3\tg\frac x2$ je
+\opts{$\frac\pi2$}{$2\pi$}{$\pi$}{$4\pi$}{$6\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Definiční obor}
+Definiční obor funkce $y=\dfrac1{1+\sin x}$ tvoří všechna reálná $x$, pro která ($k\in\mathbb Z$)
+\opts{$x\ne k\pi$}{$x\ne-\frac\pi2+k\pi$}{$x\ne\frac\pi2+2k\pi$}{$x\ne\frac{3\pi}2+2k\pi$}{$x\in\R$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Z kosinu sinus}
+Je-li $\cos x=\frac5{13}$ a $x\in\left(\frac{3\pi}2;2\pi\right)$, pak $\sin x=$
+\opts{$\frac{12}{13}$}{$-\frac{12}{13}$}{$-\frac5{12}$}{$\frac8{13}$}{$-\frac8{13}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Z tangenty kosinus}
+Je-li $\tg x=-2$ a $x\in\left(\frac\pi2;\pi\right)$, pak $\cos x=$
+\opts{$\frac{\sqrt5}5$}{$-\frac{2\sqrt5}5$}{$-\frac{\sqrt5}5$}{$\frac{2\sqrt5}5$}{$-\frac12$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Vzorce pro převod}
+Výraz $\cos(\pi+x)+\sin\left(\frac\pi2-x\right)$ je roven
+\opts{$0$}{$2\cos x$}{$-2\cos x$}{$\sin x-\cos x$}{$2\sin x$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Zjednodušení}
+Pro přípustná $x$ je $\sin x\cdot\cotg x=$
+\opts{$\sin x$}{$1$}{$\tg x$}{$\cos x$}{$\cos^2x$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Součtový vzorec}
+$\cos\frac{5\pi}{12}=$
+\opts{$\frac{\sqrt6+\sqrt2}4$}{$\frac{\sqrt2-\sqrt6}4$}{$\frac{\sqrt6-\sqrt2}4$}{$\frac{\sqrt3}2$}{$\frac12$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 13}
+Množina řešení nerovnice $\log_{1/2}(x-2)\ge-1$ je
+\opts{$\langle4;\infty)$}{$(2;4\rangle$}{$(2;4)$}{$(-\infty;4\rangle$}{$\langle3;4\rangle$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 13}
+Množina řešení rovnice $\log_2(x+1)+\log_2(x-1)=3$ je
+\opts{$\{-3;\,3\}$}{$\{-3\}$}{$\{9\}$}{$\emptyset$}{$\{3\}$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Kvadrát součtu}
+Je-li $\sin x+\cos x=\frac12$, pak $\sin2x=$
+\opts{$\frac34$}{$-\frac34$}{$\frac14$}{$-\frac12$}{$1$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Dvojnásobný úhel}
+Je-li $\cos\alpha=\frac13$, pak $\cos2\alpha=$
+\opts{$\frac23$}{$\frac79$}{$-\frac13$}{$-\frac79$}{$\frac19$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Součet sinu a kosinu}
+Obor hodnot funkce $y=\sin x+\cos x$ je
+\opts{$\langle-2;2\rangle$}{$\langle-1;1\rangle$}{$\langle-\sqrt2;\sqrt2\rangle$}{$\langle0;2\rangle$}{$\langle-1;\sqrt2\rangle$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Skrytý dvojnásobný úhel}
+Obor hodnot funkce $y=\cos^2x-\sin^2x+2$ je
+\opts{$\langle2;3\rangle$}{$\langle1;3\rangle$}{$\langle0;4\rangle$}{$\langle-1;3\rangle$}{$\langle1;2\rangle$}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Perioda druhé mocniny}
+Nejmenší perioda funkce $y=\sin^2x$ je
+\opts{$2\pi$}{$\frac\pi2$}{$4\pi$}{$\pi$}{$\frac\pi4$}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Tangens součtu}
+Je-li $\tg x=2$ a $\tg y=3$, pak $\tg(x+y)=$
+\opts{$5$}{$6$}{$-1$}{$1$}{$-\frac57$}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Dlouhé dny v Praze}
+Podle modelu z lekce 14 je délka dne $L(t)\approx12,2+4,1\sin\frac{2\pi(t-80)}{365}$ hodin ($t$ — číslo dne v roce). Ve kterých dnech je den delší než 14 hodin? ($\arcsin0,44\approx0,455$ — číslo, jehož sinus je $0,44$.)
+\end{zajimava}
+
+\begin{zajimava}{C2}{Odvoďte sami}
+Ze vzorců \V{17}, \V{16} odvoďte $\tg(x+y)=\dfrac{\tg x+\tg y}{1-\tg x\tg y}$ a z něj $\tg2x=\dfrac{2\tg x}{1-\tg^2x}$. (Nápověda: vydělte čitatel i jmenovatel výrazem $\cos x\cos y$.)
+\end{zajimava}
+
+\begin{zajimava}{C3}{Bez kalkulačky}
+Spočítejte $\sin15^\circ\cdot\cos15^\circ$ a $\cos^215^\circ-\sin^215^\circ$. Stačí jeden řádek na každý výraz.
+\end{zajimava}
+
+\begin{zajimava}{C4}{Sinus jednoho stupně}
+Pro malé úhly (v radiánech) je $\sin x\approx x$ — oblouk a polovina tětivy jsou skoro stejně dlouhé. Odhadněte $\sin1^\circ$ a porovnejte s kalkulačkou ($0,017452$).
+\end{zajimava}
+
+\begin{zajimava}{C5}{Najdi chybu (náhled tématu 15)}
+„$\sin x=\frac12$, tedy $x=\frac\pi6$.“ Kolik řešení má rovnice $\sin x=\frac12$ na $\langle0;2\pi)$? A na celé $\R$?
+\end{zajimava}
+
+\cast{D}{Úlohy z testů technických vysokých škol}{≈ 35 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Все задачи — дословно из настоящих тестов; варианты сохранены. Задачи FIT и FEL příklad 2 по этой теме разобраны в лекции 14 — здесь задачи FEL příklad 3 и VUT (FEKT, FSI, FAST).
+\item Варианты a)–e) (у VUT FAST — a)–d)). В D1 и D5 нужны формулы двойного угла \V{19}, \V{20}.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- FEL ČVUT, vzorový test přijímacích zkoušek, zadání VZOR01 (příklad 3)}
+Jestliže $\sin\alpha\cdot\cos\alpha=\frac12$ a $\alpha\in(\pi,2\pi)$, pak $\tg(\pi-\alpha)$
+\begin{tvrzeni}[a]
+\item není definován
+\item je kladný
+\item je $0$
+\item je $-1$
+\item je $\frac34\pi$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VUT FEKT, MATEMATIKA 2022, verze FEKT 01 (úloha 9, 3 body)}
+Pro libovolná dvě čísla $x,y$ splňující podmínku $y=\pi-x$ platí
+\begin{tvrzeni}[a]
+\item $\sin x=\sin y$
+\item $\sin x=\cos y$
+\item $\cos x=\cos y$
+\item $\cos x=\sin y$
+\item $\sin x=-\cos y$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VUT FSI, MATEMATIKA 2014, zadání č. 8 (úloha 19, 2 body)}
+Nejmenší perioda funkce $y=\cotg2x$ je
+\begin{tvrzeni}[a]
+\item $3\pi$
+\item $2\pi$
+\item $\pi$
+\item $\dfrac\pi2$
+\item $\dfrac\pi4$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- VUT FAST, kombinovaný test z matematiky a fyziky (otázka 136)}
+Kolik průsečíků má graf funkce $f:\ y=3\tg x$ s přímkou $y=2$ na intervalu $(0;\pi)$ ?
+\begin{tvrzeni}[a]
+\item $5$
+\item $1$
+\item $2$
+\item žádný
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- VUT FAST, kombinovaný test z matematiky a fyziky (otázka 142)}
+Zjednodušte pro přípustná $x$ daný výraz $\dfrac{\cos x\cdot\sin2x}{1+\cos2x}=$
+\begin{tvrzeni}[a]
+\item $\cos x$
+\item $\sin x$
+\item $1$
+\item nelze zjednodušit
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- VUT FSI, MATEMATIKA 2014, zadání č. 6 (úloha 19, 2 body)}
+Výraz $1-\cos2x$ lze upravit na tvar
+\begin{tvrzeni}[a]
+\item $0$
+\item $2\sin x$
+\item $2\sin2x$
+\item $\sin^2x$
+\item $2\sin^2x$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- VUT FSI, MATEMATIKA 2014, zadání č. 5 (úloha 8, 1 bod)}
+Je-li $\sin\alpha=0{,}5$, pak $\cos2\alpha=$
+\begin{tvrzeni}[a]
+\item $1$
+\item $2$
+\item $0{,}5$
+\item $-0{,}5$
+\item $0$
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: FEL ČVUT — Vzorový test přijímacích zkoušek, zadání VZOR01 (fel.cvut.cz); VUT FEKT — MATEMATIKA 2022, verze 01; VUT FSI — MATEMATIKA 2014, zadání č. 5, 6, 8; VUT FAST — Kombinovaný test z matematiky a fyziky (vutbr.cz). Úlohy A–C jsou vlastní.}
+
+{\small\textit{Příště: téma 15 „Goniometrické rovnice a nerovnice“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- A}. \V1: $\frac{300\pi}{180}=\frac{5\pi}3$.
+\item \textbf{A2~--- C}. $\frac{4\pi}3=\frac\pi3+\pi$: $\sin\frac{4\pi}3\rovnaV8-\sin\frac\pi3=-\frac{\sqrt3}2$.
+\item \textbf{A3~--- B}. $\cos\left(-\frac{3\pi}4\right)\rovnaV7\cos\frac{3\pi}4\rovnaV{10}-\cos\frac\pi4=-\frac{\sqrt2}2$. Ловушка: A — «косинус чётный, значит плюс».
+\item \textbf{A4~--- D}. $\frac{11\pi}6=-\frac\pi6+2\pi$: $\tg\frac{11\pi}6=-\tg\frac\pi6=-\frac{\sqrt3}3$ (\V6, \V7).
+\item \textbf{A5~--- E}. $\frac{23\pi}6-4\pi=-\frac\pi6$: $\sin\left(-\frac\pi6\right)=-\frac12$.
+\item \textbf{A6~--- A}. \V{13}: $2\pm5$. Ловушка: D — забыли, что $|a|=5$, и «перевернули» промежуток.
+\item \textbf{A7~--- C}. \V{14}: $\frac{2\pi}4=\frac\pi2$; сдвиг $-1$ на период не влияет.
+\item \textbf{A8~--- B}. \V{14} для $\tg$: $\frac{\pi}{1/2}=2\pi$. Ловушка: D — взяли $2\pi$ вместо $\pi$ для тангенса.
+\item \textbf{A9~--- D}. $\sin x\ne-1$: единственная точка окружности $[0;-1]$, то есть $x=\frac{3\pi}2+2k\pi$.
+\item \textbf{A10~--- B}. \V2: $\sin^2x=\frac{144}{169}$; IV четверть — $\sin x<0$.
+\item \textbf{A11~--- C}. \V5: $\cos^2x=\frac1{1+4}=\frac15$; II четверть — $\cos x<0$: $-\frac1{\sqrt5}=-\frac{\sqrt5}5$.
+\item \textbf{A12~--- A}. \V8 и \V9: $-\cos x+\cos x=0$.
+\item \textbf{A13~--- D}. D: $\sin x\cdot\frac{\cos x}{\sin x}=\cos x$.
+\item \textbf{A14~--- C}. \V{16}: $\cos\left(\frac\pi4+\frac\pi6\right)=\frac{\sqrt2}2\cdot\frac{\sqrt3}2-\frac{\sqrt2}2\cdot\frac12$. Ловушка: A — это $\cos\frac\pi{12}$ (знак в формуле).
+\item \textbf{A15~--- B}. Основание $<1$: $0<x-2\le2$.
+\item \textbf{A16~--- E}. Условия: $x>1$. $x^2-1=8$: $x=3$ ($-3$\spatne).
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- B}. $(\sin x+\cos x)^2\rovnaV2 1+2\sin x\cos x\rovnaV{19}1+\sin2x=\frac14$, $\sin2x=-\frac34$.
+\item \textbf{B2~--- D}. \V{20}: $2\cos^2\alpha-1=\frac29-1=-\frac79$.
+\item \textbf{B3~--- C}. По \V{17}: $\sqrt2\sin\left(x+\frac\pi4\right)=\sqrt2\left(\sin x\cdot\frac{\sqrt2}2+\cos x\cdot\frac{\sqrt2}2\right)=\sin x+\cos x$, а дальше \V{13}. Ловушка: A — «$1+1=2$», но максимумы $\sin$ и $\cos$ достигаются в разных точках.
+\item \textbf{B4~--- B}. \V{20}: $y=\cos2x+2$, по \V{13} $\langle1;3\rangle$.
+\item \textbf{B5~--- D}. \V{20}: $\sin^2x=\frac{1-\cos2x}2$, по \V{14} период $\pi$.
+\item \textbf{B6~--- C}. $\tg(x+y)=\frac{\tg x+\tg y}{1-\tg x\tg y}=\frac5{1-6}=-1$ (вывод — в C2).
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $\sin\frac{2\pi(t-80)}{365}>\frac{14-12,2}{4,1}\approx0,44$, то есть $0,455<\frac{2\pi(t-80)}{365}<\pi-0,455$: $106<t<236$ — примерно с 16 апреля по 24 августа.
+\item \textbf{C2}. $\tg(x+y)=\frac{\sin x\cos y+\cos x\sin y}{\cos x\cos y-\sin x\sin y}$; делим на $\cos x\cos y$. При $y=x$: $\tg2x=\frac{2\tg x}{1-\tg^2x}$.
+\item \textbf{C3}. $\sin15^\circ\cos15^\circ=\frac12\sin30^\circ=\frac14$ (\V{19}); $\cos^215^\circ-\sin^215^\circ=\cos30^\circ=\frac{\sqrt3}2$ (\V{20}).
+\item \textbf{C4}. $1^\circ=\frac\pi{180}\approx0,01745$ — совпадает с калькулятором до пяти знаков.
+\item \textbf{C5}. Два решения на $\langle0;2\pi)$: $\frac\pi6$ и $\frac{5\pi}6$ (\V{10}); на $\R$ — бесконечно много: $\frac\pi6+2k\pi$, $\frac{5\pi}6+2k\pi$. Это тема 15.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- d)}. $\sin2\alpha=2\sin\alpha\cos\alpha=1$ (\V{19}), $2\alpha=\frac\pi2+2k\pi$; в $(\pi;2\pi)$ только $\alpha=\frac{5\pi}4$. $\tg(\pi-\alpha)=-\tg\frac{5\pi}4=-1$.
+\item \textbf{D2~--- a)}. \V{10}: $\sin(\pi-x)=\sin x$.
+\item \textbf{D3~--- d)}. \V{14}: $\frac\pi2$. Ловушка: c) — забыли про коэффициент 2.
+\item \textbf{D4~--- b)}. $\tg x=\frac23>0$: на $(0;\pi)$ тангенс принимает каждое значение ровно один раз (в I четверти).
+\item \textbf{D5~--- b)}. $\frac{\cos x\cdot2\sin x\cos x}{2\cos^2x}=\sin x$ (\V{19}, \V{20}).
+\item \textbf{D6~--- e)}. \V{20}: $\cos2x=1-2\sin^2x$.
+\item \textbf{D7~--- c)}. \V{20}: $1-2\cdot0,25=0,5$.
+\end{itemize}
+
+\end{document}

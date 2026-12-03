@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{14}
+\pecnovyvzhled
+
+\begin{document}
+
+\pecduzahlavi{Goniometrické funkce}{значения по окружности, множество значений и период, одна функция по другой, сезонность}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 13) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 35 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора — как на экзамене VŠE. Рисуйте единичную окружность: знак — по четверти, величина — по таблице \V8.
+\item Если формула забылась — выведите её по карте выводов из лекции 14. В решениях указано, какая формула где использована.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Части A–C — vlastní úlohy. В части D: D1–D3 — дословно из тестов PEF ČZU и VŠCHT (экономические программы), D4–D8 — vlastní úlohy в стиле теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Radiány}
+Úhel $120^\circ$ v obloukové míře je
+\opts{$\frac{2\pi}3$}{$\frac{3\pi}4$}{$\frac\pi3$}{$\frac{5\pi}6$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Hodnota}
+$\sin\frac{5\pi}6=$
+\opts{$-\frac12$}{$\frac12$}{$\frac{\sqrt3}2$}{$-\frac{\sqrt3}2$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Třetí kvadrant}
+$\cos\frac{4\pi}3=$
+\opts{$\frac12$}{$\frac{\sqrt3}2$}{$-\frac12$}{$-\frac{\sqrt3}2$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Tangens}
+$\tg\frac{3\pi}4=$
+\opts{$1$}{$\sqrt3$}{$-\sqrt3$}{$-1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Velký úhel}
+$\sin\frac{17\pi}6=$
+\opts{$-\frac12$}{$\frac{\sqrt3}2$}{$-\frac{\sqrt3}2$}{$0$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Záporný úhel}
+$\cos\left(-\frac\pi3\right)=$
+\opts{$\frac12$}{$-\frac12$}{$\frac{\sqrt3}2$}{$-\frac{\sqrt3}2$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Obor hodnot}
+Obor hodnot funkce $f(x)=3+2\cos x$ je
+\opts{$\langle-2;2\rangle$}{$\langle3;5\rangle$}{$\langle1;3\rangle$}{$\langle1;5\rangle$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Perioda}
+Nejmenší perioda funkce $y=\sin3x$ je
+\opts{$6\pi$}{$3\pi$}{$\frac{2\pi}3$}{$\frac\pi3$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Perioda}
+Nejmenší perioda funkce $y=\cos\frac x3$ je
+\opts{$6\pi$}{$\frac{2\pi}3$}{$3\pi$}{$\frac\pi3$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Ze sinu kosinus}
+Je-li $\sin x=\frac{12}{13}$ a $x\in\left(\frac\pi2;\pi\right)$, pak $\cos x=$
+\opts{$\frac5{13}$}{$-\frac5{13}$}{$\frac1{13}$}{$-\frac{12}{13}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Z kosinu sinus}
+Je-li $\cos x=0,6$ a $x\in\left(\frac{3\pi}2;2\pi\right)$, pak $\sin x=$
+\opts{$0,8$}{$0,4$}{$-0,8$}{$-0,4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Počet řešení}
+Kolik řešení má rovnice $\sin x=0,3$ na intervalu $\langle0;2\pi\rangle$?
+\opts{$0$}{$1$}{$3$}{$4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Sudá funkce}
+Která z funkcí je sudá?
+\opts{$\sin x$}{$\tg x$}{$x\cos x$}{$\cos x+x^2$}{$\sin x+\cos x$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Sezónní prodej}
+Měsíční prodej obchodu (v tis. kusů) je $T(m)=40+15\sin\frac{\pi(m-4)}6$, $m$ — číslo měsíce. Nejvyšší měsíční prodej je
+\opts{$40$}{$55$}{$15$}{$25$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 13}
+Řešením rovnice $\log_3(x-1)=2$ je
+\opts{$7$}{$8$}{$9$}{$10$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 13}
+Ceny rostou o $3\,\%$ ročně. Za kolik celých let vzrostou poprvé alespoň o polovinu? ($\log1,5\approx0,1761$; $\log1,03\approx0,0128$)
+\opts{$12$}{$13$}{$14$}{$15$}{jiná odpověď}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Součin ze součtu}
+Je-li $\sin x+\cos x=\frac12$, pak $\sin x\cdot\cos x=$
+\opts{$-\frac38$}{$\frac38$}{$-\frac34$}{$\frac14$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Z tangenty sinus}
+Je-li $\tg x=\frac34$ a $x\in\left(\pi;\frac{3\pi}2\right)$, pak $\sin x=$
+\opts{$\frac35$}{$-\frac35$}{$-\frac45$}{$\frac45$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Obor hodnot}
+Obor hodnot funkce $f(x)=5-3\sin2x$ je
+\opts{$\langle-3;3\rangle$}{$\langle5;8\rangle$}{$\langle2;8\rangle$}{$\langle-8;-2\rangle$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Čtyři vzorce najednou}
+Výraz $\sin(\pi-x)+\cos(\pi+x)+\sin(-x)+\cos(-x)$ je roven
+\opts{$2\sin x$}{$0$}{$2\cos x$}{$-2\cos x$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Sezóna}
+Měsíční tržby jsou $T(m)=50+20\sin\frac{\pi(m-4)}6$ (v tis. Kč), $m=1,\dots,12$. Ve kolika měsících roku jsou tržby alespoň $60$ tis. Kč?
+\opts{$3$}{$4$}{$5$}{$6$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Definiční obor}
+Definiční obor funkce $y=\dfrac1{\sin x-1}$ tvoří všechna reálná $x$, pro která ($k\in\mathbb Z$)
+\opts{$x\ne k\pi$}{$x\ne\frac\pi2+k\pi$}{$x\in\R$}{$x\ne\frac\pi2+2k\pi$}{jiná odpověď}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Teplota v Praze}
+Průměrnou měsíční teplotu v Praze dobře popisuje $T(m)\approx9+10\sin\frac{\pi(m-4)}6$ °C. Který měsíc je podle modelu nejteplejší a nejchladnější a jaká je v nich teplota? Ve kterém měsíci je stejně teplo jako v dubnu? Kolik stupňů je v červnu? ($\sqrt3\approx1,73$)
+\end{zajimava}
+
+\begin{zajimava}{C2}{Sinus jednoho stupně}
+Pro malé úhly (v radiánech) je $\sin x\approx x$. Odhadněte $\sin1^\circ$ ($\pi\approx3,1416$) a porovnejte s kalkulačkou ($0,017452$).
+\end{zajimava}
+
+\begin{zajimava}{C3}{Najdi chybu (náhled tématu 15)}
+„$\sin x=\frac12$, tedy $x=\frac\pi6$.“ Kolik řešení má rovnice $\sin x=\frac12$ na $\langle0;2\pi)$? A na celé $\R$?
+\end{zajimava}
+
+\begin{zajimava}{C4}{Zkouška vzorce}
+Ověřte $\sin^2x+\cos^2x=1$ pro $x=\frac{2\pi}3$ a $x=\frac{7\pi}6$ pomocí tabulky. Proč to musí vyjít pro každé $x$?
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 35 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Обе задачи кафедры математики VŠE по этой теме (vzor B, úlohy 3 и 6) разобраны в лекции 14.
+\item D1–D2 — дословно из тестов PEF ČZU (экономический факультет), D3 — из образца VŠCHT для экономических программ. Формат тот же: варианты a)–e) (у VŠCHT — a)–d)).
+\item D4–D8 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- PEF ČZU, vzorové příklady k přijímací zkoušce (příklad 17)}
+Vypočtěte hodnotu výrazu $\frac{3\sin x+\cos x}{\cos x-3\sin x}$, je-li $\cot x=1$:
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $2$
+\item $-2$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- PEF ČZU, přijímací řízení 2017/2018, Matematika 1 (příklad 15)}
+Definičním oborem funkce $y=\frac{\sqrt{1+\sin^2x}}{1+\cos x}$ je množina:
+\begin{tvrzeni}[a]
+\item $R-\bigcup\limits_{k\in Z}\{2k\pi\}$
+\item $R-\bigcup\limits_{k\in Z}\{\pi/2+k\pi\}$
+\item $R-\bigcup\limits_{k\in Z}\{(2k+1)\pi\}$
+\item $R-\bigcup\limits_{k\in Z}\{k\pi\}$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VŠCHT, přijímací zkouška Matematika, ukázka vzorového testu (úloha 4)}
+Je-li $\cos\alpha=1$, pak $\cos2\alpha$ se rovná
+\begin{tvrzeni}[a]
+\item $-1$
+\item $1/2$
+\item $1$
+\item $2$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- ve stylu testu VŠE (vlastní úloha)}
+Číslo $\sin\frac{13\pi}6-\cos\left(-\frac{2\pi}3\right)$ je rovno
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $-1$
+\item $\frac12$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+Počet všech $x\in(0;2\pi)$, pro která platí $\cos x=-\frac13$, je
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $2$
+\item $3$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Funkce $f(x)=4+3\cos2x$ má obor hodnot a nejmenší periodu
+\begin{tvrzeni}[a]
+\item $\langle1;7\rangle$ a $\pi$
+\item $\langle1;7\rangle$ a $2\pi$
+\item $\langle4;7\rangle$ a $\pi$
+\item $\langle-3;3\rangle$ a $\pi$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- ve stylu testu VŠE (vlastní úloha)}
+Je-li $\sin x=-0,6$ a $x\in\left(\pi;\frac{3\pi}2\right)$, pak $\tg x$ je
+\begin{tvrzeni}[a]
+\item $-0,75$
+\item $0,75$
+\item $1,\overline{3}$
+\item $-1,\overline{3}$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D8 --- ve stylu testu VŠE (vlastní úloha)}
+Pro přípustná $x$ je výraz $\dfrac{\sin^2x}{1-\cos x}$ roven
+\begin{tvrzeni}[a]
+\item $1-\cos x$
+\item $\sin x$
+\item $\cos x$
+\item $1$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČZU v Praze, PEF — Matematika: vzorové příklady k přijímací zkoušce; Přijímací řízení 2017/2018 – Matematika 1 (pef.czu.cz); VŠCHT Praha — Přijímací zkouška Matematika, ukázka vzorového testu (vscht.cz). Úlohy A–C a D4–D8 jsou vlastní.}
+
+{\small\textit{Příště: téma 15 „Goniometrické rovnice a nerovnice“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- A}. \V1: $\frac{120\pi}{180}=\frac{2\pi}3$.
+\item \textbf{A2~--- B}. \V7: $\sin\left(\pi-\frac\pi6\right)=\sin\frac\pi6=\frac12$.
+\item \textbf{A3~--- C}. \V6: $\cos\left(\frac\pi3+\pi\right)=-\cos\frac\pi3=-\frac12$.
+\item \textbf{A4~--- D}. \V7 и D: $\tg\frac{3\pi}4=\frac{\sin\frac\pi4}{-\cos\frac\pi4}=-1$.
+\item \textbf{A5~--- E}. \V4: $\frac{17\pi}6-2\pi=\frac{5\pi}6$, $\sin\frac{5\pi}6=\frac12$ — такого варианта среди A–D нет. Ловушка: A — знак «по привычке».
+\item \textbf{A6~--- A}. \V5: косинус чётный.
+\item \textbf{A7~--- D}. \V9: $3\pm2$.
+\item \textbf{A8~--- C}. \V{10}: $\frac{2\pi}3$. Ловушка: A — умножили, а не разделили.
+\item \textbf{A9~--- A}. \V{10}: $\frac{2\pi}{1/3}=6\pi$.
+\item \textbf{A10~--- B}. \V2: $\cos^2x=\frac{25}{169}$; II четверть — $\cos x<0$.
+\item \textbf{A11~--- C}. \V2: $\sin^2x=0,64$; IV четверть — $\sin x<0$.
+\item \textbf{A12~--- E}. Горизонталь $y=0,3$ пересекает окружность в двух точках (I и II четверти) — два решения; среди A–D двойки нет.
+\item \textbf{A13~--- D}. \V5: $\cos(-x)+(-x)^2=\cos x+x^2$.
+\item \textbf{A14~--- B}. \V9: $40+15=55$ (в июле).
+\item \textbf{A15~--- D}. $x-1=9$.
+\item \textbf{A16~--- C}. $1,03^n\ge1,5$, $n\ge\frac{0,1761}{0,0128}\approx13,8$ — 14 лет.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- A}. $(\sin x+\cos x)^2=\sin^2x+\cos^2x+2\sin x\cos x\rovnaV2 1+2\sin x\cos x=\frac14$.
+\item \textbf{B2~--- B}. $\sin x=\frac34\cos x$; по \V2 $\frac9{16}\cos^2x+\cos^2x=1$, $\cos x=-\frac45$ (III четверть), $\sin x=-\frac35$.
+\item \textbf{B3~--- C}. \V9: $5\pm3$ (знак «минус» и множитель 2 у $x$ на $H$ не влияют).
+\item \textbf{B4~--- B}. \V7, \V6, \V5: $\sin x-\cos x-\sin x+\cos x=0$.
+\item \textbf{B5~--- C}. $\sin\frac{\pi(m-4)}6\ge\frac12$: $m=5,6,7,8,9$ (в мае и сентябре ровно 60) — 5 месяцев. Ловушка: A — забыли «alespoň».
+\item \textbf{B6~--- D}. $\sin x\ne1$: только точка $[0;1]$, то есть $x=\frac\pi2+2k\pi$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. Июль: $9+10=19$ °C; январь: $9-10=-1$ °C. Как в апреле — в октябре (обе точки на оси, $T=9$). Июнь: $9+10\sin\frac\pi3\approx9+8,7=17,7$ °C.
+\item \textbf{C2}. $1^\circ=\frac\pi{180}\approx0,01745$ — до пяти знаков как на калькуляторе.
+\item \textbf{C3}. На $\langle0;2\pi)$ два решения: $\frac\pi6$ и $\frac{5\pi}6$ (\V7); на $\R$ — бесконечно много (\V4). Это тема 15.
+\item \textbf{C4}. $\frac34+\frac14=1$ в обоих случаях. Это теорема Пифагора для точки на окружности радиуса 1 (\V2).
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- d)}. Делим числитель и знаменатель на $\sin x$: $\frac{3+\cot x}{\cot x-3}=\frac4{-2}=-2$.
+\item \textbf{D2~--- c)}. Корень определён всегда ($1+\sin^2x>0$); $1+\cos x\ne0$ $\Leftrightarrow$ $x\ne\pi+2k\pi$.
+\item \textbf{D3~--- c)}. $\cos\alpha=1$ $\Rightarrow$ $\alpha=2k\pi$, $2\alpha=4k\pi$, $\cos2\alpha=1$.
+\item \textbf{D4~--- b)}. \V4: $\sin\frac\pi6=\frac12$; \V5, \V7: $\cos\frac{2\pi}3=-\frac12$; $\frac12-\left(-\frac12\right)=1$.
+\item \textbf{D5~--- c)}. Вертикаль $x=-\frac13$ пересекает окружность в двух точках (II и III четверти).
+\item \textbf{D6~--- a)}. \V9: $4\pm3$; \V{10}: $\frac{2\pi}2=\pi$.
+\item \textbf{D7~--- b)}. \V2: $\cos x=-0,8$ (III четверть); $\tg x=\frac{-0,6}{-0,8}=0,75$.
+\item \textbf{D8~--- e)}. $\sin^2x\rovnaV2 1-\cos^2x=(1-\cos x)(1+\cos x)$, ответ $1+\cos x$ — среди a)–d) его нет.
+\end{itemize}
+
+\end{document}
