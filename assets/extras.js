@@ -1,4 +1,4 @@
-/* PEC · статистика посещений и кнопки «Ошибка?».
+/* PEC · статистика посещений, кнопки «Ошибка?», «Что нового»; подключает progress.js (очки и серия).
  * Файл НЕ генерируется gen.py — правится вручную. На страницах он подключается одной строкой:
  *   <script defer src="../assets/extras.js"></script>   (на главной — "assets/extras.js")
  * Настройки — в CONFIG ниже.
@@ -16,6 +16,14 @@
     // Telegram:     "https://t.me/share/url?url=&text={text}"
     feedback: "https://github.com/stepanbelotelov/pec-matematika/issues/new?title={title}&body={text}"
   };
+
+  // очки, цель дня и серия — assets/progress.js (рядом с этим файлом)
+  (function () {
+    var me = document.currentScript && document.currentScript.src;
+    if (!me) return;
+    var p = document.createElement("script"); p.defer = true; p.src = me.replace(/extras\.js(\?.*)?$/, "progress.js");
+    document.head.appendChild(p);
+  })();
 
   var LINE = /\/cvut\//.test(location.pathname) ? "ČVUT" : /\/vse\//.test(location.pathname) ? "VŠE" : "";
   var $ = function (id) { return document.getElementById(id); };
@@ -93,6 +101,8 @@
     var badge = function (n) { return n + " " + (n % 10 === 1 && n % 100 !== 11 ? "новая" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "новые" : "новых"); };
     var follow = function (link) { if (link && /^#[\w-]+$/.test(link)) go(link.slice(1)); };
 
+    // место: под карточкой следующей темы, иначе под карточкой прогресса (progress.js), иначе под темой недели
+    function anchor() { return $("nextcard") || $("pec-prog") || $("week"); }
     function draw() {
       if (!items.length) return;
       var host = $("bento"); if (!host) return;
@@ -100,8 +110,7 @@
         card = mk("section", "pec-news " + (typeof IS_CVUT !== "undefined" && IS_CVUT ? "hud" : "tile"));
         card.setAttribute("aria-labelledby", "pec-news-h");
       }
-      // место: под карточкой следующей темы, иначе под темой недели
-      var after = $("nextcard") || $("week");
+      var after = anchor();
       if (after && after.parentNode === host) { if (after.nextSibling !== card) after.after(card); } else if (card.parentNode !== host) host.prepend(card);
       card.replaceChildren();
       var h = mk("div", "pec-news-h"); var lb = mk("span", "lbl", "Что нового"); lb.id = "pec-news-h"; h.append(lb);
@@ -147,7 +156,7 @@
       if (location.hash === "#novinky") showNews();
     }).catch(function () {});
     // главная перерисовывает плитку недели и отсчёт — держим карточку под ними
-    if (window.MutationObserver && $("bento")) new MutationObserver(function () { if (card && items.length && ($("nextcard") || $("week")) && (($("nextcard") || $("week")).nextSibling !== card)) draw(); }).observe($("bento"), { childList: true });
+    if (window.MutationObserver && $("bento")) new MutationObserver(function () { if (card && items.length && anchor() && anchor().nextSibling !== card) draw(); }).observe($("bento"), { childList: true });
   })();
 
   if (!LINE || !CONFIG.feedback) return;
