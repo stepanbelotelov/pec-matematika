@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{16}
+\pecnovyvzhled
+\newcommand\Kv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}K#1}}
+
+\begin{document}
+
+\pecduzahlavi{Komplexní čísla}{действия в алгебраической форме, степени $i$, сопряжённое число и деление, модуль, квадратные уравнения в $\mathbb C$}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 15) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 35 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора. Главное правило: считаем как с многочленами и заменяем $i^2$ на $-1$.
+\item В решениях указаны формулы карты выводов лекции 16: D и \Kv1–\Kv7.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Части A–C — vlastní úlohy. В части D: D1–D2 — дословно из теста VUT FSI, D3–D8 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Součet}
+$(5-2i)+(-3+6i)=$
+\opts{$2+4i$}{$2-8i$}{$8+4i$}{$-2+4i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Součin}
+$(1-i)(1+2i)=$
+\opts{$1-2i$}{$3+i$}{$-1+i$}{$3-i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Mocnina i}
+$i^7=$
+\opts{$i$}{$1$}{$-i$}{$-1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Sdružené číslo}
+Číslo komplexně sdružené k $-2-5i$ je
+\opts{$2+5i$}{$2-5i$}{$-5-2i$}{$-2+5i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Součin sdružených}
+$(4+i)(4-i)=$
+\opts{$15$}{$16$}{$16-i$}{$15+8i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Reálná část}
+Reálná část čísla $(2-3i)^2$ je
+\opts{$-5$}{$13$}{$4$}{$-12$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Převrácená hodnota}
+$\dfrac1i=$
+\opts{$i$}{$-i$}{$1$}{$-1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Podíl}
+$\dfrac{3+i}{1-i}=$
+\opts{$2+i$}{$1-2i$}{$1+2i$}{$3+i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Absolutní hodnota}
+$|8+6i|=$
+\opts{$14$}{$2$}{$\sqrt{14}$}{$10$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Ryze imaginární číslo}
+$|2i|=$
+\opts{$2i$}{$-2$}{$4$}{$0$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Rovnice bez reálných kořenů}
+Řešení rovnice $z^2+25=0$ v $\mathbb C$ jsou
+\opts{$\pm5$}{$\pm5i$}{$5i$}{rovnice nemá řešení}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Kvadratická rovnice}
+Řešení rovnice $z^2+2z+2=0$ v $\mathbb C$ jsou
+\opts{$-1\pm i$}{$1\pm i$}{$-2\pm i$}{rovnice nemá řešení}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Druhý kořen}
+Kvadratická rovnice s reálnými koeficienty má kořen $4+i$. Druhý kořen je
+\opts{$-4+i$}{$4-i$}{$-4-i$}{$1+4i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Sestavení rovnice}
+Kvadratická rovnice s kořeny $1\pm3i$ je
+\opts{$z^2+2z+10=0$}{$z^2-2z-8=0$}{$z^2-2z+10=0$}{$z^2+10=0$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 15}
+Počet všech $x\in(0;2\pi)$, pro která platí $\cos x=-\frac15$, je
+\opts{$0$}{$1$}{$2$}{$4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 15}
+Řešením rovnice $\sin x=-1$ v intervalu $\langle0;2\pi)$ je
+\opts{$\frac\pi2$}{$\pi$}{$-\frac\pi2$}{$\frac{3\pi}2$}{jiná odpověď}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Podíl}
+$\dfrac4{1-i}=$
+\opts{$4+4i$}{$2+2i$}{$2-2i$}{$1+i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Výraz se sdruženým}
+Je-li $z=-1+2i$, pak $z-2\overline z=$
+\opts{$-3-2i$}{$1-2i$}{$1+6i$}{$3+6i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Součet mocnin}
+$i+i^2+i^3+\dots+i^{10}=$
+\opts{$0$}{$i$}{$-1$}{$-1+i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Absolutní hodnota součinu}
+$\left|(3+4i)(1-i)\right|=$
+\opts{$5$}{$10$}{$5\sqrt2$}{$25$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Sestavení rovnice}
+Kvadratická rovnice s reálnými koeficienty, jejímž kořenem je $1+2i$, je
+\opts{$z^2+2z+5=0$}{$z^2-2z+5=0$}{$z^2-2z-3=0$}{$z^2+5=0$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Parametr}
+Pro která reálná $p$ nemá rovnice $z^2+pz+9=0$ reálné kořeny?
+\opts{$p\in(-6;6)$}{$p\in\langle-6;6\rangle$}{$p\in(-\infty;-6)\cup(6;\infty)$}{$p\in(-3;3)$}{jiná odpověď}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Cardanova úloha}
+Ověřte, že čísla $5+\sqrt{15}\,i$ a $5-\sqrt{15}\,i$ mají součet $10$ a součin $40$. Najděte podobně dvě čísla se součtem $6$ a součinem $13$.
+\end{zajimava}
+
+\begin{zajimava}{C2}{Paradox}
+„$-1=i\cdot i=\sqrt{-1}\cdot\sqrt{-1}=\sqrt{(-1)(-1)}=\sqrt1=1$.“ Kde je chyba?
+\end{zajimava}
+
+\begin{zajimava}{C3}{Obří mocniny}
+Spočítejte $i^{1000}+i^{1001}$ a $i^{2026}$.
+\end{zajimava}
+
+\begin{zajimava}{C4}{Proč dvojice?}
+Ověřte dosazením, že $2+i$ i $2-i$ jsou kořeny rovnice $z^2-4z+5=0$. Proč podle \Kv7 tvoří kořeny při $D<0$ vždy dvojici komplexně sdružených čísel?
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 35 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item В тестах кафедры математики VŠE комплексных чисел почти нет; задачи PEF ČZU и VUT FSI по этой теме разобраны в лекции (úlohy 11–12).
+\item D1–D2 — дословно из теста VUT FSI 2014 (соседние варианты). Формат тот же: варианты a)–e).
+\item D3–D8 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- VUT FSI, MATEMATIKA 2014, zadání č. 9 (úloha 11)}
+$i+i^3+i^5+i^7+i^9=$
+\begin{tvrzeni}[a]
+\item $i$
+\item $-i$
+\item $1$
+\item $-1$
+\item $0$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VUT FSI, MATEMATIKA 2014, zadání č. 8 (úloha 11)}
+Číslo komplexně sdružené k $z=3-4i$ je $\overline z=$
+\begin{tvrzeni}[a]
+\item $-3-4i$
+\item $-3+4i$
+\item $3+4i$
+\item $-4+3i$
+\item $4+3i$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- ve stylu testu VŠE (vlastní úloha)}
+$(1+i)^4=$
+\begin{tvrzeni}[a]
+\item $4$
+\item $-4$
+\item $4i$
+\item $-4i$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- ve stylu testu VŠE (vlastní úloha)}
+Reálná část čísla $\dfrac{2+i}{2-i}$ je
+\begin{tvrzeni}[a]
+\item $1$
+\item $\frac35$
+\item $\frac45$
+\item $\frac53$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+$\left|(1+i)^6\right|=$
+\begin{tvrzeni}[a]
+\item $6$
+\item $2\sqrt2$
+\item $8$
+\item $64$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Řešení rovnice $z^2-4z+13=0$ v $\mathbb C$ jsou
+\begin{tvrzeni}[a]
+\item $-2\pm3i$
+\item $4\pm6i$
+\item $2\pm3i$
+\item rovnice nemá řešení
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- ve stylu testu VŠE (vlastní úloha)}
+Je-li $z=1-i$, pak $z^2+2\overline z=$
+\begin{tvrzeni}[a]
+\item $2$
+\item $2-4i$
+\item $-2i$
+\item $4i$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D8 --- ve stylu testu VŠE (vlastní úloha)}
+Množina všech řešení rovnice $z^2+9=0$ v oboru komplexních čísel je
+\begin{tvrzeni}[a]
+\item $\{-3;3\}$
+\item $\{3i\}$
+\item $\{-3i;3i\}$
+\item $\emptyset$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VUT v Brně, FSI — MATEMATIKA 2014, zadání č. 8 a 9. Úlohy A–C a D3–D8 jsou vlastní.}
+
+{\small\textit{Příště: téma 17 „Goniometrický tvar komplexního čísla. Moivreova věta“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- A}. \Kv1: $(5-3)+(-2+6)i$.
+\item \textbf{A2~--- B}. $1+2i-i-2i^2=3+i$ (\Kv2).
+\item \textbf{A3~--- C}. $7=4+3$, \Kv3: $i^3=-i$.
+\item \textbf{A4~--- D}. Меняем знак только у мнимой части.
+\item \textbf{A5~--- E}. \Kv4: $16+1=17$ — такого варианта нет.
+\item \textbf{A6~--- A}. $4-12i+9i^2=-5-12i$.
+\item \textbf{A7~--- B}. \Kv5: $\frac{-i}{-i^2}=\frac{-i}1$.
+\item \textbf{A8~--- C}. $\frac{(3+i)(1+i)}2=\frac{2+4i}2$.
+\item \textbf{A9~--- D}. \Kv6: $\sqrt{64+36}$.
+\item \textbf{A10~--- E}. $\sqrt{0+4}=2$.
+\item \textbf{A11~--- B}. $z^2=-25$, $(\pm5i)^2=-25$.
+\item \textbf{A12~--- A}. $D=-4$, \Kv7: $\frac{-2\pm2i}2$.
+\item \textbf{A13~--- B}. \Kv7: корни — сопряжённая пара.
+\item \textbf{A14~--- C}. Сумма $2$, произведение $1+9=10$: $z^2-2z+10=0$.
+\item \textbf{A15~--- C}. Вертикаль $x=-\frac15$ пересекает окружность в двух точках (II и III четверти).
+\item \textbf{A16~--- D}. Точка $[0;-1]$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- B}. $\frac{4(1+i)}2=2+2i$.
+\item \textbf{B2~--- C}. $(-1+2i)-2(-1-2i)=1+6i$.
+\item \textbf{B3~--- D}. Первые восемь слагаемых дают $0$, остаются $i^9+i^{10}=i-1$.
+\item \textbf{B4~--- C}. $|3+4i|\cdot|1-i|=5\sqrt2$ (или перемножить: $7+i$, $\sqrt{50}$).
+\item \textbf{B5~--- B}. Второй корень $1-2i$; сумма $2$, произведение $5$.
+\item \textbf{B6~--- A}. $D=p^2-36<0$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $10$ и $25-15i^2=40$. Второе: $z^2-6z+13=0$, числа $3\pm2i$.
+\item \textbf{C2}. Правило $\sqrt a\sqrt b=\sqrt{ab}$ верно только для $a,b\ge0$.
+\item \textbf{C3}. $i^{1000}+i^{1001}=1+i$; \ $i^{2026}=i^2=-1$.
+\item \textbf{C4}. $(2\pm i)^2-4(2\pm i)+5=3\pm4i-8\mp4i+5=0$. В \Kv7 корни $\frac{-b\pm i\sqrt{-D}}{2a}$ отличаются только знаком мнимой части.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- a)}. $i-i+i-i+i=i$.
+\item \textbf{D2~--- c)}. Меняем знак мнимой части.
+\item \textbf{D3~--- b)}. $(1+i)^2=2i$, $(2i)^2=-4$.
+\item \textbf{D4~--- b)}. $\frac{(2+i)^2}{5}=\frac{3+4i}5$.
+\item \textbf{D5~--- c)}. $|1+i|^6=\left(\sqrt2\right)^6=8$ (или $(1+i)^6=(2i)^3=-8i$).
+\item \textbf{D6~--- c)}. $D=16-52=-36$: $\frac{4\pm6i}2$.
+\item \textbf{D7~--- a)}. $(1-i)^2=-2i$, $2\overline z=2+2i$: сумма $2$.
+\item \textbf{D8~--- c)}. $z=\pm3i$.
+\end{itemize}
+
+\end{document}

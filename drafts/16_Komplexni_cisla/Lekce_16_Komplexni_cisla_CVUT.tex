@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{16}
+\pecnovyvzhled
+% Карта выводов темы 16: D (определение) → K1–K10
+\newcommand\Kv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}K#1}}
+\newcommand\rovnaK[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}K#1}}{=}}}
+
+\begin{document}
+
+\peczahlavi{Komplexní čísla}{PROSINEC}{Число $i$ с $i^2=-1$; сложение, умножение и степени $i$; сопряжённое число и деление; модуль и гауссова плоскость; квадратные уравнения с $D<0$. Все правила выводятся из одного определения}
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (135 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+8 мин & Na úvod: Бомбелли и $x^3=15x+4$ & 4 мин & Matematická pauza (импеданс) \\
+4 мин & Opakování 15 — без тетради & 25 мин & Blok III: модуль, плоскость; Blok IV: квадратные уравнения \\
+30 мин & Blok I: D, \Kv1–\Kv3, примеры 1–2 & 10 мин & Rovnice s neznámou $z$ (пример 6) \\
+25 мин & Blok II: \Kv4–\Kv6, деление, пример 3; Praxe I & 29 мин & Najdi chybu, тактика, úlohy 7–20, Shrnutí \\
+\end{tabularx}
+\smallskip
+Главная идея: \textbf{новых правил нет}. Есть одно определение $i^2=-1$ (D), а всё остальное — обычная алгебра многочленов. Каждую формулу \Kv1–\Kv{10} выводим у доски из предыдущих; у формул своя нумерация K (тригонометрическая карта V1–V24 закончилась в лекции 15). Главные ошибки: забытое удвоенное произведение в $(a+bi)^2$ и $\sqrt{-4}\cdot\sqrt{-9}=6$ (Najdi chybu). Если не успеваете — úlohy 13–16 переходят в начало лекции 17.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: ROVNICE, KTERÁ ZNALA ODPOVĚĎ}
+\begin{minipage}[t]{0.56\linewidth}
+В 1545 году Кардано опубликовал формулу для уравнений $x^3=px+q$:
+\[ x=\sqrt[3]{\tfrac q2+\sqrt{\tfrac{q^2}4-\tfrac{p^3}{27}}}+\sqrt[3]{\tfrac q2-\sqrt{\tfrac{q^2}4-\tfrac{p^3}{27}}}. \]
+Бомбелли (1572) взял уравнение $x^3=15x+4$. Корень $x=4$ видно сразу: $64=60+4$. А формула даёт
+\[ x=\sqrt[3]{2+\sqrt{-121}}+\sqrt[3]{2-\sqrt{-121}}. \]
+\textbf{Вопрос к группе} (сначала угадайте): что делать с $\sqrt{-121}$?\\
+\textbf{A)} формула для этого уравнения не годится\\ \textbf{B)} считать дальше, как будто $\sqrt{-1}$ — число\\ \textbf{C)} у уравнения нет корней
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=4.6cm,axis lines=middle,xmin=-4.8,xmax=5,ymin=-90,ymax=110,
+  xtick={-4,-2,2,4},ytick={-50,50,100},tick label style={font=\tiny}]
+\addplot[pecteal,thick,domain=-4.6:4.75,samples=80]{x^3};
+\addplot[pecred,thick,domain=-4.6:4.75]{15*x+4};
+\addplot[only marks,mark size=1.6pt,pecred] coordinates {(4,64) (-0.268,0) (-3.732,-52)};
+\end{axis}
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}$y=x^3$ и $y=15x+4$: три точки пересечения — три \emph{вещественных} корня\par}
+\end{minipage}
+
+\smallskip
+\textbf{Разбор.} Бомбелли выбрал B: обозначил $\sqrt{-1}=i$, так что $\sqrt{-121}=11i$, и заметил, что $(2+i)^3=8+12i+6i^2+i^3=8+12i-6-i=2+11i$. Значит, $\sqrt[3]{2+11i}=2+i$, $\sqrt[3]{2-11i}=2-i$ и
+\[ x=(2+i)+(2-i)=4. \]
+Мнимые части сократились — и получился настоящий корень.
+
+\textbf{Вывод.} Комплексные числа появились не для уравнения $x^2=-1$, а потому, что без них не работала формула для обычных вещественных корней. Сегодня выведем все правила счёта с $i$ из одного определения.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{FS ČVUT 2026:} во всех шести вариантах příklad 9 — деление комплексных чисел, в вариантах CZ-1…CZ-5 příklad 10 — квадратное уравнение в $\mathbb C$ (по 2 балла). Úloha 20.
+\item \textbf{FEL ČVUT} (vzorový test, příklad 5): алгебраический вид дроби. Úloha 17.
+\item \textbf{FJFI ČVUT} (příklad 12 в обоих вариантах): квадрат комплексного числа. Úloha 18.
+\item \textbf{VUT FSI, FEKT, FAST}, \textbf{MÚVS}: степени $i$, модуль, сопряжённое число, деление. Úloha 19.
+\end{enumerate}
+\end{tabbox}
+
+\begin{tabbox}{OPAKOVÁNÍ: LEKCE 15 (4 минуты, без тетради и конспекта)}
+a) $2\sin x=1$ v $\langle0;2\pi)$.\qquad b) $\cos2x=1$ v $\langle0;2\pi)$.\qquad c) Kolik řešení má $\tg x=3$ v $(0;2\pi)$?\\
+d) Kolik reálných kořenů má rovnice $x^2+4=0$? A $x^2-2x+5=0$?
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — похожая задача сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Сегодня новая карта выводов: определение D и формулы \Kv1–\Kv{10}, каждая — из предыдущих. Řešené příklady, Teď ty и úlohy 1–16 — vlastní úlohy; úlohy 17–20 — из настоящих тестов.\par}
+
+\section{Blok I: Definice a počítání s \texorpdfstring{$i$}{i}}
+
+\begin{objevna}{A}{Jako s mnohočleny}
+Spočítejte $(3+2x)+(1-4x)$ a $(2-3x)(1+2x)$. Teď místo $x$ napište $i$ a ve druhém výsledku nahraďte $i^2$ číslem $-1$. Co vyšlo?
+\end{objevna}
+
+\begin{vzorec}{D}{definice}
+$i^2=-1$.\quad \textbf{Komplexní číslo} v algebraickém tvaru: $z=a+bi$, \ $a,b\in\R$; \ $a=\operatorname{Re}z$ (reálná část), \ $b=\operatorname{Im}z$ (imaginární část)\\
+$a+bi=c+di$ \ $\Leftrightarrow$ \ $a=c$ a $b=d$.\qquad Množina komplexních čísel: $\mathbb C$; \ $\R\subset\mathbb C$ (čísla s $b=0$)
+\end{vzorec}
+
+{\small Число $i$ — не «корень из минус единицы» в смысле школьного корня, а \emph{новое число}, у которого квадрат равен $-1$. Со всеми числами $a+bi$ считаем как с многочленами от $i$ и заменяем $i^2$ на $-1$. Последняя строка D говорит: равны — значит, равны и вещественные, и мнимые части (два уравнения из одного).\par}
+
+\begin{vzorec}{K1}{z D: sčítáme jako mnohočleny}
+$(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i$
+\end{vzorec}
+
+\begin{vzorec}{K2}{z D: roznásobíme a $i^2=-1$}
+$(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i$
+\end{vzorec}
+\begin{dukaz}
+$(a+bi)(c+di)=ac+adi+bci+bd\,i^2\rovnaD ac+adi+bci-bd$. Группируем вещественные и мнимые слагаемые.
+\end{dukaz}
+
+\begin{vzorec}{K3}{z D: mocniny $i$ se opakují po čtyřech}
+$i^1=i,\quad i^2=-1,\quad i^3=-i,\quad i^4=1$;\qquad $i^n=i^r$, kde $r$ je zbytek po dělení $n$ čtyřmi
+\end{vzorec}
+\begin{dukaz}
+$i^3=i^2\cdot i\rovnaD-i$, \ $i^4=(i^2)^2\rovnaD(-1)^2=1$. Если $n=4m+r$, то $i^n=(i^4)^m\cdot i^r=1^m\cdot i^r=i^r$.
+\end{dukaz}
+
+\begin{priklad}{1}{sčítání a násobení}
+a) $(3+2i)+(1-4i)\rovnaK1 4-2i$.\\
+b) $(2-3i)(1+2i)=2+4i-3i-6i^2\rovnaD 2+i+6=8+i$.\\
+c) $(1+i)^2=1+2i+i^2=2i$.
+\proc{почему в c) нельзя написать $(1+i)^2=1+i^2=0$?}
+\end{priklad}
+
+\begin{tedty}{1}
+Spočítejte: a) $(4-i)-(2+3i)$;\quad b) $(1+2i)(3-i)$;\quad c) $(2-i)^2$;\quad d) $i(3+4i)$.
+\end{tedty}
+
+\begin{priklad}{2}{mocniny $i$}
+a) $i^{27}$: \ $27=4\cdot6+3$, \ \Kv3: $i^{27}=i^3=-i$.\\
+b) $i+i^2+i^3+i^4=i-1-i+1=0$ — сумма любых четырёх соседних степеней равна нулю.
+\proc{чему равна сумма $i+i^2+\dots+i^{100}$?}
+\end{priklad}
+
+\begin{tedty}{2}
+Spočítejte: a) $i^{50}$;\quad b) $i^{101}$;\quad c) $i^7+i^8$.
+\end{tedty}
+
+\section{Blok II: Komplexně sdružené číslo a dělení}
+
+\begin{objevna}{B}{Jak se zbavit $i$?}
+Spočítejte $(3+4i)(3-4i)$ a $(2-5i)(2+5i)$. Čím se výsledky liší od ostatních součinů z bloku I? Uhodněte obecné pravidlo pro $(a+bi)(a-bi)$.
+\end{objevna}
+
+{\small Число $\overline z=a-bi$ называется \textbf{komplexně sdružené} к $z=a+bi$ (меняем знак мнимой части).\par}
+
+\begin{vzorec}{K4}{z K2 ($c=a$, $d=-b$)}
+$z\cdot\overline z=(a+bi)(a-bi)=a^2+b^2$ \ — vždy reálné a nezáporné číslo
+\end{vzorec}
+\begin{dukaz}
+По \Kv2: $(a\cdot a-b\cdot(-b))+(a\cdot(-b)+b\cdot a)\,i=a^2+b^2+0\cdot i$. Это та же формула разности квадратов: $a^2-(bi)^2=a^2-b^2i^2=a^2+b^2$.
+\end{dukaz}
+
+\begin{vzorec}{K5}{z K4: rozšíříme zlomek číslem sdruženým ke jmenovateli}
+$\dfrac{a+bi}{c+di}=\dfrac{(a+bi)(c-di)}{(c+di)(c-di)}=\dfrac{(a+bi)(c-di)}{c^2+d^2}$ \qquad ($c+di\ne0$)
+\end{vzorec}
+\begin{dukaz}
+Умножаем числитель и знаменатель на одно и то же число $c-di\ne0$ — дробь не меняется. По \Kv4 знаменатель становится вещественным числом $c^2+d^2$, на которое делить умеем.
+\end{dukaz}
+
+\begin{vzorec}{K6}{z K2: sdružit součin = vynásobit sdružená}
+$\overline{z_1z_2}=\overline{z_1}\cdot\overline{z_2}$, \qquad $\overline{z_1\pm z_2}=\overline{z_1}\pm\overline{z_2}$
+\end{vzorec}
+\begin{dukaz}
+По \Kv2 $z_1z_2=(ac-bd)+(ad+bc)\,i$, значит $\overline{z_1z_2}=(ac-bd)-(ad+bc)\,i$. С другой стороны, $(a-bi)(c-di)\rovnaK2(ac-bd)+(-ad-bc)\,i$ — то же самое. Для суммы — прямо из \Kv1.
+\end{dukaz}
+
+\begin{priklad}{3}{dělení}
+$\dfrac{3+4i}{1+2i}\rovnaK5\dfrac{(3+4i)(1-2i)}{1^2+2^2}=\dfrac{3-6i+4i-8i^2}{5}=\dfrac{11-2i}5=\dfrac{11}5-\dfrac25\,i$.
+\proc{почему умножаем именно на $1-2i$, а не, например, на $1+2i$?}
+\end{priklad}
+
+\begin{tedty}{3}
+Upravte na tvar $a+bi$: a) $\dfrac1i$;\quad b) $\dfrac{2+i}{1-i}$;\quad c) $\dfrac5{3-4i}$.
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: ČTYŘI PASTI}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item $(a+bi)^2=a^2+2abi+b^2i^2=a^2-b^2+2abi$ — не забывайте \textbf{удвоенное произведение} и знак у $b^2$.
+\item Сопряжённое к $3-4i$ — это $3+4i$, а не $-3+4i$: меняется знак \textbf{только} мнимой части.
+\item $\frac1i=-i$, а не $i$: $\frac1i=\frac{-i}{-i^2}=\frac{-i}1$ (\Kv5).
+\item $\sqrt{-4}\cdot\sqrt{-9}\ne\sqrt{36}$: правило $\sqrt a\sqrt b=\sqrt{ab}$ верно только для $a,b\ge0$. Пишите сразу $\sqrt{-4}=2i$.
+\end{itemize}
+\end{tabbox}
+
+\section{Praxe I: počítání v algebraickém tvaru}
+
+\begin{uloha}{Úloha 1: Součet\vlastni}
+$(2-i)+(3+4i)=$
+\opts{$5+3i$}{$5+5i$}{$6-4i$}{$-1-5i$}{$5-3i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 2: Součin\vlastni}
+$(1+3i)(2-i)=$
+\opts{$2-3i$}{$-1+5i$}{$5+5i$}{$2+3i$}{$5-5i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 3: Druhá mocnina\vlastni}
+$(1-i)^2=$
+\opts{$0$}{$-2i$}{$2$}{$2-2i$}{$2i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 4: Mocnina $i$\vlastni}
+$i^{2025}=$
+\opts{$1$}{$-1$}{$-i$}{$i$}{$2025\,i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 5: Součet mocnin\vlastni}
+$i+i^2+i^3+\dots+i^8=$
+\opts{$1$}{$i$}{$-1$}{$8i$}{$0$}
+\end{uloha}
+
+\begin{uloha}{Úloha 6: Sdružené číslo\vlastni}
+Číslo komplexně sdružené k $z=-3+2i$ je
+\opts{$3-2i$}{$3+2i$}{$-3-2i$}{$2-3i$}{$-2+3i$}
+\end{uloha}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: PROČ ELEKTRIKÁŘI PÍŠÍ $j$}
+В электротехнике сопротивление цепи переменного тока записывают комплексным числом — \textbf{импедансом} $Z=R+jX$: $R$ — обычное сопротивление, $X$ — «реактивное» (катушка, конденсатор). Буква $j$ — потому что $i$ занята током. Амплитуда тока определяется модулем: $I=\frac U{|Z|}$.\\
+\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) Резистор $3\,\Omega$ и катушка $X=4\,\Omega$ последовательно: $Z=3+4j$. Какой ток пойдёт при $U=230$\,V, если $|Z|$ считать как длину вектора $[3;4]$? 2) Почему не $\frac{230}{3+4}$? 3) Где здесь египетский треугольник?
+\end{tabbox}
+
+\section{Blok III: Gaussova rovina a absolutní hodnota}
+
+\begin{minipage}[t]{0.58\linewidth}
+Число $z=a+bi$ — это точка $[a;b]$ (или вектор) на \textbf{гауссовой плоскости}: по горизонтали — вещественная часть, по вертикали — мнимая. Сопряжённое $\overline z$ — отражение относительно вещественной оси. Сложение по \Kv1 — сложение векторов.
+
+\begin{vzorec}{K7}{z Pythagorovy věty (a z K4)}
+$|z|=|a+bi|=\sqrt{a^2+b^2}=\sqrt{z\,\overline z}$
+\end{vzorec}
+\begin{dukaz}
+$|z|$ — расстояние точки $[a;b]$ от нуля: гипотенуза прямоугольного треугольника с катетами $|a|$ и $|b|$. Подкоренное выражение — это $z\overline z$ по \Kv4.
+\end{dukaz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.75,font=\scriptsize]
+\draw[pecgrey!70,->] (-0.6,0) -- (4.3,0) node[below] {Re};
+\draw[pecgrey!70,->] (0,-2.9) -- (0,3.3) node[left] {Im};
+\draw[pecteal,thick,->] (0,0) -- (3,2);
+\fill[pecteal] (3,2) circle (2pt) node[above right] {$z=3+2i$};
+\draw[pecgrey,dashed] (3,0) -- (3,2) node[midway,right] {$2$};
+\node[below] at (1.5,0) {$3$};
+\fill[pecred] (3,-2) circle (2pt) node[below right] {$\overline z=3-2i$};
+\draw[pecred,dashed] (3,2) -- (3,-2);
+\node[pecteal,above left] at (1.5,1) {$|z|=\sqrt{13}$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{vzorec}{K8}{z K7, K6 a K4}
+$|z_1z_2|=|z_1|\cdot|z_2|$, \qquad $\left|\dfrac{z_1}{z_2}\right|=\dfrac{|z_1|}{|z_2|}$
+\end{vzorec}
+\begin{dukaz}
+$|z_1z_2|^2\rovnaK7 z_1z_2\cdot\overline{z_1z_2}\rovnaK6 z_1z_2\,\overline{z_1}\,\overline{z_2}=(z_1\overline{z_1})(z_2\overline{z_2})\rovnaK7|z_1|^2|z_2|^2$. Модули неотрицательны — извлекаем корень. Для частного: $|z_1|=\left|\frac{z_1}{z_2}\cdot z_2\right|=\left|\frac{z_1}{z_2}\right|\cdot|z_2|$.
+\end{dukaz}
+
+\begin{priklad}{4}{absolutní hodnota}
+a) $|3-4i|\rovnaK7\sqrt{9+16}=5$.\\
+b) $|(1+i)(2-i)|\rovnaK8|1+i|\cdot|2-i|=\sqrt2\cdot\sqrt5=\sqrt{10}$ — без перемножения.
+\proc{проверьте b) «в лоб»: перемножьте и возьмите модуль. Что быстрее?}
+\end{priklad}
+
+\begin{tedty}{4}
+Spočítejte: a) $|5+12i|$;\quad b) $\left|\dfrac{3+4i}{1-i}\right|$.
+\end{tedty}
+
+\section{Blok IV: Kvadratické rovnice se záporným diskriminantem}
+
+\begin{objevna}{C}{Kořen ze záporného čísla}
+Rovnice $z^2=-9$: najděte dvě komplexní čísla, jejichž druhá mocnina je $-9$. (Nápověda: $(3i)^2=?$) Pak zkuste $z^2+4z+13=0$ doplněním na čtverec: $(z+2)^2=\,?$
+\end{objevna}
+
+\begin{vzorec}{K9}{z D a doplnění na čtverec: $\left(i\sqrt{|D|}\right)^2=-|D|=D$}
+$az^2+bz+c=0$, \ $a,b,c\in\R$, \ $D=b^2-4ac<0$: \qquad $z_{1,2}=\dfrac{-b\pm i\sqrt{-D}}{2a}$
+\end{vzorec}
+\begin{dukaz}
+Как и для $D\ge0$: $\left(z+\frac b{2a}\right)^2=\frac D{4a^2}$. Справа отрицательное число, а по D $\left(\pm\frac{i\sqrt{-D}}{2a}\right)^2=\frac{i^2(-D)}{4a^2}=\frac D{4a^2}$. Других корней нет: $w^2=v^2$ $\Leftrightarrow$ $(w-v)(w+v)=0$.
+\end{dukaz}
+
+\begin{vzorec}{K10}{z K9}
+Kořeny při $D<0$ jsou \textbf{komplexně sdružené}: $z_2=\overline{z_1}$, \ a platí Viètovy vzorce: \ $z_1+z_2=-\dfrac ba$, \ $z_1z_2=\dfrac ca$
+\end{vzorec}
+\begin{dukaz}
+В \Kv9 корни отличаются только знаком мнимой части. Сумма: $\frac{-2b}{2a}$; произведение по \Kv4: $\frac{b^2+(-D)}{4a^2}=\frac{4ac}{4a^2}=\frac ca$.
+\end{dukaz}
+
+\begin{priklad}{5}{kvadratická rovnice}
+$z^2+4z+13=0$: \ $D=16-52=-36$, \ $\sqrt{-D}=6$; \ \Kv9: $z_{1,2}=\dfrac{-4\pm6i}2=-2\pm3i$.\\
+Проверка по \Kv{10}: $(-2+3i)+(-2-3i)=-4=-\frac41$; \ $(-2+3i)(-2-3i)\rovnaK4 4+9=13$. \ \ok
+\proc{почему у уравнения с вещественными коэффициентами не может быть корней $1+i$ и $2-i$ одновременно?}
+\end{priklad}
+
+\begin{tedty}{5}
+a) Řešte v $\mathbb C$: $z^2+9=0$.\quad b) Řešte v $\mathbb C$: $z^2-2z+2=0$.\quad c) Sestavte kvadratickou rovnici s reálnými koeficienty, jejímž kořenem je $2-i$.
+\end{tedty}
+
+\begin{priklad}{6}{rovnice s neznámou $z$}
+a) $(1+i)z=3+i$. \ $z=x+yi$: \ $(1+i)(x+yi)\rovnaK2(x-y)+(x+y)i=3+i$. \ D: $x-y=3$, $x+y=1$ \ $\Rightarrow$ \ $z=2-i$.\\
+\phantom{a) }(Или сразу \Kv5: $z=\frac{3+i}{1+i}$.)\\
+b) $z+2\overline z=6-i$. \ $z=a+bi$: \ $(a+bi)+2(a-bi)=3a-bi=6-i$ \ $\Rightarrow$ \ $a=2$, $b=1$, \ $z=2+i$.
+\proc{почему в b) нельзя просто «выразить $z$», как в a)?}
+\end{priklad}
+
+\begin{tedty}{6}
+a) Najděte $z$, pro které $2z-\overline z=3+6i$.\quad b) Řešte v $\mathbb C$: $z^2=-4$.\quad c) {\sffamily★} Řešte v $\mathbb C$: $z^2=2i$ (položte $z=a+bi$ a porovnejte části).
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: ČTYŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «$(2+3i)^2=4+9i^2=4-9=-5$.»\\
+\textbf{Jana:} «$\dfrac1{1+i}=1+\dfrac1i=1-i$.»\\
+\textbf{Marek:} «$|3+4i|=3+4=7$.»\\
+\textbf{Lukáš:} «$\sqrt{-4}\cdot\sqrt{-9}=\sqrt{(-4)(-9)}=\sqrt{36}=6$.»\\[2pt]
+Найдите ошибку в каждом решении и укажите формулу (\Kv{…}), которая её исправляет.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{★ TAKTIKA U ZKOUŠKY: KOMPLEXNÍ ČÍSLO ZA 2 MINUTY}
+\begin{enumerate}
+\item Сумма, произведение, квадрат — раскрываем скобки, $i^2=-1$, группируем (\Kv1, \Kv2).
+\item Дробь — умножаем на сопряжённое к знаменателю (\Kv5). Проверка: в знаменателе сумма квадратов.
+\item Большая степень $i$ — остаток от деления на 4 (\Kv3). Степень числа вроде $(2-i)^5$ — через квадрат: $z^2$, $z^4=(z^2)^2$, $z^5=z^4z$.
+\item Модуль произведения или дроби — по \Kv8, не перемножая.
+\item Квадратное уравнение с $D<0$ — \Kv9; ответ всегда пара сопряжённых чисел. Проверка — Виет (\Kv{10}).
+\item Уравнение с $z$ и $\overline z$ — подставляем $z=a+bi$ и сравниваем вещественные и мнимые части (D).
+\end{enumerate}
+\end{tabbox}
+
+\section{Praxe II: dělení, absolutní hodnota, rovnice}
+
+\begin{uloha}{Úloha 7: Součin sdružených\vlastni}
+$(2+i)(2-i)=$
+\opts{$3$}{$5$}{$4-i$}{$4+i^2$}{$3+4i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 8: Podíl\vlastni}
+$\dfrac{1+2i}{1-i}=$
+\opts{$-\frac12+\frac32i$}{$\frac32+\frac12i$}{$-1+3i$}{$\frac12-\frac32i$}{$1+2i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 9: Převrácená hodnota\vlastni}
+$\dfrac1{2i}=$
+\opts{$2i$}{$\frac i2$}{$-2i$}{$\frac12$}{$-\frac i2$}
+\end{uloha}
+
+\begin{uloha}{Úloha 10: Absolutní hodnota\vlastni}
+$|-5+12i|=$
+\opts{$7$}{$17$}{$13$}{$\sqrt{119}$}{$-13$}
+\end{uloha}
+
+\begin{uloha}{Úloha 11: Absolutní hodnota mocniny\vlastni}
+$\left|(2+i)^2\right|=$
+\opts{$3$}{$5$}{$\sqrt5$}{$25$}{$4$}
+\end{uloha}
+
+\begin{uloha}{Úloha 12: Kvadratická rovnice\vlastni}
+Kořeny rovnice $z^2+2z+5=0$ v $\mathbb C$ jsou
+\opts{$1\pm2i$}{$-1\pm2i$}{$-1\pm4i$}{$-2\pm i$}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha 13: Druhý kořen\vlastni}
+Kvadratická rovnice s reálnými koeficienty má kořen $z_1=3-2i$. Druhý kořen je
+\opts{$-3+2i$}{$-3-2i$}{$3+2i$}{$2-3i$}{nelze určit}
+\end{uloha}
+
+\begin{uloha}{Úloha 14: Sestavení rovnice\vlastni}
+Kvadratická rovnice s kořeny $3\pm2i$ je
+\opts{$z^2+6z+13=0$}{$z^2-6z+5=0$}{$z^2+6z+5=0$}{$z^2-6z+13=0$}{$z^2-6z-13=0$}
+\end{uloha}
+
+\begin{uloha}{Úloha 15: Soustava se sdruženým\vlastni}
+Pro komplexní číslo $z$ platí $z+\overline z=6$ a $z-\overline z=4i$. Pak $z=$
+\opts{$3+2i$}{$6+4i$}{$3-2i$}{$2+3i$}{$4+6i$}
+\end{uloha}
+
+\begin{uloha}{Úloha 16 (★ pro rychlé): Druhá odmocnina\vlastni}
+Řešení rovnice $z^2=-8+6i$ v $\mathbb C$ jsou (nápověda: $z=a+bi$, porovnejte části)
+\opts{$\pm(3+i)$}{$\pm(1-3i)$}{$\pm\sqrt{-8+6i}$ nelze upravit}{$\pm(1+3i)$}{$\pm(3-i)$}
+\end{uloha}
+
+\section{Úlohy z reálných přijímacích testů}
+
+\begin{tabbox}[pecpurple]{★ NA CO SI DÁT POZOR}
+\begin{itemize}
+\item Все четыре задачи — дословно из настоящих тестов; варианты сохранены.
+\item В 17 у FEL мнимая единица записана прямым шрифтом $\mathrm i$ — это то же самое число $i$.
+\item 19 — тест для экономической программы (MÚVS ČVUT): пятая степень через квадрат. 20 — открытая задача FS (ответ числами).
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha 17 --- FEL ČVUT, vzorový test přijímacích zkoušek, zadání VZOR01 (příklad 5)}
+Algebraický tvar komplexního čísla $z=\dfrac{1+\mathrm i}{1+2\mathrm i}$ je
+\begin{tvrzeni}[a]
+\item $\frac25$
+\item $\frac35-\frac15\mathrm i$
+\item $1+\frac12\mathrm i$
+\item $\frac23\mathrm i$
+\item $1+\mathrm i$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 18 --- FJFI ČVUT, přijímací zkouška z matematiky, varianta 1 (příklad 12, 2 body)}
+Zapište v algebraickém tvaru číslo $z=(1-2i)^2-(1+2i)^2\,.$
+\begin{tvrzeni}[a]
+\item $z=0$
+\item $z=-8$
+\item $z=-8i$
+\item $z=-8-8i$
+\item $z=8i$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 19 --- MÚVS ČVUT, vzorový test k přijímacím zkouškám z matematiky, AR 2025/2026 (úloha 9)}
+Reálná část komplexního čísla $z=(2-i)^5$ je rovna číslu
+\begin{tvrzeni}[a]
+\item $0$
+\item $32$
+\item $-41$
+\item $-38$
+\item žádná z odpovědí a), b), c), d) není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 20 --- FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ-1 (příklad 10, 2 body)}
+V oboru $\mathbb C$ řešte rovnici $z^2-2z+10=0$.
+\end{uloha}
+
+\zdroj{Zdroje: FEL ČVUT — Vzorový test přijímacích zkoušek, zadání VZOR01; FJFI ČVUT — Přijímací zkouška z matematiky, varianta 1; MÚVS ČVUT — Vzorový test k přijímacím zkouškám z matematiky, AR 2025/2026; FS ČVUT — Přijímací zkouška z matematiky 2026, verze CZ–1. Historie: R. Bombelli, L'Algebra (1572).}
+
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+$i^2=-1$, \ $z=a+bi$, \ $\operatorname{Re}z=a$, \ $\operatorname{Im}z=b$\\
+Sčítání a násobení — jako mnohočleny, $i^2\to-1$\\
+$i^n$ — podle zbytku po dělení 4: $i,\ -1,\ -i,\ 1$\\
+$\overline{a+bi}=a-bi$, \ $z\overline z=a^2+b^2$\\
+Dělení — rozšířit číslem sdruženým ke jmenovateli\\
+$a+bi=c+di$ \ $\Leftrightarrow$ \ $a=c$, $b=d$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+$|a+bi|=\sqrt{a^2+b^2}$ — vzdálenost od 0\\
+$|z_1z_2|=|z_1||z_2|$, \ $\overline{z_1z_2}=\overline{z_1}\,\overline{z_2}$\\
+$D<0$: \ $z_{1,2}=\dfrac{-b\pm i\sqrt{-D}}{2a}$ — sdružená dvojice\\
+Viète: $z_1+z_2=-\frac ba$, \ $z_1z_2=\frac ca$\\
+$(a+bi)^2=a^2-b^2+2abi$\\
+$\sqrt{-4}=2i$; \ $\sqrt a\sqrt b=\sqrt{ab}$ jen pro $a,b\ge0$
+\end{minipage}
+\end{tabbox}
+
+\needspace{14\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & складывать, умножать, возводить в квадрат (\Kv1, \Kv2) & пример 1 $\to$ úlohy 1–3, 7, 18\\
+\zaskrtni & считать степени $i$ (\Kv3) & пример 2 $\to$ úlohy 4, 5, 19\\
+\zaskrtni & делить через сопряжённое (\Kv4–\Kv6) & пример 3 $\to$ úlohy 6, 8, 9, 17\\
+\zaskrtni & находить модуль и выводить \Kv7, \Kv8 & пример 4 $\to$ úlohy 10, 11\\
+\zaskrtni & решать квадратные уравнения с $D<0$ и уравнения с $z$, $\overline z$ & примеры 5–6 $\to$ úlohy 12–16, 20\\
+\end{tabularx}
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 16 dostanete na samostatném listu. Příště: téma 17 „Goniometrický tvar komplexního čísla. Moivreova věta“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+komplexní číslo & комплексное число & komplexně sdružené číslo & сопряжённое число \\
+imaginární jednotka & мнимая единица & absolutní hodnota (modul) & модуль \\
+reálná část & вещественная часть & Gaussova rovina & комплексная (гауссова) плоскость \\
+imaginární část & мнимая часть & ryze imaginární číslo & чисто мнимое число \\
+algebraický tvar & алгебраическая форма & rozšířit zlomek & домножить дробь \\
+v oboru komplexních čísel & на множестве комплексных чисел & kořeny komplexně sdružené & сопряжённые корни \\
+\bottomrule
+\end{tabularx}}
+
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к тестовым úlohám 1–20 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Opakování & a) $\frac\pi6$, $\frac{5\pi}6$; b) $0$, $\pi$; c) 2; d) ни одного ($D=-16$); ни одного ($D=-16$).\\
+Objevné A–C & A) $4-2x$; $2+x-6x^2$ $\to$ $4-2i$; $8+i$. \ B) $25$ и $29$ — вещественные; $(a+bi)(a-bi)=a^2+b^2$. \ C) $\pm3i$; $(z+2)^2=-9$, $z=-2\pm3i$.\\
+Teď ty 1–2 & 1) a) $2-4i$; b) $5+5i$; c) $3-4i$; d) $-4+3i$. \ 2) a) $-1$; b) $i$; c) $1-i$.\\
+Teď ty 3–4 & 3) a) $-i$; b) $\frac12+\frac32i$; c) $\frac35+\frac45i$. \ 4) a) $13$; b) $\frac5{\sqrt2}=\frac{5\sqrt2}2$ (\Kv8).\\
+Mat. pauza & 1) $|Z|=\sqrt{9+16}=5\,\Omega$, $I=\frac{230}5=46$\,A. 2) Ток и напряжение на катушке сдвинуты по фазе: «сопротивления» складываются как векторы (\Kv1), а не как числа. 3) $3$–$4$–$5$.\\
+Teď ty 5–6 & 5) a) $\pm3i$; b) $1\pm i$; c) $z^2-4z+5=0$ (\Kv{10}). \ 6) a) $3+2i$; b) $\pm2i$; c) $a^2-b^2=0$, $2ab=2$: $z=\pm(1+i)$.\\
+Najdi chybu & Petr: забыл $2\cdot2\cdot3i$: $-5+12i$ (\Kv2). Jana: $\frac1{a+b}\ne\frac1a+\frac1b$; по \Kv5 $\frac{1-i}2$. Marek: \Kv7 — $\sqrt{9+16}=5$. Lukáš: $\sqrt a\sqrt b=\sqrt{ab}$ не для отрицательных: $2i\cdot3i=6i^2=-6$.\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–20]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 A & \Kv1 & 11 B & \Kv8: $|2+i|^2=5$\\
+2 C & $2-i+6i-3i^2=5+5i$ & 12 B & $D=-16$, $\frac{-2\pm4i}2$\\
+3 B & $1-2i+i^2=-2i$ & 13 C & \Kv{10}: сопряжённое\\
+4 D & $2025=4\cdot506+1$ & 14 D & сумма $6$, произведение $9+4=13$\\
+5 E & две четвёрки, каждая $0$ & 15 A & $2z=6+4i$\\
+6 C & меняется знак только у $\operatorname{Im}$ & 16 D & $a^2-b^2=-8$, $ab=3$: $a=\pm1$, $b=\pm3$\\
+7 B & \Kv4: $4+1$ & 17 b & $\frac{(1+i)(1-2i)}5=\frac{3-i}5$\\
+8 A & $\frac{(1+2i)(1+i)}2=\frac{-1+3i}2$ & 18 c & $(-3-4i)-(-3+4i)=-8i$\\
+9 E & $\frac{-2i}{4}$ & 19 d & $(2-i)^2=3-4i$, $(3-4i)^2=-7-24i$, $\cdot(2-i)=-38-41i$\\
+10 C & $\sqrt{25+144}$ & 20 & $D=-36$: $z=1\pm3i$\\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом (точно, sympy): \texttt{check\_16.py}.
+\end{ucitel}
+
+\end{document}
