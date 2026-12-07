@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{15}
+\pecnovyvzhled
+
+\begin{document}
+
+\pecduzahlavi{Goniometrické rovnice a nerovnice}{основные уравнения, решения на промежутке, замена и разложение, однородные уравнения, неравенства}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 14) & ≈ 50 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи из настоящих тестов — обязательно & ≈ 40 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора, рисуйте окружность к каждой задаче: число решений и дуги видно на рисунке.
+\item В решениях в конце листа указаны формулы карты выводов (\V{19}, \V{20}, \V{21}–\V{24}).
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item Части A–C — vlastní úlohy; часть D — дословно из тестов VUT, VŠCHT, FJFI и FS ČVUT.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 50 min}
+
+\begin{uloha}{Úloha A1: Interval}
+Množina řešení rovnice $\sin x=\frac{\sqrt3}2$ v intervalu $\langle0;2\pi)$ je
+\opts{$\left\{\frac\pi3\right\}$}{$\left\{\frac\pi3;\frac{2\pi}3\right\}$}{$\left\{\frac\pi6;\frac{5\pi}6\right\}$}{$\left\{\frac\pi3;\frac{4\pi}3\right\}$}{$\left\{\frac{2\pi}3\right\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Kosinus}
+Všechna řešení rovnice $\cos x=-\frac{\sqrt2}2$ jsou ($k\in\mathbb Z$)
+\opts{$\frac{3\pi}4+k\pi$}{$\pm\frac\pi4+2k\pi$}{$\pm\frac{3\pi}4+2k\pi$}{$\frac{3\pi}4+2k\pi$}{$\frac{5\pi}4+2k\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Tangens}
+Všechna řešení rovnice $\tg x=\frac{\sqrt3}3$ jsou ($k\in\mathbb Z$)
+\opts{$\frac\pi3+k\pi$}{$\frac\pi6+2k\pi$}{$\pm\frac\pi6+k\pi$}{$\frac\pi6+k\pi$}{$-\frac\pi6+k\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Nulový kosinus}
+Všechna řešení rovnice $\cos x=0$ jsou ($k\in\mathbb Z$)
+\opts{$k\pi$}{$\frac\pi2+2k\pi$}{$2k\pi$}{$\pi+2k\pi$}{$\frac\pi2+k\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Trojnásobný argument}
+Kolik řešení má rovnice $\sin3x=0$ v intervalu $\langle0;\pi\rangle$?
+\opts{$4$}{$3$}{$2$}{$1$}{$6$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Dvojnásobný argument}
+Všechna řešení rovnice $\cos2x=\frac{\sqrt3}2$ jsou ($k\in\mathbb Z$)
+\opts{$\pm\frac\pi6+2k\pi$}{$\pm\frac\pi{12}+k\pi$}{$\pm\frac\pi{12}+2k\pi$}{$\frac\pi{12}+k\pi$}{$\pm\frac\pi3+k\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Posunutý tangens}
+Všechna řešení rovnice $\tg\left(x-\frac\pi4\right)=1$ jsou ($k\in\mathbb Z$)
+\opts{$k\pi$}{$\frac\pi4+k\pi$}{$\frac\pi2+k\pi$}{$\frac\pi2+2k\pi$}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Substituce}
+Kolik řešení má rovnice $2\cos^2x-3\cos x+1=0$ v intervalu $\langle0;2\pi)$?
+\opts{$2$}{$4$}{$1$}{$3$}{$5$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Rozklad}
+Součet všech řešení rovnice $\sin^2x-\sin x=0$ v intervalu $\langle0;2\pi)$ je
+\opts{$\pi$}{$\frac{3\pi}2$}{$\frac\pi2$}{$2\pi$}{$\frac{5\pi}2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Dvojnásobný úhel}
+Kolik řešení má rovnice $\cos2x=\cos x$ v intervalu $\langle0;2\pi)$?
+\opts{$1$}{$2$}{$4$}{$0$}{$3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Homogenní rovnice}
+Množina řešení rovnice $\sin x=\cos x$ v intervalu $\langle0;2\pi)$ je
+\opts{$\left\{\frac\pi4\right\}$}{$\left\{\frac\pi4;\frac{3\pi}4\right\}$}{$\left\{\frac\pi4;\frac{5\pi}4\right\}$}{$\left\{\frac\pi4;\frac{7\pi}4\right\}$}{$\emptyset$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Nerovnice se sinem}
+Množina řešení nerovnice $\sin x<\frac12$ v intervalu $\langle0;2\pi)$ je
+\opts{$\left(\frac\pi6;\frac{5\pi}6\right)$}{$\left\langle0;\frac\pi6\right)\cup\left(\frac{5\pi}6;2\pi\right)$}{$\left\langle0;\frac\pi6\right)$}{$\left(\frac{5\pi}6;2\pi\right)$}{$\left\langle0;\frac{5\pi}6\right)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Nerovnice s kosinem}
+Množina řešení nerovnice $\cos x\ge0$ v intervalu $\langle0;2\pi)$ je
+\opts{$\left\langle0;\frac\pi2\right\rangle\cup\left\langle\frac{3\pi}2;2\pi\right)$}{$\langle0;\pi\rangle$}{$\left\langle\frac\pi2;\frac{3\pi}2\right\rangle$}{$\left\langle0;\frac\pi2\right\rangle$}{$\left(0;\frac\pi2\right)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Nerovnice s tangentou}
+Množina řešení nerovnice $\tg x\le\sqrt3$ v intervalu $\left(-\frac\pi2;\frac\pi2\right)$ je
+\opts{$\left\langle\frac\pi3;\frac\pi2\right)$}{$\left(-\frac\pi2;\frac\pi6\right\rangle$}{$\left(-\frac\pi3;\frac\pi3\right)$}{$\left(-\frac\pi2;\frac\pi3\right\rangle$}{$\left(0;\frac\pi3\right\rangle$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 14}
+Obor hodnot funkce $f(x)=4-3\sin2x$ je
+\opts{$\langle1;7\rangle$}{$\langle4;7\rangle$}{$\langle-3;3\rangle$}{$\langle1;4\rangle$}{$\R$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 14}
+$\cos\frac{5\pi}3=$
+\opts{$-\frac12$}{$\frac{\sqrt3}2$}{$\frac12$}{$-\frac{\sqrt3}2$}{$0$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Součet rovný odmocnině}
+Všechna řešení rovnice $\sin x+\cos x=\sqrt2$ jsou ($k\in\mathbb Z$)
+\opts{$\frac\pi4+k\pi$}{$\frac\pi4+2k\pi$}{$\pm\frac\pi4+2k\pi$}{rovnice nemá řešení}{$\frac\pi2+2k\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Čtvrté mocniny}
+Všechna řešení rovnice $\sin^4x-\cos^4x=\frac12$ jsou ($k\in\mathbb Z$)
+\opts{$\pm\frac\pi3+k\pi$}{$\pm\frac\pi6+k\pi$}{$\pm\frac{2\pi}3+2k\pi$}{$\frac\pi3+k\pi$}{$\pm\frac\pi3+2k\pi$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Absolutní hodnota}
+Kolik řešení má rovnice $|\sin x|=\frac12$ v intervalu $\langle0;2\pi)$?
+\opts{$2$}{$3$}{$4$}{$6$}{$8$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Tangens a kotangens}
+Všechna řešení rovnice $\tg x+\cotg x=2$ jsou ($k\in\mathbb Z$)
+\opts{$\frac\pi4+2k\pi$}{$\frac\pi2+k\pi$}{$\frac\pi4+\frac{k\pi}2$}{$\frac\pi4+k\pi$}{rovnice nemá řešení}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Kvadratická nerovnice}
+Množina řešení nerovnice $2\cos^2x-\cos x-1<0$ v intervalu $\langle0;2\pi)$ je
+\opts{$\left(\frac{2\pi}3;\frac{4\pi}3\right)$}{$\left(0;\frac{2\pi}3\right)\cup\left(\frac{4\pi}3;2\pi\right)$}{$\left\langle0;\frac{2\pi}3\right)$}{$(0;2\pi)$}{$\left(0;\frac\pi3\right)\cup\left(\frac{5\pi}3;2\pi\right)$}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Parametr}
+Pro která reálná $a$ má rovnice $\sin x=a^2-3$ alespoň jedno řešení?
+\opts{$a\in\langle\sqrt2;2\rangle$}{$a\in\langle-2;2\rangle$}{$a\in\langle-2;-\sqrt2\rangle\cup\langle\sqrt2;2\rangle$}{$a\in\langle2;4\rangle$}{$a\in(-\sqrt2;\sqrt2)$}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Pravý úhel ručiček}
+Kolikrát za den svírají hodinové ručičky pravý úhel? (Jako v pauze lekce 15: minutová $6^\circ$/min, hodinová $0,5^\circ$/min.)
+\end{zajimava}
+
+\begin{zajimava}{C2}{Rovnost dvou sinů}
+Z \V{21} odvoďte: $\sin u=\sin v$ \ $\Leftrightarrow$ \ $u=v+2k\pi$ \ nebo \ $u=\pi-v+2k\pi$. Pomocí toho řešte $\sin3x=\sin x$.
+\end{zajimava}
+
+\begin{zajimava}{C3}{Jediné řešení}
+Proč má rovnice $\sin x=x$ jen jedno řešení? (Nápověda: porovnejte polovinu tětivy a oblouk na jednotkové kružnici.)
+\end{zajimava}
+
+\begin{zajimava}{C4}{Najdi chybu}
+„$\sin x=\cos x$ \ $\Rightarrow$ (umocníme) $\sin^2x=\cos^2x$ \ $\Rightarrow$ $\cos2x=0$ \ $\Rightarrow$ $x=\frac\pi4+\frac{k\pi}2$.“ Která z těchto čísel nejsou řešením původní rovnice? Proč?
+\end{zajimava}
+
+\cast{D}{Úlohy z testů vysokých škol}{≈ 40 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Все задачи — дословно из настоящих тестов; варианты сохранены. Задачи FEL, FJFI (вариант 2), VUT FEKT (вариант 1) и FS 2026 CZ–1 разобраны в лекции — здесь «соседи» из других вариантов.
+\item D2 — ловушка: число $\frac\pi2$ больше 1. D6 и D7 — открытые задачи FS (ответ числами).
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- VUT FSI, MATEMATIKA 2014, zadání č. 5 (úloha 19, 2 body)}
+Řešením rovnice $\sin2x=\sin x$ v intervalu $\left\langle0;\dfrac\pi2\right\rangle$ je
+\begin{tvrzeni}[a]
+\item $x\in\left\{0;\dfrac\pi2\right\}$
+\item $x\in\left\{0;\dfrac\pi3\right\}$
+\item $x=\pm\dfrac\pi3$
+\item $x\in\left\{\dfrac\pi3;\dfrac\pi2\right\}$
+\item rovnice nemá řešení
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VUT FSI, MATEMATIKA 2014, zadání č. 2 (úloha 8, 1 bod)}
+Je-li $\sin2x=\dfrac\pi2$, pak
+\begin{tvrzeni}[a]
+\item $x=1$
+\item $x=\dfrac12$
+\item $x=\dfrac{\sqrt2}2$
+\item $x=45^\circ$
+\item $x$ neexistuje
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VŠCHT, přijímací zkouška Matematika, ukázka vzorového testu (úloha 5, 2 body)}
+Počet všech $x$ z intervalu $(\pi,2\pi)$, pro která platí $1-\cos^2x-\sin x=0$, je roven číslu
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $2$
+\item $4$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- FJFI ČVUT, přijímací zkouška z matematiky, varianta 1 (příklad 8, 2 body)}
+Řešte v $\mathbb{R}$ rovnici $\sin^2x+\sin^22x=1\,.$
+\begin{tvrzeni}[a]
+\item $\cup_{k\in\mathbb{Z}}\left\{\frac12\pi+k\pi,\frac16\pi+k\pi,\frac56\pi+k\pi\right\}$
+\item $\cup_{k\in\mathbb{Z}}\left\{\frac12\pi+2k\pi,\frac56\pi+2k\pi,\frac{11}6\pi+2k\pi\right\}$
+\item $\cup_{k\in\mathbb{Z}}\left\{\frac12\pi+k\pi\right\}$
+\item $\cup_{k\in\mathbb{Z}}\left\{\frac16\pi+2k\pi,\frac{11}6\pi+2k\pi\right\}$
+\item $\cup_{k\in\mathbb{Z}}\left\{\frac12\pi+k\pi,\frac76\pi+2k\pi,\frac{11}6\pi+2k\pi\right\}$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- VUT FEKT, MATEMATIKA 2024, verze FEKT 02 (úloha 11, 5 bodů)}
+Množina všech řešení rovnice $2\cos^2x=1$, která leží v intervalu $\langle0,2\pi\rangle$, je
+\begin{tvrzeni}[a]
+\item $\{\pi/4,3\pi/4\}$
+\item $\{\pi/4,3\pi/4,5\pi/4,7\pi/4\}$
+\item $\{\pi/3,2\pi/3\}$
+\item $\{\pi/3,2\pi/3,4\pi/3,5\pi/3\}$
+\item prázdná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ-3 (příklad 7, 2 body)}
+Na intervalu $\langle0,\pi\rangle$ určete všechna řešení rovnice $\sin^2x-\dfrac{\sin2x}2=0$.
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ-6 (příklad 7, 2 body)}
+Na intervalu $\langle0,2\pi\rangle$ určete všechna řešení rovnice $\cos^2x-\cos2x=0$.
+\end{uloha}
+
+\zdroj{Zdroje: VUT FSI — MATEMATIKA 2014, zadání č. 2 a 5; VŠCHT — Přijímací zkouška Matematika, ukázka vzorového testu; FJFI ČVUT — Přijímací zkouška z matematiky, varianta 1; VUT FEKT — MATEMATIKA 2024, verze 02; FS ČVUT — Přijímací zkouška z matematiky 2026, verze CZ–3 a CZ–6. Úlohy A–C jsou vlastní.}
+
+{\small\textit{Příště: téma 16 „Komplexní čísla“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- B}. \V{21}: $\alpha=\frac\pi3$, $\pi-\alpha=\frac{2\pi}3$.
+\item \textbf{A2~--- C}. \V{22}: $\alpha=\frac{3\pi}4$.
+\item \textbf{A3~--- D}. \V{23}: $\tg\frac\pi6=\frac{\sqrt3}3$.
+\item \textbf{A4~--- E}. Точки $[0;\pm1]$ — через каждые $\pi$.
+\item \textbf{A5~--- A}. $3x=k\pi$, $x=\frac{k\pi}3$: $0$, $\frac\pi3$, $\frac{2\pi}3$, $\pi$ (\V{24}).
+\item \textbf{A6~--- B}. $2x=\pm\frac\pi6+2k\pi$, делим и период. Ловушка: C — период не разделили.
+\item \textbf{A7~--- C}. $x-\frac\pi4=\frac\pi4+k\pi$.
+\item \textbf{A8~--- D}. $\cos x=1$ или $\cos x=\frac12$: $0$, $\frac\pi3$, $\frac{5\pi}3$.
+\item \textbf{A9~--- B}. $\sin x(\sin x-1)=0$: $0+\pi+\frac\pi2=\frac{3\pi}2$.
+\item \textbf{A10~--- E}. \V{20}: $2\cos^2x-\cos x-1=0$, $\cos x=1$ или $-\frac12$: $0$, $\frac{2\pi}3$, $\frac{4\pi}3$.
+\item \textbf{A11~--- C}. $\cos x\ne0$, $\tg x=1$: $\frac\pi4$, $\frac{5\pi}4$.
+\item \textbf{A12~--- B}. Дуга ниже прямой $y=\frac12$.
+\item \textbf{A13~--- A}. Правая половина окружности, концы входят.
+\item \textbf{A14~--- D}. $\tg$ растёт, $\tg\frac\pi3=\sqrt3$.
+\item \textbf{A15~--- A}. \V{13}: $4\pm3$.
+\item \textbf{A16~--- C}. $\frac{5\pi}3=-\frac\pi3+2\pi$, \V7.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- B}. \V{17}: $\sqrt2\sin\left(x+\frac\pi4\right)=\sqrt2$, $x+\frac\pi4=\frac\pi2+2k\pi$.
+\item \textbf{B2~--- A}. $(\sin^2x-\cos^2x)(\sin^2x+\cos^2x)=-\cos2x=\frac12$ (\V2, \V{20}); $2x=\pm\frac{2\pi}3+2k\pi$.
+\item \textbf{B3~--- C}. $\sin x=\pm\frac12$: четыре точки.
+\item \textbf{B4~--- D}. $\frac{\sin^2x+\cos^2x}{\sin x\cos x}=\frac2{\sin2x}=2$, $\sin2x=1$ (\V2, \V{19}).
+\item \textbf{B5~--- B}. $(\cos x-1)(2\cos x+1)<0$ $\Leftrightarrow$ $-\frac12<\cos x<1$.
+\item \textbf{B6~--- C}. По \V3: $-1\le a^2-3\le1$, то есть $2\le a^2\le4$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. Разность углов растёт на $5,5^\circ$ в минуту; прямой угол — при разности $90^\circ+180^\circ k$: каждые $\frac{180}{5,5}\approx32,7$ минуты, то есть 44 раза в сутки.
+\item \textbf{C2}. $\sin u=a$ с $a=\sin v$: по \V{21} $u=v+2k\pi$ или $u=\pi-v+2k\pi$. Для $\sin3x=\sin x$: $3x=x+2k\pi$ $\Rightarrow$ $x=k\pi$; $3x=\pi-x+2k\pi$ $\Rightarrow$ $x=\frac\pi4+\frac{k\pi}2$.
+\item \textbf{C3}. При $0<x<\frac\pi2$ полухорда $\sin x$ короче дуги $x$; при $x\ge\frac\pi2>1$ уже $x>1\ge\sin x$; для $x<0$ — нечётность. Остаётся $x=0$.
+\item \textbf{C4}. Возведение в квадрат добавило корни уравнения $\sin x=-\cos x$: $x=\frac{3\pi}4+k\pi$. Верны только $x=\frac\pi4+k\pi$. После возведения в квадрат — обязательно проверка.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- b)}. $\sin x(2\cos x-1)=0$: на $\left\langle0;\frac\pi2\right\rangle$ — $x=0$ и $x=\frac\pi3$.
+\item \textbf{D2~--- e)}. $\frac\pi2\approx1,57>1$ — у синуса таких значений нет (\V3).
+\item \textbf{D3~--- a)}. $\sin^2x-\sin x=0$, $\sin x=0$ или $1$; на $(\pi,2\pi)$ синус отрицателен — решений нет.
+\item \textbf{D4~--- a)}. \V{19}: $4\sin^2x\cos^2x=1-\sin^2x=\cos^2x$, $\cos^2x(4\sin^2x-1)=0$: $\cos x=0$ или $\sin x=\pm\frac12$.
+\item \textbf{D5~--- b)}. $\cos x=\pm\frac{\sqrt2}2$: четыре точки.
+\item \textbf{D6}. $x=0$, $\frac\pi4$, $\pi$: $\sin x(\sin x-\cos x)=0$ (\V{19}).
+\item \textbf{D7}. $x=0$, $\pi$, $2\pi$: $\cos^2x-(2\cos^2x-1)=\sin^2x=0$ (\V{20}, \V2).
+\end{itemize}
+
+\end{document}

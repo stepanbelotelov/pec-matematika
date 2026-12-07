@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{15}
+\pecnovyvzhled
+
+\begin{document}
+
+\pecduzahlavi{Goniometrické rovnice a nerovnice}{решения на окружности, число и сумма решений на промежутке, замена и разложение, неравенства, сезонность}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 14) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 35 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора — как на экзамене VŠE. К каждой задаче — рисунок окружности с прямой $y=a$ (или $x=a$): точки пересечения и есть решения.
+\item Типичный вопрос VŠE — «сколько решений» или «сумма решений на промежутке». Сначала выпишите все точки на промежутке, потом считайте.
+\item В решениях указаны формулы карты выводов: \V{11}–\V{13} из лекции 15, \V1–\V{10} из лекции 14.
+\item Части A–C — vlastní úlohy. В части D: D1 — дословно из теста PEF ČZU, D2 — из образца VŠCHT, D3–D8 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Interval}
+Množina řešení rovnice $\sin x=\frac12$ v intervalu $\langle0;2\pi)$ je
+\opts{$\left\{\frac\pi6\right\}$}{$\left\{\frac\pi6;\frac{5\pi}6\right\}$}{$\left\{\frac\pi6;\frac{11\pi}6\right\}$}{$\left\{\frac\pi3;\frac{2\pi}3\right\}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Kosinus rovný minus jedné}
+Množina řešení rovnice $\cos x=-1$ v intervalu $\langle0;2\pi)$ je
+\opts{$\{\pi\}$}{$\left\{\frac\pi2\right\}$}{$\{0;\pi\}$}{$\left\{\frac{3\pi}2\right\}$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Tangens}
+Řešením rovnice $\tg x=-1$ v intervalu $(0;\pi)$ je
+\opts{$\frac\pi4$}{$\frac{5\pi}4$}{$\frac{3\pi}4$}{$-\frac\pi4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Počet řešení}
+Počet všech $x\in\langle0;2\pi)$, pro která platí $\cos x=0,9$, je
+\opts{$0$}{$1$}{$3$}{$2$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Uzavřený interval}
+Počet všech $x\in\langle0;2\pi\rangle$, pro která platí $\sin x=0$, je
+\opts{$1$}{$2$}{$4$}{nekonečně mnoho}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Jiný interval}
+Počet všech $x\in(-\pi;\pi)$, pro která platí $\sin x=-\frac13$, je
+\opts{$2$}{$1$}{$0$}{$4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Součet řešení}
+Součet všech $x\in\langle0;2\pi)$, pro která platí $\sin x=-\frac12$, je
+\opts{$2\pi$}{$3\pi$}{$\pi$}{$-\frac\pi3$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Bez řešení}
+Počet všech $x\in\R$, pro která platí $\cos x=1,2$, je
+\opts{$0$}{$1$}{$2$}{nekonečně mnoho}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Rozklad}
+Počet všech $x\in\langle0;2\pi)$, pro která platí $2\cos^2x-\cos x=0$, je
+\opts{$2$}{$3$}{$4$}{$1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Druhá mocnina}
+Počet všech $x\in\langle0;2\pi)$, pro která platí $\sin^2x=1$, je
+\opts{$1$}{$4$}{$0$}{$3$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Nerovnice se sinem}
+Množina všech $x\in\langle0;2\pi)$, pro která platí $\sin x>0$, je
+\opts{$\langle0;\pi\rangle$}{$(\pi;2\pi)$}{$(0;\pi)$}{$\langle0;\pi)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Nerovnice s kosinem}
+Množina všech $x\in\langle0;2\pi)$, pro která platí $\cos x\le0$, je
+\opts{$\left(\frac\pi2;\frac{3\pi}2\right)$}{$\left\langle0;\frac\pi2\right\rangle$}{$\langle\pi;2\pi)$}{$\left\langle\frac\pi2;\frac{3\pi}2\right\rangle$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Sezóna}
+Měsíční tržby jsou $T(m)=50+20\sin\frac{\pi(m-4)}6$ (tis. Kč), $m=1,\dots,12$. Ve kolika měsících jsou tržby alespoň 50 tis. Kč?
+\opts{$6$}{$7$}{$5$}{$8$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Delší interval}
+Počet všech $x\in(0;3\pi)$, pro která platí $\sin x=1$, je
+\opts{$1$}{$3$}{$2$}{$0$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 14}
+$\sin\frac{7\pi}6=$
+\opts{$\frac12$}{$\frac{\sqrt3}2$}{$-\frac{\sqrt3}2$}{$-\frac12$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 14}
+Obor hodnot funkce $f(x)=2-\cos x$ je
+\opts{$\langle1;3\rangle$}{$\langle-1;1\rangle$}{$\langle2;3\rangle$}{$\langle1;2\rangle$}{jiná odpověď}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Součin}
+Počet všech $x\in\langle0;2\pi)$, pro která platí $\sin x\cos x=0$, je
+\opts{$2$}{$4$}{$3$}{$1$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Substituce}
+Počet všech $x\in(0;2\pi)$, pro která platí $2\sin^2x+3\cos x-3=0$, je
+\opts{$3$}{$1$}{$2$}{$4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Sinus rovný kosinu}
+Součet všech $x\in(0;2\pi)$, pro která platí $\sin x=\cos x$, je
+\opts{$\frac\pi2$}{$\frac{3\pi}2$}{$\pi$}{$2\pi$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Nerovnice}
+Množina všech $x\in\langle0;2\pi)$, pro která platí $\cos x>-\frac12$, je
+\opts{$\left\langle0;\frac{2\pi}3\right)\cup\left(\frac{4\pi}3;2\pi\right)$}{$\left(\frac{2\pi}3;\frac{4\pi}3\right)$}{$\left\langle0;\frac{2\pi}3\right)$}{$\left\langle0;\frac\pi3\right)\cup\left(\frac{5\pi}3;2\pi\right)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Sezóna — pásmo}
+Měsíční tržby jsou $T(m)=50+20\sin\frac{\pi(m-4)}6$ (tis. Kč), $m=1,\dots,12$. Ve kolika měsících jsou tržby větší než 60 a menší než 70 tis. Kč?
+\opts{$0$}{$1$}{$3$}{$2$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Absolutní hodnota}
+Počet všech $x\in\langle0;2\pi\rangle$, pro která platí $|\cos x|=1$, je
+\opts{$1$}{$2$}{$4$}{$0$}{jiná odpověď}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Teplota v Praze}
+Průměrná teplota v Praze v měsíci $m$ je přibližně $T(m)=9+10\sin\frac{\pi(m-4)}6$ °C. Ve kterých měsících je průměrně $14$ °C? Proč jsou to vždy dva měsíce symetrické kolem července?
+\end{zajimava}
+
+\begin{zajimava}{C2}{Ručičky hodin}
+V pauze lekce 15 jsme zjistili, že se ručičky za den překryjí 22krát. Kolikrát za den ukazují ručičky přesně opačným směrem (úhel $180^\circ$)?
+\end{zajimava}
+
+\begin{zajimava}{C3}{Najdi chybu}
+„$\sin x=\cos x$ \ $\Rightarrow$ (umocníme) $\sin^2x=\cos^2x=1-\sin^2x$ \ $\Rightarrow$ $\sin^2x=\frac12$ \ $\Rightarrow$ na $\langle0;2\pi)$ čtyři řešení.“ Kolik řešení má ve skutečnosti původní rovnice? Kde se vzala navíc?
+\end{zajimava}
+
+\begin{zajimava}{C4}{Jediné řešení}
+Proč má rovnice $\sin x=x$ jen jedno řešení $x=0$? (Nápověda: na jednotkové kružnici porovnejte $\sin x$ — polovinu tětivy — a oblouk délky $x$.)
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 35 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Задачи кафедры математики VŠE и FMV по этой теме (vzor B, úloha 6; FMV, příklad 6) разобраны в лекциях 14 и 15.
+\item D1 — дословно из теста PEF ČZU (экономический факультет), D2 — из образца VŠCHT для экономических программ. Формат тот же: варианты a)–e) (у VŠCHT — a)–d)).
+\item D3–D8 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- PEF ČZU, přijímací řízení 2017/2018, Matematika 1 (příklad 8)}
+Množinou všech řešení rovnice $3^{1+\operatorname{tg}x}=1$ je množina:
+\begin{tvrzeni}[a]
+\item $\bigcup\limits_{k\in Z}\{\pi/4+k\pi\}$
+\item $\bigcup\limits_{k\in Z}\{(2k+1)\pi/4\}$
+\item $\bigcup\limits_{k\in Z}\{\pi/2+k\pi\}$
+\item $\bigcup\limits_{k\in Z}\{\pi/3+k\pi\}$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VŠCHT, přijímací zkouška Matematika, ukázka vzorového testu (úloha 5)}
+Počet všech $x$ z intervalu $(\pi,2\pi)$, pro která platí $1-\cos^2x-\sin x=0$, je roven číslu
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $2$
+\item $4$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- ve stylu testu VŠE (vlastní úloha)}
+Počet všech $x\in(0;3\pi)$, pro která platí $\sin x=\frac14$, je
+\begin{tvrzeni}[a]
+\item $1$
+\item $2$
+\item $4$
+\item $3$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- ve stylu testu VŠE (vlastní úloha)}
+Součet všech $x\in\langle0;2\pi)$, pro která platí $\cos x=-\frac{\sqrt3}2$, je
+\begin{tvrzeni}[a]
+\item $\pi$
+\item $2\pi$
+\item $\frac{5\pi}3$
+\item $0$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+Počet všech $x\in(0;\pi)$, pro která platí $2\sin^2x-\sin x-1=0$, je
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $2$
+\item $3$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Množina všech $x\in\langle0;2\pi)$, pro která platí $\sin x\le-\frac{\sqrt2}2$, je
+\begin{tvrzeni}[a]
+\item $\left\langle\frac{5\pi}4;\frac{7\pi}4\right\rangle$
+\item $\left(\frac{5\pi}4;\frac{7\pi}4\right)$
+\item $\left\langle\frac\pi4;\frac{3\pi}4\right\rangle$
+\item $\langle\pi;2\pi)$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D7 --- ve stylu testu VŠE (vlastní úloha)}
+Počet všech $x\in\left(-\frac\pi2;\frac{3\pi}2\right)$, pro která platí $\tg x=2$, je
+\begin{tvrzeni}[a]
+\item $1$
+\item $2$
+\item $3$
+\item $0$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D8 --- ve stylu testu VŠE (vlastní úloha)}
+Součet všech $x\in(0;2\pi)$, pro která platí $\cos2x=0$, je
+\begin{tvrzeni}[a]
+\item $2\pi$
+\item $\pi$
+\item $4\pi$
+\item $3\pi$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČZU v Praze, PEF — Přijímací řízení 2017/2018 – Matematika 1 (pef.czu.cz); VŠCHT Praha — Přijímací zkouška Matematika, ukázka vzorového testu (vscht.cz). Úlohy A–C a D3–D8 jsou vlastní.}
+
+{\small\textit{Příště: téma 16 „Komplexní čísla“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- B}. \V{11}: $\alpha=\frac\pi6$ и $\pi-\alpha=\frac{5\pi}6$.
+\item \textbf{A2~--- A}. Одна точка $[-1;0]$ (\V{12}: $\alpha=-\alpha=\pi$).
+\item \textbf{A3~--- C}. \V{13}: $x=-\frac\pi4+k\pi$; в $(0;\pi)$ попадает $\frac{3\pi}4$.
+\item \textbf{A4~--- D}. Вертикаль $x=0,9$ пересекает окружность в двух точках.
+\item \textbf{A5~--- E}. $0$, $\pi$ и $2\pi$ — три решения: оба конца входят. Ответа 3 среди A–D нет.
+\item \textbf{A6~--- A}. Обе точки в III и IV четверти: $x\in(-\pi;0)$.
+\item \textbf{A7~--- B}. $\frac{7\pi}6+\frac{11\pi}6=3\pi$ (\V{11}, \V6).
+\item \textbf{A8~--- A}. $1,2>1$, \V3.
+\item \textbf{A9~--- C}. $\cos x(2\cos x-1)=0$: $\frac\pi2$, $\frac{3\pi}2$, $\frac\pi3$, $\frac{5\pi}3$.
+\item \textbf{A10~--- E}. $\sin x=\pm1$: $\frac\pi2$ и $\frac{3\pi}2$ — два решения, такого варианта нет.
+\item \textbf{A11~--- C}. Верхняя половина окружности без концов.
+\item \textbf{A12~--- D}. Левая половина, концы входят ($\cos x=0$).
+\item \textbf{A13~--- B}. $\sin\frac{\pi(m-4)}6\ge0$ $\Leftrightarrow$ $0\le m-4\le6$: $m=4,\dots,10$.
+\item \textbf{A14~--- C}. $\frac\pi2$ и $\frac{5\pi}2$.
+\item \textbf{A15~--- D}. \V6: $\sin\left(\pi+\frac\pi6\right)=-\sin\frac\pi6$.
+\item \textbf{A16~--- A}. \V9: $2\pm1$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- B}. $\sin x=0$: $0$, $\pi$; $\cos x=0$: $\frac\pi2$, $\frac{3\pi}2$.
+\item \textbf{B2~--- C}. \V2: $2-2\cos^2x+3\cos x-3=0$, $2\cos^2x-3\cos x+1=0$: $\cos x=1$ ($x=0$ не входит) или $\cos x=\frac12$ — два решения.
+\item \textbf{B3~--- B}. $\cos x\ne0$, $\tg x=1$: $\frac\pi4+\frac{5\pi}4=\frac{3\pi}2$.
+\item \textbf{B4~--- A}. Дуга правее вертикали $x=-\frac12$; граничные точки $\frac{2\pi}3$, $\frac{4\pi}3$ не входят.
+\item \textbf{B5~--- D}. Нужно $\frac12<\sin\frac{\pi(m-4)}6<1$: только $m=6$ и $m=8$ (июнь, август).
+\item \textbf{B6~--- E}. $\cos x=\pm1$: $0$, $\pi$, $2\pi$ — три решения.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $\sin\frac{\pi(m-4)}6=\frac12$: $\frac{\pi(m-4)}6=\frac\pi6$ или $\frac{5\pi}6$, то есть $m=5$ (май) и $m=9$ (сентябрь). Симметрия — это \V{11}: $\alpha$ и $\pi-\alpha$ симметричны относительно вершины синусоиды (июль, $m=7$).
+\item \textbf{C2}. Тоже 22 раза: разность углов растёт на $5,5^\circ$ в минуту, а «противоположно» — при разности $180^\circ+360^\circ k$, то есть так же часто, как совпадения.
+\item \textbf{C3}. Два решения: $\frac\pi4$ и $\frac{5\pi}4$. Возведение в квадрат добавило корни уравнения $\sin x=-\cos x$ ($\frac{3\pi}4$, $\frac{7\pi}4$). После возведения в квадрат — обязательно проверка.
+\item \textbf{C4}. При $0<x<\frac\pi2$ полухорда $\sin x$ короче дуги $x$; при $x\ge\frac\pi2>1$ уже $x>1\ge\sin x$; для $x<0$ — нечётность. Остаётся $x=0$.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- e)}. $3^{1+\tg x}=3^0$ $\Leftrightarrow$ $\tg x=-1$ $\Leftrightarrow$ $x=-\frac\pi4+k\pi$. Ловушка — вариант a) ($+\frac\pi4$).
+\item \textbf{D2~--- a)}. \V2: $\sin^2x-\sin x=0$, $\sin x=0$ или $1$; на $(\pi,2\pi)$ синус отрицателен.
+\item \textbf{D3~--- c)}. По два решения на $(0;\pi)$ и на $(2\pi;3\pi)$; на $(\pi;2\pi)$ синус отрицателен.
+\item \textbf{D4~--- b)}. $\frac{5\pi}6+\frac{7\pi}6=2\pi$.
+\item \textbf{D5~--- b)}. $(\sin x-1)(2\sin x+1)=0$: $\sin x=1$ $\Rightarrow$ $\frac\pi2$; $\sin x=-\frac12$ на $(0;\pi)$ невозможно.
+\item \textbf{D6~--- a)}. Дуга ниже прямой $y=-\frac{\sqrt2}2$ между $\frac{5\pi}4$ и $\frac{7\pi}4$, концы входят.
+\item \textbf{D7~--- b)}. Период $\tg$ — $\pi$ (\V{13}): по одному решению на $\left(-\frac\pi2;\frac\pi2\right)$ и на $\left(\frac\pi2;\frac{3\pi}2\right)$.
+\item \textbf{D8~--- c)}. $2x=\frac\pi2+k\pi$, $x=\frac\pi4+\frac{k\pi}2$: $\frac\pi4+\frac{3\pi}4+\frac{5\pi}4+\frac{7\pi}4=4\pi$.
+\end{itemize}
+
+\end{document}
