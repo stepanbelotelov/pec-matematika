@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Проверка всех ответов темы 16 «Komplexní čísla»: лекции и ДЗ, ČVUT и VŠE. Запуск: python3 check_16.py (нужен sympy).
 Все вычисления точные (sympy, I — мнимая единица)."""
-from sympy import (I, symbols, sqrt, Rational as R, simplify, expand, conjugate, Abs, re, im, solve, Poly,
+from sympy import (exp, I, symbols, sqrt, Rational as R, simplify, expand, conjugate, Abs, re, im, solve, Poly,
                    cbrt, nsimplify, solveset, S, Eq, Interval, root)
 
 x, y, a, b = symbols('x y a b', real=True)
@@ -88,6 +88,30 @@ val("L U17 FEL (b)", (1 + I)/(1 + 2*I), R(3, 5) - R(1, 5)*I)
 val("L U18 FJFI v1/12 (c)", (1 - 2*I)**2 - (1 + 2*I)**2, -8*I)
 val("L U19 MÚVS (d)", re(expand((2 - I)**5)), -38)
 roots("L U20 FS CZ-1/10", z**2 - 2*z + 10, [1 - 3*I, 1 + 3*I])
+
+# Výhled ČVUT: e^{iπ}+1=0, w_n = (1+iπ/n)^n (tabulka, obrázek, klíč)
+import cmath, math
+chk("L EU e^{iπ}+1=0", simplify(exp(I*pi) + 1) == 0)
+chk("L EU e^{2πi}=1, e^{iπ/2}=i", simplify(exp(2*pi*I)) == 1 and simplify(exp(I*pi/2)) == I)
+def wn(n): return (1 + 1j*math.pi/n)**n
+tab = {1: (1, 3.14), 2: (-1.47, 3.14), 4: (-2.32, 1.20), 10: (-1.59, 0.16)}
+for n, (r_, i_) in tab.items():
+    w = wn(n); chk(f"L EU w_{n}", round(w.real, 2) == r_ and round(w.imag, 2) == i_, f"{w}")
+w = wn(100); chk("L EU w_100", round(w.real, 3) == -1.051 and round(w.imag, 3) == 0.001, f"{w}")
+w = wn(1000); chk("L EU w_1000", round(w.real, 3) == -1.005 and round(w.imag, 5) == 0.00001, f"{w}")
+val("L EU klíč 1) w_2", expand((1 + I*pi/2)**2), 1 - pi**2/4 + I*pi)
+val("L EU klíč 2) |w_2|", Abs((1 + I*pi/2)**2), 1 + pi**2/4)
+chk("L EU |w_n| = (1+π²/n²)^(n/2) → 1", all(abs(abs(wn(n)) - (1 + math.pi**2/n**2)**(n/2)) < 1e-9 for n in (1, 4, 40))
+      and abs(abs(wn(10**6)) - 1) < 1e-5)
+chk("L EU n·arctg(π/n) → π", abs(10**6*math.atan(math.pi/10**6) - math.pi) < 1e-9 and abs(cmath.phase(wn(10**6)) - math.pi) < 1e-5)
+# souřadnice bodů v obrázku (n = 4, 10, 40)
+import re as _re
+tex = open(__file__.replace("check_16.py", "Lekce_16_Komplexni_cisla_CVUT.tex"), encoding="utf-8").read()
+for n, col in ((4, "pecamber"), (10, "pecblue"), (40, "pecteal")):
+    line = [l for l in tex.split("\n") if l.startswith(f"\\draw[{col},") and "(1.000,0.000)" in l][0]
+    pts = [complex(float(u), float(v)) for u, v in _re.findall(r"\((-?[\d.]+),(-?[\d.]+)\)", line)]
+    want = [(1 + 1j*math.pi/n)**k for k in range(n + 1)]
+    chk(f"L EU obrázek n={n}", len(pts) == n + 1 and all(abs(p_ - q_) < 8e-4 for p_, q_ in zip(pts, want)))
 
 # ===================== LEKCE 16 VŠE =====================
 roots("LV NU Cardano", z**2 - 10*z + 40, [5 + sqrt(15)*I, 5 - sqrt(15)*I])
