@@ -9,8 +9,8 @@
   1. Ваши старые папки 13_…–16_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
   2. Копирует новые папки 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/ и 16_Komplexni_cisla/.
   3. Кладёт стиль новых лекций как _Styl/pec2.sty — ваш _Styl/pec.sty не трогается.
-  4. _Web/gen.py: "upto" → 15 для обеих линий (старая версия — в _archiv/): на сайте открыты темы до 15.
-     Тема 16 написана, но не открыта — upto поднимается только по команде преподавателя.
+  4. _Web/gen.py: "upto" → 16 для обеих линий (старая версия — в _archiv/): на сайте открыты темы до 16.
+     Следующие темы открываются только по команде преподавателя.
   5. Kurz_CVUT.tex и Kurz_VSE.tex не трогает (книги собираются с вашим pec.sty, а новые лекции — с pec2.sty).
   6. README.md: запись в журнал.
 Ничего не удаляет; каждый изменённый файл сначала копируется в _archiv/ с датой в имени.
@@ -28,9 +28,11 @@ TODAY = datetime.date.today().isoformat()
 JOURNAL = (f"\n- {TODAY} — Темы 13 «Logaritmické rovnice a nerovnice» и 14 «Goniometrické funkce» написаны заново "
            "(обе линии, вёрстка v2, стиль `_Styl/pec2.sty`). Лекция 14 построена на выводе формул (V1–V20). "
            "ДЗ 13 и 14 написаны (части A–D). Ответы проверены: check_13.py, plug_13.py, check_du13.py, check_14.py, check_du14.py. "
-           "На сайте открыты лекции и ДЗ 13, 14 и 15 (PR #25–#29), в gen.py upto = 15. "
+           "На сайте открыты лекции и ДЗ 13–16 (PR #25–#30), в gen.py upto = 16. "
            "Написаны темы 15 «Goniometrické rovnice a nerovnice» и 16 «Komplexní čísla» (лекции и ДЗ, обе линии; "
-           "check_15.py, check_16.py); тема 15 открыта (PR #29), тема 16 — нет. Старые версии папок 13–16 — в `_archiv/`.\n")
+           "check_15.py, check_16.py); обе открыты (PR #29, #30). "
+           "На сайте черта сопряжения \\overline теперь рисуется рамкой сверху (функция fixOverlines в index.html). "
+           "Старые версии папок 13–16 — в `_archiv/`.\n")
 
 def main():
     if len(sys.argv) < 2:
@@ -69,14 +71,14 @@ def main():
     if apply:
         os.makedirs(os.path.dirname(sty), exist_ok=True); shutil.copy2(os.path.join(HERE, "_Styl", "pec2.sty"), sty)
 
-    # 4. gen.py: upto -> 15
+    # 4. gen.py: upto -> 16
     gen = os.path.join(pec, "_Web", "gen.py"); s = open(gen, encoding="utf-8").read()
-    s2 = re.sub(r'("(?:VSE|CVUT)":\s*\{\s*"upto":\s*)\d+', lambda m: m.group(1) + "15", s)
+    s2 = re.sub(r'("(?:VSE|CVUT)":\s*\{\s*"upto":\s*)\d+', lambda m: m.group(1) + "16", s)
     if s2 != s:
-        archive(gen); plan.append('gen.py: "upto" → 15 для VSE и CVUT')
+        archive(gen); plan.append('gen.py: "upto" → 16 для VSE и CVUT')
         if apply: open(gen, "w", encoding="utf-8").write(s2)
     else:
-        plan.append('gen.py: "upto" уже 15 (или формат LINES другой — проверьте вручную)')
+        plan.append('gen.py: "upto" уже 16 (или формат LINES другой — проверьте вручную)')
 
     # 5. Kurz_*.tex — НЕ меняем: книги грузят ваш _Styl/pec.sty, а новые лекции написаны для pec2.sty
     #    (имена команд частично совпадают, поэтому подключить оба стиля в одной книге нельзя).
@@ -87,7 +89,7 @@ def main():
     rd = os.path.join(pec, "README.md")
     if os.path.exists(rd):
         r = open(rd, encoding="utf-8").read()
-        if "Написаны темы 15 «Goniometrické rovnice a nerovnice» и 16" not in r:
+        if "открыты лекции и ДЗ 13–16 (PR #25–#30)" not in r:
             archive(rd); plan.append("README.md: запись в журнал")
             if apply: open(rd, "a", encoding="utf-8").write(JOURNAL)
     else:
