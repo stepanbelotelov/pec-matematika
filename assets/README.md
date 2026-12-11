@@ -44,6 +44,6 @@
 
 1. **Сразу после `<title>`** на страницах линий — мета-теги и подключение скрипта. Готовый текст можно скопировать из текущих `cvut/index.html` и `vse/index.html`: всё от `<meta name="description"` до `<script defer src="../assets/extras.js"></script>`.
 2. **Заголовки**: `Matematika ČVUT · přijímačky · PEC` и `Matematika VŠE · přijímačky · PEC`.
-3. **Главная** (`index.html`): новый `<title>`, `description`, блок `og:`/`canonical` и `<script defer src="assets/extras.js"></script>`.
+3. **Главная** (`index.html`): шаблон главной заменить целиком на текущий `index.html` — новый дизайн «Два мира» (половина VŠE / половина ČVUT, «Продолжить», прогресс, «Какую линию выбрать?»). Всё лежит внутри файла: стили, разметка и скрипт; данные он берёт из `localStorage` (`pec-line-*`, `pec-last-line` — их пишут страницы линий) и из `assets/news.json` (последняя новость линии). Подставлять в шаблон ничего не нужно.
 
 Файлы `404.html`, `sitemap.xml`, `og.png`, `cvut/og.png` и `vse/og.png` gen.py не создаёт — они лежат в репозитории сами по себе. Если gen.py очищает папки `cvut/` и `vse/` перед сборкой, `og.png` нужно добавить в список сохраняемых файлов.
