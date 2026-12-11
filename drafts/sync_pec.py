@@ -7,7 +7,8 @@
 
 Что делает (по правилам CLAUDE_CODE.md):
   1. Ваши старые папки 13_…–16_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
-  2. Копирует новые папки 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/ и 16_Komplexni_cisla/.
+  2. Копирует новые папки 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/, 16_Komplexni_cisla/
+     и _pro_lekci_17/ (заготовка тождества Эйлера для лекции 17).
   3. Кладёт стиль новых лекций как _Styl/pec2.sty — ваш _Styl/pec.sty не трогается.
   4. _Web/gen.py: "upto" → 16 для обеих линий (старая версия — в _archiv/): на сайте открыты темы до 16.
      Следующие темы открываются только по команде преподавателя.
@@ -19,7 +20,8 @@ import os, re, sys, shutil, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOPICS = ["13_Logaritmicke_rovnice_a_nerovnice", "14_Goniometricke_funkce",
-          "15_Goniometricke_rovnice_a_nerovnice", "16_Komplexni_cisla"]
+          "15_Goniometricke_rovnice_a_nerovnice", "16_Komplexni_cisla",
+          "_pro_lekci_17"]   # заготовка «e^{iπ}+1=0» для лекции 17 ČVUT
 LECTURES_UNUSED = {"CVUT": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_CVUT",
                      "14_Goniometricke_funkce/Lekce_14_Goniometricke_funkce_CVUT"],
             "VSE": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_VSE",
