@@ -946,13 +946,17 @@ mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin
   .pc-col { --amp: 46px }
   .pc-ban { padding: 12px 14px } .pc-ban b { font-size: 17px }
   .pc-st .pc-lab { display: none }
-  .pc-path { max-height: 72vh }
+  .pc-path { max-height: 72vh; overscroll-behavior: auto } /* на телефоне лента почти во всю ширину: дойдя до конца, жест прокручивает страницу */
   .pc-side .pc-ms-card { display: none }
 }
 /* VŠE: мягкие формы */
 .line-vse .pc-ban, .line-vse .pc-card, .line-vse .pc-pop { border-radius: 18px }
 .line-vse .pc-tocur { border-radius: 999px }
 .line-vse .pc-ch .bar { border-radius: 3px }
+/* VŠE: мелкий текст оранжевым и зелёным не проходил контраст 4.5:1 — темнее в светлой теме, светлее в тёмной */
+.line-vse .pc-cur .pc-lab small, .line-vse .pc-here .k, .line-vse .pc-ch.cur .r, .line-vse .pc-ch.cur .n { color: color-mix(in srgb, var(--accent) 70%, var(--fg)) }
+.line-vse .pc-ban.done .c { color: color-mix(in srgb, var(--ok) 72%, var(--fg)) }
+.line-vse .pc-ban.cur .k, .line-vse .pc-ban.cur .c { opacity: 1 }
 /* ČVUT: прибор — квадратные узлы, моно-цифры, жёлтое «вы здесь» */
 .line-cvut .pc-node { border-radius: 10px; font-family: var(--f-mono); font-weight: 600 }
 .line-cvut .pc-done .pc-node { background: var(--accent); color: #05080C; box-shadow: 0 6px 0 #1F7F84 }
@@ -1135,10 +1139,29 @@ function typeset(root) {
       } else katex.render(tex, s, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
     } catch (e) { s.textContent = tex; }
   });
-  fixOverlines(root);
+  fixOverlines(root); fixFuncSpace(root);
   kbScroll(root); requestAnimationFrame(() => kbScroll(root)); // again after layout settles
 }
 // \overline в MathML (<mover> с U+203E) Chromium не растягивает — черта сопряжения почти не видна; рисуем её рамкой сверху
+// \sin x, \log_2 x, \operatorname{Re} z: в MathML имя функции и аргумент идут без отступа — Chromium пишет «sinx», «Rez»,
+// «2sinx». Ставим тонкие пробелы, как TeX: после имени (кроме скобки: \sin(x)) и перед ним после числа или буквы (2\sin x).
+function fixFuncSpace(root) {
+  const MML = "http://www.w3.org/1998/Math/MathML", SCR = /^(msub|msup|msubsup|munder|munderover)$/;
+  const gap = () => { const g = document.createElementNS(MML, "mspace"); g.setAttribute("width", "0.1667em"); return g; };
+  const blank = (x) => x.localName === "mspace" || (x.localName === "mtext" && !x.textContent.trim()); // \, \quad, «\ »
+  const opens = (x) => x && ((x.localName === "mo" && /^[(\[{|\u27e8\u2016\u2223]$/.test(x.textContent.trim())) || ((x.localName === "mrow" || SCR.test(x.localName)) && opens(x.firstElementChild)));
+  root.querySelectorAll("mo").forEach((mo) => {
+    if (mo.textContent !== "\u2061") return;
+    let op = mo.previousElementSibling; // <mi>sin</mi>
+    const box = mo.parentElement;       // \log_2, \sin^2: <msub><mrow><mi>log</mi><mo>⁡</mo></mrow>…</msub>
+    if (!mo.nextElementSibling && box && box.localName === "mrow" && box.parentElement && SCR.test(box.parentElement.localName) && box === box.parentElement.firstElementChild) op = box.parentElement;
+    if (!op) return;
+    const after = op === mo.previousElementSibling ? mo.nextElementSibling : op.nextElementSibling;
+    if (after && !blank(after) && !opens(after)) after.before(gap());
+    const before = op.previousElementSibling;
+    if (before && before.localName !== "mo" && !blank(before)) op.before(gap());
+  });
+}
 function fixOverlines(root) {
   root.querySelectorAll("mover").forEach((mv) => {
     const o = mv.lastElementChild;
@@ -2454,7 +2477,7 @@ function renderList() {
   const fin = pcGate("Přijímačky", "финиш курса", null, k++, " pc-fin"); fin.querySelector(".pc-node").innerHTML = FINISH_SVG; col.append(fin);
 
   // боковая панель: где вы, главы, ближайшая веха
-  const side = el("aside", "pc-side"); side.setAttribute("aria-label", "Где вы на пути");
+  const side = el("section", "pc-side"); side.setAttribute("aria-label", "Где вы на пути");
   const cur = pcChapterOf(latest.n);
   const here = el("div", "pc-card pc-here");
   here.append(el("span", "k", "Вы здесь" + (cur ? " · глава " + ROMAN[cur[0]] : "")), el("b", null, `${latest.n} · ${latest.name}`));

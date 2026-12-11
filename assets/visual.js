@@ -229,7 +229,7 @@
     });
     root.append(tabs);
     var stat = mk("p", "kx-stat");
-    stat.innerHTML = sess.n ? "Сейчас: верно <b>" + sess.ok + "</b> из " + sess.n : "Задачи бесконечные — решайте, сколько хочется" + (sess.row > 1 ? " · подряд <b>" + sess.row + "</b>" : "") + (sess.best > 2 ? " · рекорд <b>" + sess.best + "</b>" : "") + (sess.n ? "" : "");
+    stat.innerHTML = (sess.n ? "Сейчас: верно <b>" + sess.ok + "</b> из " + sess.n : "Задачи бесконечные — решайте, сколько хочется") + (sess.row > 1 ? " · подряд <b>" + sess.row + "</b>" : "") + (sess.best > 2 ? " · рекорд <b>" + sess.best + "</b>" : "");
     root.append(stat);
     ({ bod: drawBod, hod: drawHod, rov: drawRov })[task.mode](root);
     body.append(root); ts(root);
@@ -325,7 +325,7 @@
         L.append(sv("line", { x1: 0, y1: 0, x2: p[0], y2: 0, "class": "seg cos" }), sv("line", { x1: 0, y1: 0, x2: 0, y2: p[1], "class": "seg sin" }));
         point(L, task.k);
         var s = VALS[pick(VALS, value("sin", task.k))], c = VALS[pick(VALS, value("cos", task.k))];
-        var expl = ["Точка ", math(radTex(task.k), radTxt(task.k)), " имеет координаты ", math("\\left[" + c.tex + ";\\ " + s.tex + "\\right]", "[" + c.txt + "; " + s.txt + "]"), ": cos — координата x (синий отрезок), sin — координата y (красный). "];
+        var expl = ["Точка ", math(radTex(task.k), radTxt(task.k)), " имеет координаты ", math("\\left[" + c.tex + ";\\ " + s.tex + "\\right]", "[" + c.txt + "; " + s.txt + "]"), ": cos — координата x (отрезок на оси x), sin — координата y (отрезок на оси y). "];
         if (fn === "tg") expl.push(value("tg", task.k) === null ? "tg = sin / cos, а cos здесь 0 — на ноль делить нельзя, tg не определён." : "", value("tg", task.k) === null ? "" : math("\\operatorname{tg} = \\frac{\\sin}{\\cos} = " + list[right].tex, "tg = sin/cos = " + list[right].txt), value("tg", task.k) === null ? "" : ".");
         var r = result(ok, expl), leg = mk("div", "kx-leg");
         leg.innerHTML = '<span><i style="background:var(--accent)"></i>cos (x)</span><span><i style="background:var(--bad)"></i>sin (y)</span>';
@@ -388,10 +388,12 @@
       var expl = [];
       expl.push(fn === "sin" ? "sin — это координата y точки: проводим прямую " : "cos — это координата x точки: проводим прямую ", math((fn === "sin" ? "y = " : "x = ") + c.tex, (fn === "sin" ? "y = " : "x = ") + c.txt),
         task.sol.length === 1 ? " — она касается окружности в одной точке. " : " — она пересекает окружность в двух точках. ");
-      var gen = task.sol.map(function (k) { return radTex(k) + " + 2k\\pi"; }).join(",\\quad x = ");
-      var genT = task.sol.map(function (k) { return radTxt(k) + " + 2kπ"; }).join(", x = ");
+      // x = a + 2kπ; при a = 0 — просто 2kπ (не «0 + 2kπ»)
+      var per = function (k, tex, txt) { return k === 0 ? [tex, txt] : [radTex(k) + " + " + tex, radTxt(k) + " + " + txt]; };
+      var gen = task.sol.map(function (k) { return per(k, "2k\\pi", "2kπ")[0]; }).join(",\\quad x = ");
+      var genT = task.sol.map(function (k) { return per(k, "2k\\pi", "2kπ")[1]; }).join(", x = ");
       // sin x = 0 и cos x = 0: две точки напротив друг друга — короче записать через kπ
-      if (task.sol.length === 2 && task.sol[1] - task.sol[0] === 12) { gen = radTex(task.sol[0]) + " + k\\pi"; genT = radTxt(task.sol[0]) + " + kπ"; }
+      if (task.sol.length === 2 && task.sol[1] - task.sol[0] === 12) { var h = per(task.sol[0], "k\\pi", "kπ"); gen = h[0]; genT = h[1]; }
       expl.push("Все решения: ", math("x = " + gen + ",\\ k \\in \\mathbb{Z}", "x = " + genT + ", k ∈ Z"), ".");
       if (!ok) {
         var miss = task.sol.filter(function (k) { return !sel[k]; }).length, extra = picked.filter(function (k) { return task.sol.indexOf(k) < 0; }).length;
