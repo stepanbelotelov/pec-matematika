@@ -17,6 +17,14 @@
     feedback: "https://github.com/stepanbelotelov/pec-matematika/issues/new?title={title}&body={text}"
   };
 
+  // тренажёр «Единичная окружность» — assets/visual.js (рядом с этим файлом)
+  (function () {
+    var me = document.currentScript && document.currentScript.src;
+    if (!me) return;
+    var v = document.createElement("script"); v.defer = true; v.src = me.replace(/extras\.js(\?.*)?$/, "visual.js");
+    document.head.appendChild(v);
+  })();
+
   var LINE = /\/cvut\//.test(location.pathname) ? "ČVUT" : /\/vse\//.test(location.pathname) ? "VŠE" : "";
   var $ = function (id) { return document.getElementById(id); };
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; };
