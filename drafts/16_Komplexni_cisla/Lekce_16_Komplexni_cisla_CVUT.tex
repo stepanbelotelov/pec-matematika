@@ -440,50 +440,6 @@ $\sqrt{-4}=2i$; \ $\sqrt a\sqrt b=\sqrt{ab}$ jen pro $a,b\ge0$
 \end{tabularx}
 \end{tabbox}
 
-\begin{ucitel}[PRO UČITELE: VÝHLED $e^{i\pi}+1=0$ (5 MINUT NA KONCI)]
-\small Не материал к экзамену, а мост к лекции 17. Если время кончилось — пусть прочитают дома и ответят на вопросы (ключ в конце). Таблицу $w_n$ удобно пересчитать вместе с классом на калькуляторе в режиме комплексных чисел. Главное, что нужно унести: умножение на комплексное число поворачивает точку — это и есть тема 17.
-\end{ucitel}
-
-\needspace{22\baselineskip}
-\begin{tabbox}[pecpurple]{★ VÝHLED: NEJKRÁSNĚJŠÍ ROVNICE MATEMATIKY}
-\begin{minipage}[t]{0.54\linewidth}
-{\centering\LARGE $e^{i\pi}+1=0$\par}\smallskip
-\textbf{Тождество Эйлера} (1748). В одной строке пять главных чисел математики — $0$, $1$, $e$, $i$, $\pi$ — и три действия: сложение, умножение, степень.
-
-Но что значит «$e$ в степени $i\pi$»? Число $e\approx2{,}718$ рождается из сложных процентов: $\left(1+\frac1n\right)^n\to e$, и вообще $\left(1+\frac xn\right)^n\to e^x$ при $n\to\infty$. Подставим $x=i\pi$ и будем считать только по правилам этой лекции (\Kv2):
-\[ w_n=\Bigl(1+\frac{i\pi}n\Bigr)^n. \]
-Значения $w_n$ — в таблице справа: они сходятся к $-1$. Значит, $e^{i\pi}=-1$.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.43\linewidth}\vspace{4pt}
-\begin{tikzpicture}[scale=1.55,font=\scriptsize]
-\draw[pecgrey!70,->] (-2.55,0) -- (1.45,0) node[below] {Re};
-\draw[pecgrey!70,->] (0,-0.25) -- (0,2.15) node[left] {Im};
-\draw[pecgrey,dashed] (1,0) arc (0:180:1);
-\draw[pecamber,thick] (1.000,0.000) -- (1.000,0.785) -- (0.383,1.571) -- (-0.851,1.872) -- (-2.321,1.204);
-\foreach \p in {(1.000,0.785),(0.383,1.571),(-0.851,1.872),(-2.321,1.204)} \fill[pecamber] \p circle (1.3pt);
-\draw[pecblue,thick] (1.000,0.000) -- (1.000,0.314) -- (0.901,0.628) -- (0.704,0.911) -- (0.418,1.133) -- (0.062,1.264) -- (-0.335,1.283) -- (-0.738,1.178) -- (-1.108,0.946) -- (-1.406,0.598) -- (-1.593,0.156);
-\draw[pecteal,very thick] (1.000,0.000) -- (1.000,0.079) -- (0.994,0.157) -- (0.981,0.235) -- (0.963,0.312) -- (0.939,0.388) -- (0.908,0.462) -- (0.872,0.533) -- (0.830,0.601) -- (0.783,0.667) -- (0.730,0.728) -- (0.673,0.785) -- (0.611,0.838) -- (0.546,0.886) -- (0.476,0.929) -- (0.403,0.967) -- (0.327,0.998) -- (0.249,1.024) -- (0.168,1.043) -- (0.086,1.057) -- (0.003,1.063) -- (-0.080,1.064) -- (-0.164,1.057) -- (-0.247,1.045) -- (-0.329,1.025) -- (-0.409,0.999) -- (-0.488,0.967) -- (-0.564,0.929) -- (-0.637,0.885) -- (-0.706,0.835) -- (-0.772,0.779) -- (-0.833,0.719) -- (-0.889,0.653) -- (-0.941,0.583) -- (-0.986,0.509) -- (-1.026,0.432) -- (-1.060,0.351) -- (-1.088,0.268) -- (-1.109,0.183) -- (-1.123,0.096) -- (-1.131,0.007);
-\fill (1,0) circle (1.5pt) node[below] {$1$};
-\fill[pecred] (-1,0) circle (1.8pt) node[below] {$-1$};
-\node[pecamber,above] at (-2.321,1.204) {$w_4$};
-\node[pecblue,above left] at (-1.593,0.156) {$w_{10}$};
-\end{tikzpicture}\par
-{\footnotesize Точки $1$, $1+\frac{i\pi}n$, $\bigl(1+\frac{i\pi}n\bigr)^2$, …, $w_n$ для {\color{pecamber}\textbf{$n=4$}}, {\color{pecblue}\textbf{$n=10$}}, {\color{pecteal}\textbf{$n=40$}}; пунктир — окружность радиуса 1.}
-\par\smallskip
-{\footnotesize\renewcommand\arraystretch{1.05}%
-\begin{tabular}{@{}r@{\ }l@{\quad}r@{\ }l@{}}
-$n=1$: & $1+3{,}14i$ & $n=10$: & $-1{,}59+0{,}16i$\\
-$n=2$: & $-1{,}47+3{,}14i$ & $n=100$: & $-1{,}051+0{,}001i$\\
-$n=4$: & $-2{,}32+1{,}20i$ & $n=1000$: & $-1{,}005+0{,}000\,01i$\\
-\end{tabular}}
-\end{minipage}
-
-\smallskip
-\textbf{Почему $-1$?} По \Kv8 $|w_n|=\bigl|1+\frac{i\pi}n\bigr|^n=\bigl(1+\frac{\pi^2}{n^2}\bigr)^{n/2}\to1$: точки прижимаются к окружности радиуса 1. А каждое умножение на $1+\frac{i\pi}n$ поворачивает точку на маленький угол $\operatorname{arctg}\frac\pi n\approx\frac\pi n$; $n$ таких поворотов — пол-оборота, от $1$ к $-1$. Почему умножение — это поворот и откуда \textbf{формула Эйлера} $e^{i\varphi}=\cos\varphi+i\sin\varphi$, разберём в лекции 17.
-
-\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) Посчитайте $w_2$ вручную по \Kv2. 2) Чему по \Kv8 равен $|w_2|$? 3) $n$ умножений на $1+\frac{i\pi}n$ дают пол-оборота. Сколько оборотов дадут $n$ умножений на $1+\frac{2\pi i}n$? Чему тогда равно $e^{2\pi i}$? А $e^{i\pi/2}$?
-\end{tabbox}
-
 {\small\textit{Domácí úkol k tématu 16 dostanete na samostatném listu. Příště: téma 17 „Goniometrický tvar komplexního čísla. Moivreova věta“.}\par}
 
 \section{Slovníček}
@@ -498,7 +454,6 @@ reálná část & вещественная часть & Gaussova rovina & ком
 imaginární část & мнимая часть & ryze imaginární číslo & чисто мнимое число \\
 algebraický tvar & алгебраическая форма & rozšířit zlomek & домножить дробь \\
 v oboru komplexních čísel & на множестве комплексных чисел & kořeny komplexně sdružené & сопряжённые корни \\
-Eulerova identita & тождество Эйлера & Eulerovo číslo e & число e ($\approx2{,}718$) \\
 \bottomrule
 \end{tabularx}}
 
@@ -514,7 +469,6 @@ Teď ty 3–4 & 3) a) $-i$; b) $\frac12+\frac32i$; c) $\frac35+\frac45i$. \ 4) a
 Mat. pauza & 1) $|Z|=\sqrt{9+16}=5\,\Omega$, $I=\frac{230}5=46$\,A. 2) Ток и напряжение на катушке сдвинуты по фазе: «сопротивления» складываются как векторы (\Kv1), а не как числа. 3) $3$–$4$–$5$.\\
 Teď ty 5–6 & 5) a) $\pm3i$; b) $1\pm i$; c) $z^2-4z+5=0$ (\Kv{10}). \ 6) a) $3+2i$; b) $\pm2i$; c) $a^2-b^2=0$, $2ab=2$: $z=\pm(1+i)$.\\
 Najdi chybu & Petr: забыл $2\cdot2\cdot3i$: $-5+12i$ (\Kv2). Jana: $\frac1{a+b}\ne\frac1a+\frac1b$; по \Kv5 $\frac{1-i}2$. Marek: \Kv7 — $\sqrt{9+16}=5$. Lukáš: $\sqrt a\sqrt b=\sqrt{ab}$ не для отрицательных: $2i\cdot3i=6i^2=-6$.\\
-Výhled & 1) $w_2=1+i\pi+\frac{(i\pi)^2}4=1-\frac{\pi^2}4+i\pi\approx-1{,}47+3{,}14i$. 2) $|w_2|=\bigl|1+\frac{i\pi}2\bigr|^2=1+\frac{\pi^2}4\approx3{,}47$ (\Kv8). 3) Целый оборот: $e^{2\pi i}=1$; четверть оборота: $e^{i\pi/2}=i$.\\
 \bottomrule
 \end{tabularx}}
 
