@@ -16,124 +16,259 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1116">
 <script defer src="assets/extras.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@700&display=swap">
 <style>
+/* Главная — «порог» между двумя линиями: слева мир VŠE, справа мир ČVUT, сверху и снизу нейтральная полоса PEC. */
 :root {
-  --bg: #1F2933; --fg: #FFFFFF; --muted: #AEB7C2; --line: #3A4552; --accent: #8DB8EC;
-  --f-display: "Space Grotesk", "Inter", system-ui, sans-serif; --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* нейтральная рамка */
+  --n-bg: #0E1116; --n-fg: #F4F6F8; --n-muted: #A3ADB8; --n-line: #262D36;
+  /* VŠE — как на странице линии */
+  --v-bg: #FBFAF8; --v-fg: #0F0F12; --v-text: #3B3B44; --v-muted: #6B6B75; --v-line: #E6E3DE;
+  --v-accent: #FF5A1F; --v-accent-2: #FF2E63; --v-sun: #FFB21E; --v-btn: #D2451A;
+  /* ČVUT — как на странице линии */
+  --c-bg: #070B10; --c-fg: #DCE7F2; --c-text: #9FB2C4; --c-muted: #7E93A8; --c-line: #1D2B38; --c-line-hi: #2B3F52;
+  --c-accent: #5CE1E6; --c-grid: rgba(92,225,230,.05);
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-brand: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --f-vse: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --f-cvut: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --top: 64px;
   color-scheme: dark;
 }
 * { box-sizing: border-box }
-html, body { min-height: 100% }
-body {
-  margin: 0; font-family: var(--f-body); color: var(--fg); background: var(--bg);
-  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 24px 24px;
-  display: grid; place-items: center; min-height: 100vh;
-  padding: max(32px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-}
-main { width: 100%; max-width: 860px; display: grid; gap: 28px }
-.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
-h1 { font-family: var(--f-display); font-size: clamp(36px, 9vw, 58px); line-height: 1; margin: 8px 0 12px; letter-spacing: -.015em }
-h1 span { color: var(--accent); font-weight: 500 }
-p { color: var(--muted); margin: 0; max-width: 52ch; line-height: 1.55 }
-a:focus-visible { outline: 3px solid #E0C15A; outline-offset: 3px }
+html { background: var(--n-bg) }
+body { margin: 0; font-family: var(--f-body); color: var(--n-fg); background: var(--n-bg); -webkit-font-smoothing: antialiased }
+a { color: inherit }
+a:focus-visible { outline: 3px solid #E0C15A; outline-offset: -6px }
 
-.cont { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; background: var(--accent); color: #0F1720; border-radius: 12px; padding: 14px 20px; min-height: 52px; font-weight: 600 }
-.cont small { display: block; font-weight: 500; font-size: 13px; opacity: .8; margin-top: 2px }
+/* ---- верхняя полоса ---- */
+.top { min-height: var(--top); display: flex; align-items: center; gap: 16px; padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); border-bottom: 1px solid var(--n-line) }
+.brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; min-width: 0 }
+.brand b { font: 700 19px/1 var(--f-brand); letter-spacing: -.01em; white-space: nowrap }
+.brand { align-items: center }
+.brand .mk { position: relative; width: 26px; height: 22px; flex: none }
+.brand .mk::before, .brand .mk::after { content: ""; position: absolute; top: 2px; width: 18px; height: 18px }
+.brand .mk::before { left: 0; border-radius: 50%; background: linear-gradient(135deg, var(--v-sun), var(--v-accent) 55%, var(--v-accent-2)) }
+.brand .mk::after { left: 9px; border: 2px solid var(--c-accent); background: rgba(7,11,16,.35) }
+.brand span { font-size: 13px; color: var(--n-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cont { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 8px 6px 18px; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 999px; background: var(--n-fg); color: var(--n-bg) }
 .cont[hidden] { display: none }
+.cont small { font-weight: 500; opacity: .7 }
+.cont .ar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--n-bg); color: var(--n-fg) }
+.cont.is-vse { background: var(--v-btn); color: #fff } .cont.is-vse .ar { background: #fff; color: var(--v-btn) }
+.cont.is-cvut { background: transparent; color: var(--c-accent); border: 1px solid var(--c-accent); border-radius: 0; font-family: var(--f-mono); letter-spacing: .04em } .cont.is-cvut .ar { border-radius: 0; background: var(--c-accent); color: var(--c-bg) }
 
-.lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px }
-.line { display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-height: 250px; padding: 24px; position: relative }
-.line .name { line-height: 1 }
-.line .for { font-size: 14px; line-height: 1.45 }
-.line .prog { margin-top: auto; display: grid; gap: 8px }
-.line .bar { height: 6px; overflow: hidden }
-.line .bar i { display: block; height: 100%; width: 0 }
-.line .meta { font-size: 13px }
-.line .go { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 600 }
+/* ---- два мира ---- */
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--top)); min-height: calc(100svh - var(--top)); position: relative }
+.half { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 56px clamp(24px, 5vw, 72px) 56px; text-decoration: none; isolation: isolate }
+.half > * { position: relative; z-index: 1 }
+.kick { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+.name { line-height: .86; margin: 0; padding-top: .17em }
+.for { font-size: 17px; line-height: 1.45; max-width: 34ch; margin: 0 }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none }
+.facts li { font-size: 13px; font-weight: 500; padding: 6px 12px }
+.live { display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 22px }
+.live[hidden] { display: none }
+.live .dot { width: 8px; height: 8px; border-radius: 50%; flex: none }
+.live .new { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px }
+.prog { display: grid; gap: 8px; max-width: 420px }
+.prog[hidden] { display: none }
+.prog .bar { height: 6px; overflow: hidden }
+.prog .bar i { display: block; height: 100%; width: 0 }
+.prog span { font-size: 13px }
+.go { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; font-size: 16px; font-weight: 600 }
+.mine { position: absolute; top: 24px; left: clamp(24px, 5vw, 72px); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px }
+.mine[hidden] { display: none }
 
-/* VŠE: светлая карточка, Bricolage, оранжевый */
-.vse { background: #FBFAF8; color: #0F0F12; border-radius: 20px }
-.vse .name { font: 800 40px/1 "Bricolage Grotesque", var(--f-body); letter-spacing: -.04em }
-.vse .for { color: #3B3B44 }
-.vse .bar { background: #ECEAE6; border-radius: 3px }
-.vse .bar i { background: #D2451A; border-radius: 3px }
-.vse .meta { color: #6B6B75 }
-.vse .go { background: #D2451A; color: #FFFFFF; border-radius: 999px }
-.vse:hover { box-shadow: 0 18px 40px -18px rgba(0,0,0,.6) }
+/* VŠE */
+.vse { background: var(--v-bg); color: var(--v-text) }
+.vse .blob { position: absolute; z-index: 0; top: -22%; right: -30%; width: 760px; height: 760px; border-radius: 50%; filter: blur(70px); opacity: .55;
+  background: radial-gradient(circle at 30% 30%, var(--v-sun), transparent 55%), radial-gradient(circle at 70% 60%, var(--v-accent-2), transparent 55%), radial-gradient(circle at 50% 50%, var(--v-accent), transparent 65%) }
+.vse .kick { color: var(--v-btn) }
+.vse .name { font: 800 clamp(96px, 15vw, 220px)/.86 var(--f-vse); letter-spacing: -.05em; color: var(--v-fg) }
+.vse .name em { font-style: normal; background: linear-gradient(90deg, var(--v-accent), var(--v-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent }
+.vse .for { color: var(--v-fg) }
+.vse .facts li { background: #fff; border: 1px solid var(--v-line); border-radius: 999px; color: var(--v-text) }
+.vse .live { color: var(--v-text) } .vse .live .dot { background: var(--v-accent) } .vse .live .new { background: #FFF0E9; color: #B23A12; border-radius: 999px }
+.vse .prog .bar { background: var(--v-line); border-radius: 3px } .vse .prog .bar i { background: linear-gradient(90deg, var(--v-accent), var(--v-accent-2)); border-radius: 3px } .vse .prog span { color: var(--v-muted) }
+.vse .go { background: var(--v-btn); color: #fff; border-radius: 999px; box-shadow: 0 14px 30px -14px rgba(210,69,26,.7) }
+.vse .mine { background: var(--v-fg); color: #fff; border-radius: 999px }
 
-/* ČVUT: тёмная HUD-карточка, Plex, циан */
-.cvut { background: #070B10; color: #DCE7F2; border: 1px solid #2B3F52 }
-.cvut::before, .cvut::after { content: ""; position: absolute; width: 14px; height: 14px; border: solid #5CE1E6; pointer-events: none }
-.cvut::before { top: -1px; left: -1px; border-width: 2px 0 0 2px }
-.cvut::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0 }
-.cvut .name { font: 700 40px/1 "IBM Plex Sans Condensed", var(--f-body); color: #5CE1E6; text-transform: uppercase }
-.cvut .for { color: #9FB2C4 }
-.cvut .bar { background: #1D2B38 }
-.cvut .bar i { background: #5CE1E6 }
-.cvut .meta { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #9FB2C4; font-size: 12px }
-.cvut .go { border: 1px solid #5CE1E6; color: #5CE1E6; font: 600 13px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase }
-.cvut:hover { border-color: #5CE1E6 }
+/* ČVUT */
+.cvut { background-color: var(--c-bg); color: var(--c-text);
+  background-image: linear-gradient(var(--c-grid) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid) 1px, transparent 1px); background-size: 28px 28px }
+.cvut::before, .cvut::after { content: ""; position: absolute; z-index: 1; width: 22px; height: 22px; border: solid var(--c-accent); pointer-events: none }
+.cvut::before { top: 20px; left: 20px; border-width: 2px 0 0 2px }
+.cvut::after { bottom: 20px; right: 20px; border-width: 0 2px 2px 0 }
+.cvut .sig { position: absolute; z-index: 0; left: 0; right: 0; top: 9%; height: 22%; pointer-events: none; opacity: .75 }
+.cvut .sig svg { width: 100%; height: 100%; display: block; overflow: visible }
+.cvut .sig .ax { stroke: var(--c-line-hi); stroke-width: 1 }
+.cvut .sig .w { fill: none; stroke: var(--c-accent); stroke-width: 2; opacity: .9; filter: drop-shadow(0 0 6px rgba(92,225,230,.55)) }
+.cvut .sig .w2 { fill: none; stroke: var(--c-accent); stroke-width: 1; opacity: .25; stroke-dasharray: 4 6 }
+.cvut .sig .lbl { font: 500 11px var(--f-mono); fill: var(--c-muted); letter-spacing: .08em }
+.cvut .kick { font-family: var(--f-mono); font-weight: 500; color: var(--c-accent) }
+.cvut .name { font: 700 clamp(96px, 15vw, 220px)/.86 var(--f-cvut); text-transform: uppercase; color: var(--c-accent); letter-spacing: -.01em; text-shadow: 0 0 34px rgba(92,225,230,.28) }
+.cvut .for { color: var(--c-fg) }
+.cvut .facts li { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--c-line-hi); color: var(--c-text); background: rgba(7,11,16,.6) }
+.cvut .live { color: var(--c-text); font-family: var(--f-mono); font-size: 13px } .cvut .live .dot { background: var(--c-accent); box-shadow: 0 0 8px var(--c-accent) } .cvut .live .new { border: 1px solid var(--c-accent); color: var(--c-accent) }
+.cvut .prog .bar { background: var(--c-line) } .cvut .prog .bar i { background: var(--c-accent) } .cvut .prog span { color: var(--c-muted); font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase }
+.cvut .go { border: 1px solid var(--c-accent); color: var(--c-accent); font: 600 14px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; background: rgba(7,11,16,.7) }
+.cvut .mine { left: auto; right: clamp(24px, 5vw, 72px); border: 1px solid var(--c-accent); color: var(--c-accent); font-family: var(--f-mono) }
+.cvut:hover .go, .cvut:focus-visible .go { background: var(--c-accent); color: var(--c-bg) }
 
-footer { font-size: 13px; color: var(--muted); line-height: 1.5 }
-@media (prefers-reduced-motion: no-preference) { .line, .cvut { transition: box-shadow .2s, border-color .2s } .bar i { transition: width .8s cubic-bezier(.2,.8,.2,1) } }
+/* шов «или» */
+.or { position: absolute; z-index: 3; left: var(--seam, 50%); top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--n-bg); color: var(--n-fg); font: 600 13px/1 var(--f-brand); letter-spacing: .04em; border: 1px solid var(--n-line); pointer-events: none }
+
+/* ---- какую выбрать ---- */
+.pick { padding: 72px max(24px, env(safe-area-inset-right)) 56px max(24px, env(safe-area-inset-left)); max-width: 1120px; margin: 0 auto }
+.pick h2 { font: 700 clamp(28px, 4vw, 40px)/1.1 var(--f-brand); letter-spacing: -.02em; margin: 0 0 8px }
+.pick > p { color: var(--n-muted); margin: 0 0 28px; max-width: 60ch; line-height: 1.55 }
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px }
+.cmp th, .cmp td { text-align: left; padding: 16px 16px 16px 0; border-top: 1px solid var(--n-line); vertical-align: top; line-height: 1.45 }
+.cmp thead th { border-top: 0; padding-top: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase }
+.cmp thead .tv { color: #FF8A5B } .cmp thead .tc { color: var(--c-accent); font-family: var(--f-mono) }
+.cmp tbody th { color: var(--n-muted); font-weight: 500; width: 24% }
+footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); color: var(--n-muted); font-size: 13px; line-height: 1.55; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between }
+
+@media (prefers-reduced-motion: no-preference) {
+  .split { transition: grid-template-columns .5s cubic-bezier(.2,.8,.2,1) }
+  .split:has(.vse:hover), .split:has(.vse:focus-visible) { grid-template-columns: 1.22fr 1fr; --seam: 55% }
+  .split:has(.cvut:hover), .split:has(.cvut:focus-visible) { grid-template-columns: 1fr 1.22fr; --seam: 45% }
+  .or { transition: left .5s cubic-bezier(.2,.8,.2,1) }
+  .go .ar { transition: transform .25s } .half:hover .go .ar { transform: translateX(4px) }
+  .cvut .sig .w { animation: drift 9s linear infinite } .cvut .sig .w2 { animation: drift 14s linear infinite reverse }
+  .vse .blob { animation: float 16s ease-in-out infinite alternate }
+  .prog .bar i { transition: width .9s cubic-bezier(.2,.8,.2,1) }
+}
+@keyframes drift { to { transform: translateX(-200px) } }
+@keyframes float { to { transform: translate(-60px, 40px) scale(1.08) } }
+
+@media (max-width: 760px) {
+  :root { --top: 56px }
+  .top { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px }
+  .brand > span:not(.mk) { display: none }
+  .cont { order: 3; width: 100%; justify-content: space-between; margin: 2px 0 0 }
+  .split { grid-template-columns: 1fr; min-height: 0 }
+  .half { min-height: 68svh; padding: 88px 20px 36px; gap: 18px }
+  .cvut { padding-top: 150px }
+  .cvut .sig { top: 46px; height: 84px }
+  .cont > span:first-child { display: grid; gap: 2px }
+  .cont small { font-size: 12px }
+  .or { display: none }
+  .vse .blob { width: 520px; height: 520px; right: -60%; top: -20% }
+  .cmp thead { display: none }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto !important }
+  .cmp tr { border-top: 1px solid var(--n-line); padding: 14px 0 }
+  .cmp th, .cmp td { border: 0; padding: 2px 0 }
+  .cmp td::before { content: attr(data-l) " — "; font-weight: 600 }
+  .cmp td.v::before { color: #FF8A5B } .cmp td.c::before { color: var(--c-accent) }
+}
 </style>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="./"><span class="mk" aria-hidden="true"></span><b>Matematika PEC</b><span>PEC Praha · подготовка к přijímačky</span></a>
+  <a class="cont" id="cont" href="#" hidden><span><span id="cont-t">Продолжить</span> <small id="cont-s"></small></span><span class="ar" aria-hidden="true">→</span></a>
+</header>
+
 <main>
-  <header>
-    <div class="eyebrow">PEC Praha · подготовительный курс</div>
-    <h1>Matematika <span>PEC</span></h1>
-    <p>Лекции, домашние задания, формулы и самопроверка. Куда вы поступаете?</p>
-  </header>
-
-  <a class="cont" id="cont" href="#" hidden><span><span id="cont-t">Продолжить</span><small id="cont-s"></small></span><span aria-hidden="true">→</span></a>
-
-  <div class="lines">
-    <a class="line vse" href="vse/" data-line="VŠE">
-      <span class="name">VŠE</span>
-      <span class="for">Přijímačky VŠE и SCIO OSP</span>
-      <span class="prog">
-        <span class="bar" hidden><i></i></span>
-        <span class="meta">Занятия по 90 минут</span>
-      </span>
-      <span class="go">Открыть VŠE</span>
+  <div class="split">
+    <a class="half vse" href="vse/" data-line="VŠE" aria-describedby="live-vse">
+      <span class="blob" aria-hidden="true"></span>
+      <span class="mine" hidden>Ваша линия</span>
+      <span class="kick">Linie VŠE · экономика</span>
+      <h2 class="name"><em>VŠE</em></h2>
+      <p class="for">Přijímačky VŠE и SCIO OSP. Лекции, домашние задания с тестом и банк реальных задач.</p>
+      <ul class="facts"><li>35 тем</li><li>Занятия по 90 минут</li><li>Срезы и пробный экзамен</li><li>Словарик CZ–RU</li></ul>
+      <span class="prog" hidden><span class="bar"><i></i></span><span></span></span>
+      <span class="live" id="live-vse" hidden></span>
+      <span class="go">Открыть VŠE <span class="ar" aria-hidden="true">→</span></span>
     </a>
-    <a class="line cvut" href="cvut/" data-line="ČVUT">
-      <span class="name">ČVUT</span>
-      <span class="for">Přijímačky ČVUT: FIT, FEL, FBMI, FJFI</span>
-      <span class="prog">
-        <span class="bar" hidden><i></i></span>
-        <span class="meta">Занятия по 135 минут</span>
-      </span>
-      <span class="go">Открыть ČVUT</span>
+    <a class="half cvut" href="cvut/" data-line="ČVUT" aria-describedby="live-cvut">
+      <span class="sig" aria-hidden="true"><svg viewBox="0 0 600 200" preserveAspectRatio="none"><line class="ax" x1="0" y1="100" x2="600" y2="100"/><path class="w2"/><path class="w"/><text class="lbl" x="16" y="22">y = sin x</text><text class="lbl" x="584" y="190" text-anchor="end">x</text></svg></span>
+      <span class="mine" hidden>Ваша линия</span>
+      <span class="kick">Linie ČVUT · техника</span>
+      <h2 class="name">ČVUT</h2>
+      <p class="for">Přijímačky ČVUT: FIT, FEL, FBMI, FJFI. Лекции, домашние задания с тестом и банк реальных задач.</p>
+      <ul class="facts"><li>35 тем</li><li>Занятия по 135 минут</li><li>Срезы и пробный экзамен</li><li>Словарик CZ–RU</li></ul>
+      <span class="prog" hidden><span class="bar"><i></i></span><span></span></span>
+      <span class="live" id="live-cvut" hidden></span>
+      <span class="go">Открыть ČVUT <span class="ar" aria-hidden="true">→</span></span>
     </a>
+    <span class="or" aria-hidden="true">или</span>
   </div>
-  <footer>Сайт запоминает вашу линию в этом браузере — в следующий раз здесь появится кнопка «Продолжить». Новые темы появляются на странице линии сами.</footer>
+
+  <section class="pick" aria-labelledby="pick-h">
+    <h2 id="pick-h">Какую линию выбрать?</h2>
+    <p>Линии отличаются экзаменом, к которому готовят. Материалы обеих — лекции, ДЗ с тестом, формулы и банк задач — открыты всем.</p>
+    <table class="cmp">
+      <thead><tr><th></th><th class="tv">VŠE</th><th class="tc">ČVUT</th></tr></thead>
+      <tbody>
+        <tr><th>Куда поступаете</th><td class="v" data-l="VŠE">Vysoká škola ekonomická</td><td class="c" data-l="ČVUT">Fakulty FIT, FEL, FBMI, FJFI</td></tr>
+        <tr><th>Экзамен</th><td class="v" data-l="VŠE">Přijímačky VŠE и SCIO OSP</td><td class="c" data-l="ČVUT">Přijímačky ČVUT по математике</td></tr>
+        <tr><th>Занятие</th><td class="v" data-l="VŠE">90 минут</td><td class="c" data-l="ČVUT">135 минут</td></tr>
+      </tbody>
+    </table>
+  </section>
 </main>
+
+<footer>
+  <span>PEC Praha · подготовительный курс по математике</span>
+  <span>Сайт запоминает вашу линию в этом браузере — в следующий раз сверху появится «Продолжить».</span>
+</footer>
+
 <script>
 (function () {
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  var mins = { "VŠE": 90, "ČVUT": 135 };
-  document.querySelectorAll(".line").forEach(function (a) {
-    var n = parseInt(get("pec-line-" + a.dataset.line), 10);
-    if (!n) return;
-    var bar = a.querySelector(".bar"); bar.hidden = false;
-    a.querySelector(".meta").textContent = "Тема " + n + " из 35 · " + mins[a.dataset.line] + " мин";
-    requestAnimationFrame(function () { bar.firstElementChild.style.width = Math.round(100 * n / 35) + "%"; });
+  var KEY = { "VŠE": "vse", "ČVUT": "cvut" };
+
+  // прогресс по линиям
+  document.querySelectorAll(".half").forEach(function (a) {
+    var n = parseInt(get("pec-line-" + a.dataset.line), 10); if (!n) return;
+    var p = a.querySelector(".prog"); p.hidden = false;
+    p.lastElementChild.textContent = "Тема " + n + " из 35";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { p.querySelector("i").style.width = Math.round(100 * n / 35) + "%"; }); });
   });
+
+  // «Продолжить» и «Ваша линия»
   var last = null; try { last = JSON.parse(get("pec-last-line") || "null"); } catch (e) {}
   if (last && (last.href === "vse/" || last.href === "cvut/")) {
-    var c = document.getElementById("cont");
-    c.href = last.href; c.hidden = false;
-    document.getElementById("cont-t").textContent = "Продолжить: Linie " + last.line;
-    document.getElementById("cont-s").textContent = "Тема " + last.n + (last.name ? " · " + last.name : "");
+    var c = document.getElementById("cont"), k = last.href === "vse/" ? "vse" : "cvut";
+    c.href = last.href; c.hidden = false; c.classList.add("is-" + k);
+    document.getElementById("cont-t").textContent = "Продолжить: тема " + last.n;
+    document.getElementById("cont-s").textContent = last.name || ("Linie " + last.line);
+    document.querySelector(".half." + k + " .mine").hidden = false;
   }
+
+  // волна ČVUT
+  var d = "", d2 = "";
+  for (var x = 0; x <= 800; x += 4) { d += (x ? "L" : "M") + x + " " + (100 - 62 * Math.sin(x * Math.PI / 100)).toFixed(1) + " "; d2 += (x ? "L" : "M") + x + " " + (100 - 62 * Math.cos(x * Math.PI / 100)).toFixed(1) + " "; }
+  document.querySelector(".sig .w").setAttribute("d", d); document.querySelector(".sig .w2").setAttribute("d", d2);
+
+  // «живая строка»: последняя новость линии
+  var MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  if (window.fetch) fetch("assets/news.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).then(function (items) {
+    if (!Array.isArray(items)) return;
+    Object.keys(KEY).forEach(function (line) {
+      var ok = function (i) { return i && i.title && i.date; }, byDate = function (a, b) { return a.date < b.date ? 1 : -1; };
+      // сначала новость своей линии («Открыта тема 16»), иначе общая
+      var it = items.filter(function (i) { return ok(i) && i.line === line; }).sort(byDate)[0] || items.filter(function (i) { return ok(i) && i.line === "all"; }).sort(byDate)[0];
+      var box = document.getElementById("live-" + KEY[line]); if (!it || !box) return;
+      var dt = new Date(it.date + "T12:00:00"), fresh = (Date.now() - dt) / 864e5 < 3;
+      box.textContent = "";
+      var dot = document.createElement("span"); dot.className = "dot"; box.append(dot);
+      box.append(it.title + " · " + dt.getDate() + " " + MON[dt.getMonth()]);
+      if (fresh) { var b = document.createElement("span"); b.className = "new"; b.textContent = "новое"; box.append(b); }
+      box.hidden = false;
+    });
+  }).catch(function () {});
 })();
 </script>
 </body>
