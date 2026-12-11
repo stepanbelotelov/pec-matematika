@@ -170,6 +170,7 @@ footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-a
   .cmp td::before { content: attr(data-l) " — "; font-weight: 600 }
   .cmp td.v::before { color: #FF8A5B } .cmp td.c::before { color: var(--c-accent) }
 }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 </style>
 </head>
 <body>
@@ -179,6 +180,7 @@ footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-a
 </header>
 
 <main>
+  <h1 class="sr">Matematika PEC — подготовка к přijímačky VŠE и ČVUT</h1>
   <div class="split">
     <a class="half vse" href="vse/" data-line="VŠE" aria-describedby="live-vse">
       <span class="blob" aria-hidden="true"></span>
@@ -209,7 +211,7 @@ footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-a
     <h2 id="pick-h">Какую линию выбрать?</h2>
     <p>Линии отличаются экзаменом, к которому готовят. Материалы обеих — лекции, ДЗ с тестом, формулы и банк задач — открыты всем.</p>
     <table class="cmp">
-      <thead><tr><th></th><th class="tv">VŠE</th><th class="tc">ČVUT</th></tr></thead>
+      <thead><tr><th><span class="sr">Что сравниваем</span></th><th class="tv">VŠE</th><th class="tc">ČVUT</th></tr></thead>
       <tbody>
         <tr><th>Куда поступаете</th><td class="v" data-l="VŠE">Vysoká škola ekonomická</td><td class="c" data-l="ČVUT">Fakulty FIT, FEL, FBMI, FJFI</td></tr>
         <tr><th>Экзамен</th><td class="v" data-l="VŠE">Přijímačky VŠE и SCIO OSP</td><td class="c" data-l="ČVUT">Přijímačky ČVUT по математике</td></tr>
