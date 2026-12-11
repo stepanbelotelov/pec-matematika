@@ -487,6 +487,106 @@ mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin
 .pb-task .eopts.pb-short .pb-wide { grid-column: 1 / -1 }
 .line-cvut .pb-task .m.pb-f { border-radius: 0; border-color: var(--line-hi); background: rgba(92,225,230,.07) }
 .line-cvut .pb-task .pb-fgroup { border-radius: 0; border-color: var(--line-hi); background: rgba(92,225,230,.06) }
+
+/* ===== Путь курса: лента глав и станций (вместо списка тем) + боковая панель ===== */
+.pc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start }
+.pc-path { max-height: min(78vh, 860px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 4px 8px 28px; scrollbar-width: thin }
+/* мягкое затухание сверху и снизу: видно, что лента прокручивается */
+.pc-path { -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 40px), transparent) }
+.pc-path:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.pc-col { max-width: 540px; margin: 0 auto; --amp: 84px }
+.pc-ban { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin: 22px 0 8px; border: 1px solid var(--line); background: var(--paper); color: var(--fg); scroll-margin-top: 12px }
+.pc-col > .pc-ban:first-child { margin-top: 4px }
+.pc-ban > div { min-width: 0 }
+.pc-ban b { overflow-wrap: anywhere }
+.pc-ban .k { display: block; font: 700 11px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.pc-ban b { display: block; font: 800 20px/1.1 var(--f-display); margin-top: 5px }
+.pc-ban .c { font: 700 14px/1 var(--f-body); color: var(--muted); white-space: nowrap }
+.pc-ban.done .c { color: var(--ok) }
+.pc-ban.cur { background: var(--btn, var(--accent)); border-color: var(--btn, var(--accent)); color: var(--btn-fg, var(--paper)) }
+.pc-ban.cur .k, .pc-ban.cur .c { color: inherit; opacity: .9 }
+.pc-ban.lock { background: transparent; border-style: dashed }
+.pc-ban.lock b { color: var(--muted) }
+.pc-st { display: flex; align-items: center; gap: 14px; min-height: 86px; padding-left: calc(50% - 32px + var(--x, 0) * var(--amp)); scroll-margin: 40px }
+.pc-node { appearance: none; flex: none; position: relative; width: 64px; height: 64px; border-radius: 50%; border: 0; display: grid; place-items: center; font: 800 20px/1 var(--f-display); cursor: pointer; padding: 0 }
+.pc-node:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.pc-done .pc-node { background: var(--btn, var(--accent)); color: var(--btn-fg, var(--paper)); box-shadow: 0 6px 0 color-mix(in srgb, var(--btn, var(--accent)) 62%, #000) }
+.pc-cur .pc-node { width: 76px; height: 76px; margin-left: -6px; background: var(--accent); color: var(--paper); font-size: 24px; box-shadow: 0 7px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 0 0 8px color-mix(in srgb, var(--accent) 18%, transparent) }
+.pc-lock .pc-node { background: var(--line); color: var(--muted); box-shadow: 0 6px 0 color-mix(in srgb, var(--line) 75%, #000) }
+.pc-out .pc-node { background: transparent; border: 2px dotted var(--line); color: var(--muted); box-shadow: none }
+.pc-node:active { transform: translateY(4px); box-shadow: none }
+.pc-ok { position: absolute; right: -5px; top: -5px; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: var(--paper); font: 700 12px/22px var(--f-body); text-align: center; border: 2px solid var(--bg) }
+.pc-node.fresh::after { top: auto; bottom: -2px; right: -2px }
+.pc-lab { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 170px }
+.pc-lab b { font: 600 13px/1.3 var(--f-body); color: var(--fg) }
+.pc-lab small { font: 500 12px/1.3 var(--f-body); color: var(--muted) }
+.pc-lock .pc-lab b, .pc-out .pc-lab b { color: var(--muted); font-weight: 500 }
+.pc-cur .pc-lab b { font-weight: 700 }
+.pc-cur .pc-lab small { color: var(--accent); font-weight: 700 }
+.pc-gate .pc-node { width: 88px; height: 54px; border-radius: 14px; margin-left: -12px; background: var(--gold-bg); color: var(--gold); border: 2px solid var(--gold); box-shadow: 0 5px 0 color-mix(in srgb, var(--gold) 45%, #000) }
+.pc-gate .pc-node svg { width: 20px; height: 20px }
+.pc-gate.off .pc-node { opacity: .55; cursor: default }
+.pc-fin .pc-node { background: var(--fg); color: var(--bg); cursor: default; box-shadow: none }
+.pc-pop { max-width: 440px; margin: 2px auto 16px; padding: 16px; border: 1px solid var(--line); background: var(--paper); display: grid; gap: 10px }
+.pc-pop b { font: 800 19px/1.15 var(--f-display); color: var(--fg) }
+.pc-pop .m { font-size: 13px; color: var(--muted) }
+.pc-pop .pc-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start }
+.pc-side { position: sticky; top: 84px; display: grid; gap: 14px }
+.pc-card { border: 1px solid var(--line); background: var(--paper); padding: 16px 18px; display: grid; gap: 10px }
+.pc-card .k { font: 700 11px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.pc-here .k { color: var(--accent) }
+.pc-here b { font: 800 20px/1.15 var(--f-display); color: var(--fg) }
+.pc-here .btns { gap: 8px }
+.pc-tocur { appearance: none; justify-self: start; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 13px/1 var(--f-body); padding: 9px 12px; min-height: 36px; cursor: pointer }
+.pc-tocur:hover { color: var(--fg); border-color: var(--accent) }
+.pc-chs { display: grid; gap: 4px }
+.pc-ch { appearance: none; display: grid; grid-template-columns: 30px minmax(0, 1fr) 44px; gap: 10px; align-items: center; border: 0; background: transparent; color: var(--fg); font: 500 13px/1 var(--f-body); padding: 7px 4px; cursor: pointer; text-align: left; min-height: 32px }
+.pc-ch:hover { background: var(--accent-bg) }
+.pc-ch:focus-visible, .pc-tocur:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px }
+.pc-ch .r { color: var(--muted); font-weight: 700 }
+.pc-ch.cur .r, .pc-ch.cur .n { color: var(--accent); font-weight: 700 }
+.pc-ch .bar { height: 6px; background: color-mix(in srgb, var(--muted) 25%, transparent); overflow: hidden }
+.pc-ch .bar i { display: block; height: 100%; background: var(--btn, var(--accent)) }
+.pc-ch .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums }
+.pc-ms { display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted) }
+.pc-ms svg { flex: none; width: 22px; height: 22px; color: var(--gold) }
+.pc-ms b { display: block; color: var(--fg); font-size: 14px }
+@media (max-width: 900px) {
+  .pc-wrap { grid-template-columns: minmax(0, 1fr) }
+  .pc-side { position: static; order: -1 }
+  .pc-side .pc-chs-card { display: none }
+}
+@media (max-width: 600px) {
+  .pc-col { --amp: 46px }
+  .pc-ban { padding: 12px 14px } .pc-ban b { font-size: 17px }
+  .pc-st .pc-lab { display: none }
+  .pc-path { max-height: 72vh }
+  .pc-side .pc-ms-card { display: none }
+}
+/* VŠE: мягкие формы */
+.line-vse .pc-ban, .line-vse .pc-card, .line-vse .pc-pop { border-radius: 18px }
+.line-vse .pc-tocur { border-radius: 999px }
+.line-vse .pc-ch .bar { border-radius: 3px }
+/* ČVUT: прибор — квадратные узлы, моно-цифры, жёлтое «вы здесь» */
+.line-cvut .pc-node { border-radius: 10px; font-family: var(--f-mono); font-weight: 600 }
+.line-cvut .pc-done .pc-node { background: var(--accent); color: #05080C; box-shadow: 0 6px 0 #1F7F84 }
+.line-cvut .pc-cur .pc-node { background: var(--paper-2); color: var(--gold); border: 3px solid var(--gold); box-shadow: 0 6px 0 #8A6A22, 0 0 22px rgba(242,184,75,.35) }
+.line-cvut .pc-cur .pc-lab small { color: var(--gold) }
+.line-cvut .pc-lock .pc-node { background: var(--paper); border: 1px dashed var(--faint); color: var(--muted); box-shadow: 0 6px 0 #0A1016 }
+.line-cvut .pc-ok { border-radius: 0; color: #05080C }
+.line-cvut .pc-gate .pc-node { border-radius: 0; background: var(--paper) }
+.line-cvut .pc-ban { position: relative; background: var(--paper) }
+.line-cvut .pc-ban .k, .line-cvut .pc-ban .c, .line-cvut .pc-card .k { font-family: var(--f-mono); letter-spacing: .14em }
+.line-cvut .pc-ban b, .line-cvut .pc-here b, .line-cvut .pc-pop b { font-family: var(--f-display); text-transform: uppercase }
+.line-cvut .pc-ban.cur { background: var(--paper-2); border-color: var(--gold); color: var(--fg) }
+.line-cvut .pc-ban.cur .k, .line-cvut .pc-ban.cur .c { color: var(--gold) }
+.line-cvut .pc-ban.cur::before, .line-cvut .pc-ban.cur::after { content: ""; position: absolute; width: 10px; height: 10px; border: solid var(--gold) }
+.line-cvut .pc-ban.cur::before { top: -1px; left: -1px; border-width: 2px 0 0 2px } .line-cvut .pc-ban.cur::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0 }
+.line-cvut .pc-here { border-color: var(--gold) }
+.line-cvut .pc-here .k { color: var(--gold) }
+.line-cvut .pc-ch .bar i { background: var(--accent) }
+.line-cvut .pc-ch.cur .r, .line-cvut .pc-ch.cur .n { color: var(--gold) }
+.line-cvut .pc-ch, .line-cvut .pc-tocur { font-family: var(--f-mono) }
 </style>
 <style>
 /* ===== VŠE · «Стартап»: огромная типографика на живом градиенте, bento-сетка, оранжевый как единственный насыщенный цвет. ===== */
@@ -846,7 +946,7 @@ body.line-cvut { --faint: #7A8FA4 }
 
 </head><body><!--BODY-->
 <script>(function(){var f=function(){document.body.classList.add("line-vse")};document.body?f():document.addEventListener("DOMContentLoaded",f)})()</script>
-<nav class="topnav"><div class="wrap"><a class="logo" href="#top"><i aria-hidden="true"></i>pec/vše</a><div class="links"><a href="#sec-week">Тема недели</a><a href="#mods-start">Экзамены</a><a href="#sec-all">Все темы</a><a href="#slovnik">Slovníček</a></div><span class="sp"></span><a class="btn" id="nav-cta" href="#sec-week" style="padding:11px 16px;min-height:40px;border-radius:999px;box-shadow:none;text-decoration:none;font-size:14px">Тема недели →</a></div></nav>
+<nav class="topnav"><div class="wrap"><a class="logo" href="#top"><i aria-hidden="true"></i>pec/vše</a><div class="links"><a href="#sec-week">Тема недели</a><a href="#mods-start">Экзамены</a><a href="#sec-all">Путь курса</a><a href="#slovnik">Slovníček</a></div><span class="sp"></span><a class="btn" id="nav-cta" href="#sec-week" style="padding:11px 16px;min-height:40px;border-radius:999px;box-shadow:none;text-decoration:none;font-size:14px">Тема недели →</a></div></nav>
 <header class="hero" id="top">
   <div class="blob" aria-hidden="true"></div>
   <div class="wrap">
@@ -876,7 +976,7 @@ body.line-cvut { --faint: #7A8FA4 }
   </section>
 
   <section id="sec-all" aria-labelledby="h-all">
-    <div class="sec-h"><span class="idx">03</span><h2 id="h-all">Индекс тем</h2><span class="mine" id="mine"></span></div>
+    <div class="sec-h"><span class="idx">03</span><h2 id="h-all">Путь курса</h2><span class="mine" id="mine"></span></div>
     <div class="tlist" id="months"></div>
   </section>
 </main>
@@ -2227,38 +2327,146 @@ function renderExamCta() { renderMods(); drawAxis(); }
 function renderWarmCta() { renderMods(); drawAxis(); }
 function renderToolsCta() { renderMods(); }
 
-/* ---- all topics ---- */
+/* ---- путь курса: главы — баннеры, темы — станции зигзагом, вехи — «ворота» (заменяет список тем по месяцам) ---- */
+const CHAPTERS = [[1, "Алгебра", 1, 8], [2, "Функции", 9, 13], [3, "Тригонометрия", 14, 15], [4, "Комплексные числа", 16, 17], [5, "Последовательности", 18, 20], [6, "Комбинаторика и вероятность", 21, 24], [7, "Аналитическая геометрия", 25, 33], [8, "Геометрия", 34, 35]];
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const FLAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg>';
+const FINISH_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h14v9H5"/><path d="M9 4v9M13 4v9M5 8.5h14" stroke-width="1.2"/></svg>';
+let pcOpen = null; // открытая карточка станции: номер темы; null — текущая; -1 — ни одной
+let pcScrolled = false;
+const pcFirst = () => DATA[0].n;
+function pcState(n) { if (byN(n)) return n === latest.n ? "cur" : "done"; return n < pcFirst() ? "out" : "lock"; }
+function pcChapterOf(n) { return CHAPTERS.find(([, , a, b]) => n >= a && n <= b); }
+function pcChapterCount([, , a, b]) {
+  let total = 0, done = 0;
+  for (let n = a; n <= b; n++) { if (n < pcFirst()) continue; total++; if (byN(n)) done++; }
+  return { total, done };
+}
+function pcToggle(n) {
+  pcOpen = (pcOpen === null ? latest.n : pcOpen) === n ? -1 : n;
+  renderList();
+  const nd = document.querySelector("#pc-" + n + " .pc-node"); if (nd) nd.focus({ preventScroll: true });
+}
+function pcStation(n, k) {
+  const st = pcState(n), t = byN(n), open = (pcOpen === null ? latest.n : pcOpen) === n;
+  const row = el("div", "pc-st pc-" + st); row.id = "pc-" + n; row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
+  const name = t ? t.name : PLAN[n] || "Тема " + n;
+  const s = t && t.quiz ? totals(t) : null;
+  const b = el("button", "pc-node", String(n)); b.type = "button";
+  b.setAttribute("aria-expanded", String(open)); b.setAttribute("aria-controls", "pc-pop-" + n);
+  const stateTxt = st === "cur" ? "текущая тема" : st === "done" ? (s && s.right !== null ? "пройдена, ДЗ проверено " + scoreLabel(s) : "пройдена") : st === "out" ? "вне программы линии" : "закрыта";
+  b.setAttribute("aria-label", `Тема ${n}. ${name}: ${stateTxt}`);
+  if (s && s.right !== null) b.append(el("span", "pc-ok", "✓"));
+  if (t && typeof isNew === "function" && ["lekce-", "du-", "formuly-"].some((p) => t[p === "formuly-" ? "card" : p.slice(0, -1)] && isNew(p + n))) b.classList.add("fresh");
+  b.addEventListener("click", () => pcToggle(n));
+  const lab = el("span", "pc-lab"); lab.setAttribute("aria-hidden", "true");
+  lab.append(el("b", null, name), el("small", null, st === "cur" ? "вы здесь" : s && s.right !== null ? "✓ " + scoreLabel(s) : st === "out" ? "вне программы" : st === "lock" ? "закрыта" : ""));
+  row.append(b, lab);
+  const out = [row];
+  if (open) out.push(pcPop(n, st, t, name));
+  return out;
+}
+function pcPop(n, st, t, name) {
+  const p = el("div", "pc-pop"); p.id = "pc-pop-" + n; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Тема " + n);
+  p.append(el("b", null, `${n} · ${name}`));
+  if (t) {
+    const meta = [t.lekce ? "лекция " + t.lekce.pages + " стр." : "", t.du ? "ДЗ " + t.du.pages + " стр." : ""].filter(Boolean).join(" · ");
+    if (meta) p.append(el("span", "m", meta));
+    const acts = el("div", "pc-acts");
+    if (t.lekce) acts.append(linkBtn("chip main", "lekce-" + n, "Лекция"));
+    if (t.du) acts.append(linkBtn("chip", "du-" + n, "Domácí úkol"));
+    if (t.card) acts.append(linkBtn("chip", "formuly-" + n, "Формулы"));
+    if (t.quiz) acts.append(scoreBtn(t));
+    p.append(acts);
+  } else if (st === "out") {
+    p.append(el("span", "m", "Эта тема не входит в программу линии " + LINE + "."));
+  } else {
+    const x = nextTopic();
+    p.append(el("span", "m", x && x.n === n ? (x.state === "wait" ? "Откроется " + nxWhen(x.at) + "." : x.state === "opening" ? "Открывается — обновите страницу." : "Откроется на ближайшем занятии.") : "Откроется позже, по плану курса."));
+  }
+  p.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); pcToggle(n); } });
+  return p;
+}
+function pcGate(label, sub, hash, k, extra) {
+  const row = el("div", "pc-st pc-gate" + (hash ? "" : " off") + (extra || "")); row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
+  const b = el("button", "pc-node"); b.type = "button"; b.innerHTML = FLAG_SVG; b.setAttribute("aria-label", label + (sub ? ". " + sub : ""));
+  if (hash) { b.dataset.go = hash; b.addEventListener("click", () => go(hash)); } else b.disabled = true;
+  const lab = el("span", "pc-lab"); lab.setAttribute("aria-hidden", "true"); lab.append(el("b", null, label), el("small", null, sub || ""));
+  row.append(b, lab); return row;
+}
+function pcSrezSub(s) {
+  const ctx = CTX["srez-" + s.n], st = ctx && ctx.st, last = st && st.hist[st.hist.length - 1];
+  if (st && st.run && !st.run.done) return `темы ${s.from}–${s.to} · идёт`;
+  return `темы ${s.from}–${s.to}` + (last ? ` · сдан ${last.right}/${s.tasks.length}` : "");
+}
 function renderList() {
-  const root = $("months"); root.replaceChildren();
-  const nx = nextTopic();
-  MONTHS.slice().reverse().forEach(([name, a, b]) => {
-    const items = DATA.filter((t) => t.n >= a && t.n <= b).reverse();
-    const lockedHere = nx && nx.n >= a && nx.n <= b;
-    if (!items.length && !lockedHere) return;
-    root.append(el("div", "tl-month", name));
-    if (lockedHere) root.append(lockedRow(nx));
-    items.forEach((t) => {
-      const s = totals(t);
-      const row = el("div", "tl-row" + (t.n === latest.n ? " cur" : "") + (s.right !== null ? " done" : ""));
-      const tt = el("div", "t", t.name);
-      const meta = [t.lekce ? "лекция " + t.lekce.pages + " стр." : "", t.du ? "ДЗ " + t.du.pages + " стр." : "", t.quiz ? ((q) => q + " " + plural(q, "задача", "задачи", "задач") + " с ключом")(t.quiz.reduce((q, p) => q + p.items.length, 0)) : ""].filter(Boolean).join(" · ");
-      tt.append(el("small", null, meta));
-      const acts = el("div", "acts");
-      if (t.lekce) acts.append(linkBtn("chip main", "lekce-" + t.n, "Лекция"));
-      const seg = el("div", "seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Тема " + t.n + ": задания");
-      if (t.du) seg.append(linkBtn("chip", "du-" + t.n, "ДЗ"));
-      if (t.card) seg.append(linkBtn("chip", "formuly-" + t.n, "Формулы"));
-      if (t.quiz) seg.append(scoreBtn(t));
-      if (seg.childElementCount) acts.append(seg);
-      row.append(el("span", "n", String(t.n).padStart(2, "0")), tt, acts);
-      root.append(row);
-    });
+  const root = $("months");
+  const prevScroll = root.querySelector(".pc-path") ? root.querySelector(".pc-path").scrollTop : null;
+  root.className = "pc-wrap"; root.replaceChildren();
+  const path = el("div", "pc-path"); path.tabIndex = 0; path.setAttribute("aria-label", "Путь курса: главы и темы");
+  const col = el("div", "pc-col"); path.append(col);
+  let k = 0;
+  CHAPTERS.forEach((ch) => {
+    const [num, title, a, b] = ch, c = pcChapterCount(ch);
+    const state = latest.n > b ? "done" : latest.n >= a ? "cur" : "lock";
+    const ban = el("div", "pc-ban " + state); ban.id = "pc-ch-" + num;
+    const left = el("div"); left.append(el("span", "k", "Глава " + ROMAN[num] + (state === "cur" ? " · вы здесь" : "")), el("b", null, title));
+    ban.append(left, el("span", "c", state === "done" ? `${c.done}/${c.total} ✓` : `${c.done}/${c.total}`));
+    col.append(ban);
+    for (let n = a; n <= b; n++) {
+      pcStation(n, k++).forEach((x) => col.append(x));
+      SREZ.filter((s) => s.to === n).forEach((s) => col.append(pcGate("Срез " + s.n, pcSrezSub(s), "srez-" + s.n, k++)));
+    }
   });
+  const ex = CTX.zkouska, best = ex && ex.st.hist.length ? Math.max(...ex.st.hist.map((h) => h.right)) : null;
+  col.append(pcGate("Přijímačky nanečisto", best !== null ? `лучший результат ${best}/${EXAM_N}` : "пробный экзамен", ex && ex.enabled() ? "zkouska" : null, k++));
+  const fin = pcGate("Přijímačky", "финиш курса", null, k++, " pc-fin"); fin.querySelector(".pc-node").innerHTML = FINISH_SVG; col.append(fin);
+
+  // боковая панель: где вы, главы, ближайшая веха
+  const side = el("aside", "pc-side"); side.setAttribute("aria-label", "Где вы на пути");
+  const cur = pcChapterOf(latest.n);
+  const here = el("div", "pc-card pc-here");
+  here.append(el("span", "k", "Вы здесь" + (cur ? " · глава " + ROMAN[cur[0]] : "")), el("b", null, `${latest.n} · ${latest.name}`));
+  const hb = el("div", "btns");
+  if (latest.lekce) hb.append(linkBtn("btn", "lekce-" + latest.n, "Лекция"));
+  if (latest.du) hb.append(linkBtn("btn ghost", "du-" + latest.n, "ДЗ"));
+  here.append(hb);
+  const toCur = el("button", "pc-tocur", "↑ к текущей станции"); toCur.type = "button";
+  toCur.addEventListener("click", () => { pcScrollTo($("pc-" + latest.n), true); const nd = document.querySelector("#pc-" + latest.n + " .pc-node"); if (nd) nd.focus({ preventScroll: true }); });
+  here.append(toCur);
+  const chs = el("div", "pc-card pc-chs-card"); chs.append(el("span", "k", "Главы"));
+  const list = el("div", "pc-chs");
+  CHAPTERS.forEach((ch) => {
+    const [num, title, a, b] = ch, c = pcChapterCount(ch);
+    const btn = el("button", "pc-ch" + (latest.n >= a && latest.n <= b ? " cur" : "")); btn.type = "button";
+    btn.setAttribute("aria-label", `Глава ${ROMAN[num]}, ${title}: ${c.done} из ${c.total}`);
+    const bar = el("span", "bar"); const bi = el("i"); bi.style.width = (c.total ? (100 * c.done) / c.total : 0) + "%"; bar.append(bi);
+    btn.append(el("span", "r", ROMAN[num]), bar, el("span", "n", `${c.done}/${c.total}`));
+    btn.addEventListener("click", () => pcScrollTo($("pc-ch-" + num), false));
+    list.append(btn);
+  });
+  chs.append(list);
+  side.append(here, chs);
+  const nextSrez = SREZ.find((s) => s.to >= latest.n);
+  const ms = el("div", "pc-card pc-ms-card"); const msr = el("div", "pc-ms"); msr.innerHTML = FLAG_SVG;
+  const mt = el("div"); mt.append(el("b", null, "Следующая веха"), document.createTextNode(nextSrez ? `Срез ${nextSrez.n} · после темы ${nextSrez.to}` : "Přijímačky nanečisto"));
+  msr.append(mt); ms.append(msr); side.append(ms);
+
+  root.append(path, side);
+  // лента сама стоит на текущей станции: прокручивается колонка, не страница
+  if (prevScroll !== null) path.scrollTop = prevScroll;
+  else requestAnimationFrame(() => { pcScrollTo($("pc-" + latest.n), false, true); pcScrolled = true; });
+
   const withQ = DATA.filter((t) => t.quiz);
   const doneN = withQ.filter((t) => totals(t).right !== null).length;
   $("mine").textContent = doneN ? `проверено ${doneN} из ${withQ.length} ДЗ` : "";
   let lg = $("newlg"); if (!lg) { lg = newLegend(); lg.id = "newlg"; $("h-all").parentNode.append(lg); }
   lg.hidden = !root.querySelector(".fresh");
+}
+function pcScrollTo(target, center, instant) {
+  const path = document.querySelector("#months .pc-path"); if (!path || !target) return;
+  const top = target.offsetTop - path.offsetTop - (center || instant ? path.clientHeight / 2 - target.offsetHeight / 2 : 8);
+  path.scrollTo({ top: Math.max(0, top), behavior: instant || reduced() ? "auto" : "smooth" });
 }
 
 /* ---- built-in calculator (ČVUT) ---- */
@@ -2783,7 +2991,7 @@ $("vsave").addEventListener("click", async () => {
 window.addEventListener("hashchange", route);
 window.addEventListener("resize", () => drawAxis());
 
-if (!IS_CVUT) { $("h-all").textContent = "Все темы."; }
+if (!IS_CVUT) { $("h-all").textContent = "Путь курса."; }
 try { localStorage.setItem("pec-last-line", JSON.stringify({ line: LINE, href: IS_CVUT ? "cvut/" : "vse/", n: latest.n, name: latest.name })); localStorage.setItem("pec-line-" + LINE, String(latest.n)); } catch (e) {}
 // opened straight on a view (link from the teacher): put the course page under it, so «Назад» and × return there
 if (VIEW_RE.test(location.hash) && !(history.state && history.state.pecDepth)) { const h = location.hash; history.replaceState(null, "", location.pathname + location.search); history.pushState({ pecDepth: 1 }, "", h); }
