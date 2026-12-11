@@ -903,7 +903,8 @@ mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin
 .pc-node:active { transform: translateY(4px); box-shadow: none }
 .pc-ok { position: absolute; right: -5px; top: -5px; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: var(--paper); font: 700 12px/22px var(--f-body); text-align: center; border: 2px solid var(--bg) }
 .pc-node.fresh::after { top: auto; bottom: -2px; right: -2px }
-.pc-lab { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 170px }
+.pc-lab { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 170px; cursor: pointer }
+.pc-gate.off .pc-lab, .pc-fin .pc-lab { cursor: default }
 .pc-lab b { font: 600 13px/1.3 var(--f-body); color: var(--fg) }
 .pc-lab small { font: 500 12px/1.3 var(--f-body); color: var(--muted) }
 .pc-lock .pc-lab b, .pc-out .pc-lab b { color: var(--muted); font-weight: 500 }
@@ -943,9 +944,17 @@ mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin
   .pc-side .pc-chs-card { display: none }
 }
 @media (max-width: 600px) {
-  .pc-col { --amp: 46px }
   .pc-ban { padding: 12px 14px } .pc-ban b { font-size: 17px }
-  .pc-st .pc-lab { display: none }
+  /* подписи станций видны и на телефоне: зигзаг уже, подпись — с той стороны узла, где больше места */
+  .pc-col { --amp: 34px }
+  .pc-st { gap: 12px; min-height: 80px }
+  .pc-st .pc-lab { flex: 1 1 0; max-width: none } /* подпись занимает всё место до края ленты */
+  .pc-lab b { font-size: 12px; line-height: 1.25 }
+  .pc-lab small { font-size: 11px }
+  .pc-st.pc-l { flex-direction: row-reverse; padding-left: 0; padding-right: calc(50% - 32px - var(--x, 0) * var(--amp)) }
+  .pc-st.pc-l .pc-lab { align-items: flex-end; text-align: right }
+  .pc-l.pc-cur .pc-node { margin-left: 0; margin-right: -6px }
+  .pc-l.pc-gate .pc-node { margin-left: 0; margin-right: -12px }
   .pc-path { max-height: 72vh; overscroll-behavior: auto } /* на телефоне лента почти во всю ширину: дойдя до конца, жест прокручивает страницу */
   .pc-side .pc-ms-card { display: none }
 }
@@ -1167,7 +1176,7 @@ function typeset(root) {
       } else katex.render(tex, s, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
     } catch (e) { s.textContent = tex; }
   });
-  fixOverlines(root); fixFuncSpace(root);
+  fixOverlines(root); fixFuncSpace(root); fixFences(root);
   kbScroll(root); requestAnimationFrame(() => kbScroll(root)); // again after layout settles
 }
 // \overline в MathML (<mover> с U+203E) Chromium не растягивает — черта сопряжения почти не видна; рисуем её рамкой сверху
@@ -1188,6 +1197,21 @@ function fixFuncSpace(root) {
     if (after && !blank(after) && !opens(after)) after.before(gap());
     const before = op.previousElementSibling;
     if (before && before.localName !== "mo" && !blank(before)) op.before(gap());
+  });
+}
+// \left( … \right) в MathML (<mo fence>):
+//  • вокруг «плоского» выражения (x+1) Chromium всё равно растягивает скобку, и она шире обычной — «( x + 1 )»;
+//    растягиваем только если внутри есть дробь, корень, индексы сверху и снизу и т. п.;
+//  • \left| … \right|: KaTeX пишет U+2223 «∣», его Chromium не растягивает — черта короче дроби; меняем на обычную |;
+//  • отступы оператора у ограды обнуляем (у | они есть), как у \left/\right в TeX.
+function fixFences(root) {
+  const TALL = "mfrac, msqrt, mroot, mtable, munder, mover, munderover, msubsup";
+  root.querySelectorAll('mo[fence="true"]').forEach((mo) => {
+    const t = mo.textContent.trim();
+    if (t === "\u2223") mo.textContent = "|"; else if (t === "\u2225") mo.textContent = "\u2016";
+    mo.setAttribute("lspace", "0"); mo.setAttribute("rspace", "0");
+    const row = mo.parentElement;
+    if (row && !row.querySelector(TALL)) mo.setAttribute("stretchy", "false");
   });
 }
 function fixOverlines(root) {
@@ -2556,7 +2580,7 @@ function pcToggle(n) {
 }
 function pcStation(n, k) {
   const st = pcState(n), t = byN(n), open = (pcOpen === null ? latest.n : pcOpen) === n;
-  const row = el("div", "pc-st pc-" + st); row.id = "pc-" + n; row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
+  const row = el("div", "pc-st pc-" + st + pcSide(k)); row.id = "pc-" + n; row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
   const name = t ? t.name : PLAN[n] || "Тема " + n;
   const s = t && t.quiz ? totals(t) : null;
   const b = el("button", "pc-node", String(n)); b.type = "button";
@@ -2567,6 +2591,7 @@ function pcStation(n, k) {
   if (t && typeof isNew === "function" && ["lekce-", "du-", "formuly-"].some((p) => t[p === "formuly-" ? "card" : p.slice(0, -1)] && isNew(p + n))) b.classList.add("fresh");
   b.addEventListener("click", () => pcToggle(n));
   const lab = el("span", "pc-lab"); lab.setAttribute("aria-hidden", "true");
+  lab.addEventListener("click", () => pcToggle(n)); // подпись тоже открывает карточку (для мыши и пальца; с клавиатуры — кнопка)
   lab.append(el("b", null, name), el("small", null, st === "cur" ? "вы здесь" : s && s.right !== null ? "✓ " + scoreLabel(s) : st === "out" ? "вне программы" : st === "lock" ? "закрыта" : ""));
   row.append(b, lab);
   const out = [row];
@@ -2594,11 +2619,14 @@ function pcPop(n, st, t, name) {
   p.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); pcToggle(n); } });
   return p;
 }
+// на телефоне подпись станции — с той стороны, где больше места: узел справа от центра → подпись слева
+function pcSide(k) { return Math.sin(k * 0.85) > 0.2 ? " pc-l" : ""; }
 function pcGate(label, sub, hash, k, extra) {
-  const row = el("div", "pc-st pc-gate" + (hash ? "" : " off") + (extra || "")); row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
+  const row = el("div", "pc-st pc-gate" + (hash ? "" : " off") + (extra || "") + pcSide(k)); row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
   const b = el("button", "pc-node"); b.type = "button"; b.innerHTML = FLAG_SVG; b.setAttribute("aria-label", label + (sub ? ". " + sub : ""));
   if (hash) { b.dataset.go = hash; b.addEventListener("click", () => go(hash)); } else b.disabled = true;
   const lab = el("span", "pc-lab"); lab.setAttribute("aria-hidden", "true"); lab.append(el("b", null, label), el("small", null, sub || ""));
+  if (hash) lab.addEventListener("click", () => go(hash));
   row.append(b, lab); return row;
 }
 function pcSrezSub(s) {
