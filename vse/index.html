@@ -591,6 +591,34 @@ mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin
 .line-cvut .pc-ch .bar i { background: var(--accent) }
 .line-cvut .pc-ch.cur .r, .line-cvut .pc-ch.cur .n { color: var(--gold) }
 .line-cvut .pc-ch, .line-cvut .pc-tocur { font-family: var(--f-mono) }
+
+/* ===== Модули: ученик сам убирает, добавляет и переставляет (pec-mods-<линия>) ===== */
+.mods-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center }
+.mods-bar .mods-hint { margin-right: auto; font-size: 13px; color: var(--muted) }
+.mod.mod-edit { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 3px }
+.mod-ctl { grid-area: c; display: flex; gap: 6px; align-items: center; justify-content: flex-end; margin: -6px -6px 2px 0 }
+.mod-cb { appearance: none; width: 40px; height: 40px; border: 1px solid var(--line); background: var(--paper); color: var(--fg); font: 700 16px/1 var(--f-body); cursor: pointer; border-radius: 10px }
+.mod-cb:hover { border-color: var(--accent) }
+.mod-cb:disabled { opacity: .35; cursor: default }
+.mod-cb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.mod-fixed { font: 600 11px/1 var(--f-body); letter-spacing: .04em; color: var(--muted); padding: 0 4px }
+.mod.mods-add { display: grid; place-items: center; min-height: 160px; background: transparent; border-style: dashed }
+.mod-edit.bankmod { grid-template-areas: "c c c" "k v f" "h v f" "p v f" "n v f" }
+.mod-edit.appmod { grid-template-areas: "c c c" "v k f" "v h f" "v p f" }
+@media (max-width: 820px) {
+  .mod-edit.bankmod { grid-template-areas: "c" "k" "h" "p" "v" "n" "f" }
+  .mod-edit.appmod { grid-template-areas: "c" "k" "h" "v" "p" "f" }
+}
+.md-list { display: grid; gap: 10px }
+.md-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); background: var(--paper) }
+.md-row b { display: block; font: 700 16px/1.25 var(--f-display); color: var(--fg) }
+.md-row span { font-size: 13px; color: var(--muted) }
+.toast .chip { margin-left: 12px }
+.line-vse .mod-cb { border-radius: 999px }
+.line-vse .mod.mods-add { border-radius: 26px; border: 2px dashed var(--line) }
+.line-vse .md-row { border-radius: 16px }
+.line-cvut .mod-cb { border-radius: 0; font-family: var(--f-mono); border-color: var(--line-hi) }
+.line-cvut .mod-fixed { font-family: var(--f-mono); color: var(--gold) }
 </style>
 <style>
 /* ===== VŠE · «Стартап»: огромная типографика на живом градиенте, bento-сетка, оранжевый как единственный насыщенный цвет. ===== */
@@ -1210,7 +1238,7 @@ function closeAll(setHash = true) {
 }
 
 /* ---- history: closing a view goes back instead of leaving a dead entry ---- */
-const VIEW_RE = /^#(lekce|du|formuly|test)-\d+$|^#(razminka|slovnik|banka|grafy|app|zkouska|srez-\d+)$/;
+const VIEW_RE = /^#(lekce|du|formuly|test)-\d+$|^#(razminka|slovnik|banka|grafy|app|zkouska|moduly|srez-\d+)$/;
 let focusScope = "";
 function rememberFocus() {
   if (lastFocus) return;
@@ -2279,6 +2307,7 @@ function renderWeek() {
 /* ---- modules: srez, warm-up, practice exam, glossary (+ ring for VŠE) ---- */
 function modCard(o) {
   const c = el("div", "mod " + (IS_CVUT ? "hud" : "tile") + (o.cls ? " " + o.cls : ""));
+  if (o.id || o.hash) c.dataset.mod = o.id || o.hash;
   const k = el("div", "mod-k"); const l = el("span", "lbl" + (o.hot ? " hot" : ""), o.k); k.append(l);
   if (o.rd) { const r = el("span", "rd"); r.innerHTML = o.rd; k.append(r); }
   c.append(k, el("h3", null, o.h));
@@ -2288,9 +2317,131 @@ function modCard(o) {
   if (o.btn) { const f = el("div", "foot btns"); f.append(linkBtn(o.btnCls || "btn", o.hash, o.btn)); c.append(f); }
   return c;
 }
+/* ---- модули: ученик сам убирает, добавляет и переставляет; хранится в его браузере ---- */
+const MODS_KEY = "pec-mods-" + LINE;
+let modsPref = { hidden: [], added: [], order: [] };
+try { const v = JSON.parse(localStorage.getItem(MODS_KEY) || "null"); if (v && typeof v === "object") modsPref = { hidden: v.hidden || [], added: v.added || [], order: v.order || [] }; } catch (e) {}
+const modsSave = () => { try { localStorage.setItem(MODS_KEY, JSON.stringify(modsPref)); } catch (e) {} };
+let modsEdit = false;
+const MOD_FIXED = (id) => /^srez-/.test(id); // срез — контроль преподавателя, его не убрать
+const MOD_INFO = {
+  razminka: ["Разминка недели", "5 задач из прошлых тем каждую неделю."],
+  zkouska: ["Přijímačky nanečisto", "Пробный экзамен: 12 задач, 60 минут."],
+  slovnik: ["Slovníček CZ–RU", "Чешские термины: поиск и карточки."],
+  banka: ["Банк задач", "Настоящие задачи вступительных тестов."],
+  app: ["Иконка на экране", "Курс как приложение на телефоне."],
+};
+const modBtnCls = () => (IS_CVUT ? "btn soft" : "btn ghost");
+const MOD_CATALOG = [
+  { id: "grafy", name: "Графики функций", desc: "До 4 функций: нули, пересечения, монотонность.", ok: () => true,
+    make: () => modCard({ id: "grafy", k: "Инструмент", rd: "до 4 функций", h: "Графики функций", p: "Постройте функцию из ДЗ и проверьте себя: нули, пересечения, монотонность.", btn: "Открыть", btnCls: modBtnCls(), hash: "grafy" }) },
+  { id: "kalk", name: "Калькулятор", desc: "Тот же, что в панели инструментов.", ok: () => !!document.querySelector(".tooldock .calc-fab:not(.gfab)"),
+    make: () => {
+      const c = modCard({ id: "kalk", k: "Инструмент", rd: "sin · log · дроби", h: "Калькулятор", p: "Для ДЗ и банка задач. На срезе и пробном экзамене он выключен, как на настоящем экзамене." });
+      const f = el("div", "foot btns"), b = el("button", modBtnCls(), "Открыть"); b.type = "button";
+      b.addEventListener("click", () => { const fab = document.querySelector(".tooldock .calc-fab:not(.gfab)"); if (fab) fab.click(); });
+      f.append(b); c.append(f); return c;
+    } },
+  { id: "kruh", name: "Единичная окружность", desc: "Тренажёр к темам 14–15.", ok: () => !!byN(14) && !!document.querySelector('script[src*="visual.js"]'),
+    make: () => modCard({ id: "kruh", k: "Тренажёр", rd: "темы 14–15", h: "Единичная окружность", p: "Поставьте точку по углу, найдите sin и cos, отметьте решения уравнения.", btn: "Открыть", btnCls: modBtnCls(), hash: "kruh-" + (byN(15) ? 15 : 14) }) },
+  { id: "novinky", name: "Что нового", desc: "Все новости курса списком.", ok: () => true,
+    make: () => modCard({ id: "novinky", k: "Новости", h: "Что нового", p: "Новые темы, задачи и функции сайта — списком.", btn: "Открыть", btnCls: modBtnCls(), hash: "novinky" }) },
+];
+const modsHost = () => (IS_CVUT ? $("mods") : $("bento"));
+const modName = (c) => { const h = c.querySelector("h3"); return h ? h.textContent : c.dataset.mod; };
+function modsApply(out) {
+  const all = out.slice();
+  modsPref.added.forEach((id) => { const m = MOD_CATALOG.find((x) => x.id === id); if (m && m.ok() && !all.some((x) => x.dataset.mod === id)) all.push(m.make()); });
+  const list = all.filter((x) => !x.dataset.mod || MOD_FIXED(x.dataset.mod) || !modsPref.hidden.includes(x.dataset.mod));
+  const pos = (x) => { const i = modsPref.order.indexOf(x.dataset.mod); return i < 0 ? 1000 + all.indexOf(x) : i; };
+  list.sort((a, b) => pos(a) - pos(b));
+  if (modsEdit) {
+    list.forEach((x, i) => modsControls(x, i, list.length));
+    const add = el("div", "mod mods-add " + (IS_CVUT ? "hud" : "tile"));
+    const ab = el("button", "btn", "＋ Добавить модуль"); ab.type = "button"; ab.dataset.go = "moduly"; ab.addEventListener("click", () => go("moduly"));
+    add.append(ab); list.push(add);
+  }
+  out.length = 0; out.push(...list);
+}
+function modsControls(c, i, n) {
+  const id = c.dataset.mod; if (!id) return;
+  c.classList.add("mod-edit");
+  const bar = el("div", "mod-ctl"), name = modName(c);
+  const mk = (txt, label, fn, dis) => { const b = el("button", "mod-cb", txt); b.type = "button"; b.dataset.ctl = txt; b.setAttribute("aria-label", label); if (dis) b.disabled = true; b.addEventListener("click", fn); bar.append(b); };
+  mk("←", `Переместить «${name}» раньше`, () => modsMove(id, -1), i === 0);
+  mk("→", `Переместить «${name}» дальше`, () => modsMove(id, 1), i === n - 1);
+  if (MOD_FIXED(id)) bar.append(el("span", "mod-fixed", "обязательный"));
+  else mk("×", `Убрать «${name}»`, () => modsRemove(id, name));
+  c.prepend(bar);
+}
+function modsFocus(sel) { const b = modsHost() && modsHost().querySelector(sel); if (b && !b.disabled) b.focus(); else { const d = document.querySelector(".mods-bar .btn"); if (d) d.focus(); } }
+function modsMove(id, d) {
+  const ids = [...modsHost().querySelectorAll(".mod[data-mod]")].map((x) => x.dataset.mod);
+  const i = ids.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]]; modsPref.order = ids; modsSave(); renderMods();
+  modsFocus(`.mod[data-mod="${id}"] .mod-cb[data-ctl="${d < 0 ? "←" : "→"}"]`);
+}
+function modsRemove(id, name) {
+  const ids = [...modsHost().querySelectorAll(".mod[data-mod]")].map((x) => x.dataset.mod), next = ids[ids.indexOf(id) + 1] || ids[ids.indexOf(id) - 1];
+  const wasAdded = modsPref.added.includes(id);
+  if (wasAdded) modsPref.added = modsPref.added.filter((x) => x !== id); else modsPref.hidden.push(id);
+  modsSave(); renderMods();
+  modsFocus(next ? `.mod[data-mod="${next}"] .mod-cb` : ".mods-add .btn");
+  modsToast(`«${name}» убран`, () => {
+    if (wasAdded) modsPref.added.push(id); else modsPref.hidden = modsPref.hidden.filter((x) => x !== id);
+    modsSave(); renderMods();
+  });
+}
+function modsToast(msg, undo) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const t = el("div", "toast", msg); t.setAttribute("role", "status");
+  const b = el("button", "chip", "Вернуть"); b.type = "button"; b.addEventListener("click", () => { t.remove(); undo(); });
+  t.append(b); document.body.append(t); setTimeout(() => t.remove(), 7000);
+}
+function modsBar() {
+  const bar = el("div", "mods-bar");
+  if (!modsEdit) {
+    const b = el("button", "chip plain", "Настроить модули"); b.type = "button";
+    b.addEventListener("click", () => { modsEdit = true; renderMods(); modsFocus(".mod-cb:not([disabled])"); });
+    bar.append(b); return bar;
+  }
+  bar.append(el("span", "mods-hint", "Уберите лишнее, добавьте нужное, расставьте по порядку. Сохраняется в этом браузере."));
+  const reset = el("button", "chip plain", "Сбросить"); reset.type = "button";
+  reset.addEventListener("click", () => { modsPref = { hidden: [], added: [], order: [] }; modsSave(); renderMods(); toast("Модули — как по умолчанию"); modsFocus(".mods-bar .btn"); });
+  const done = el("button", "btn", "Готово"); done.type = "button";
+  done.addEventListener("click", () => { modsEdit = false; renderMods(); modsFocus(".mods-bar .chip"); });
+  bar.append(reset, done); return bar;
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modsEdit && $("sheetwrap").hidden && $("viewer").hidden) { modsEdit = false; renderMods(); modsFocus(".mods-bar .chip"); }
+});
+function showModules() {
+  hideViewer();
+  openSheet("Модули", "Добавить модуль");
+  const body = $("sbody");
+  body.append(el("p", "note", "Модуль появится в конце списка — потом его можно переставить. Настройка хранится только в этом браузере."));
+  const list = el("div", "md-list");
+  const items = [
+    ...modsPref.hidden.filter((id) => MOD_INFO[id] && (id !== "app" || App.canShow())).map((id) => ({ id, name: MOD_INFO[id][0], desc: MOD_INFO[id][1], back: true })),
+    ...MOD_CATALOG.filter((m) => m.ok() && !modsPref.added.includes(m.id)).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
+  ];
+  if (!items.length) list.append(el("p", "note", "Все модули уже на странице."));
+  items.forEach((it) => {
+    const row = el("div", "md-row"), txt = el("div"); txt.append(el("b", null, it.name), el("span", null, it.desc + (it.back ? " Вы его убирали." : "")));
+    const b = el("button", "btn", "Добавить"); b.type = "button"; b.setAttribute("aria-label", "Добавить модуль «" + it.name + "»");
+    b.addEventListener("click", () => {
+      if (it.back) modsPref.hidden = modsPref.hidden.filter((x) => x !== it.id); else modsPref.added.push(it.id);
+      modsPref.order = modsPref.order.filter((x) => x !== it.id); if (modsPref.order.length) modsPref.order.push(it.id);
+      modsSave(); modsEdit = true; closeAll();
+      setTimeout(() => { renderMods(); const c = modsHost().querySelector(`.mod[data-mod="${it.id}"]`); if (c) { c.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); const f = c.querySelector(".mod-cb"); if (f) f.focus({ preventScroll: true }); } }, 60);
+    });
+    row.append(txt, b); list.append(row);
+  });
+  body.append(list);
+}
 function renderMods() {
   const host = IS_CVUT ? $("mods") : $("bento"); if (!host) return;
-  host.querySelectorAll(".mod, .ringtile").forEach((x) => x.remove());
+  host.querySelectorAll(".mod, .ringtile, .mods-bar").forEach((x) => x.remove());
   const out = [];
   if (false) {
     const pct = latest.n / TOTAL, C = 2 * Math.PI * 70;
@@ -2331,10 +2482,12 @@ function renderMods() {
     out.push(modCard({ k: "На телефон", rd: "без App Store", h: "Иконка на экране", vis: ic,
       p: "Курс открывается как приложение: на весь экран, одним касанием. Открытые лекции и ДЗ доступны и без интернета.", btn: "Установить", btnCls: IS_CVUT ? "btn soft" : "btn ghost", hash: "app" }));
   }
+  modsApply(out);
   host.querySelectorAll("#mods-start").forEach((x) => x.removeAttribute("id"));
   const firstMod = out.find((x) => x.classList.contains("mod"));
   if (firstMod) firstMod.id = "mods-start";
   out.forEach((x) => host.append(x));
+  host.append(modsBar());
   if (out[0]) out[0].id = "mods-start";
   if (!IS_CVUT) {
     const mods = [...host.querySelectorAll(".mod")]; mods.forEach((m) => m.classList.remove("full", "half", "lone"));
@@ -2950,6 +3103,7 @@ function route() {
   markSeen(tk);
   if (tk === "razminka") { showWarm(); return; }
   if (tk === "slovnik") { showGlossary(); return; }
+  if (tk === "moduly") { showModules(); return; }
   if (tk === "banka") { showBank(); return; }
   if (tk === "grafy") { Plotter.open(); return; }
   if (tk === "app" && window.PEC_SITE) { App.open(); return; }
