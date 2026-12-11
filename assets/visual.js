@@ -7,7 +7,7 @@
  *   hod  — «Значения»: отмечена точка, нужно выбрать sin, cos или tg;
  *   rov  — «Уравнения»: дано sin x = c или cos x = c, нужно отметить все решения на [0; 2π).
  * Все углы кратны π/12 (15°): k — номер точки, угол = k·15°.
- * Ответы пишутся в localStorage "pec-vis-<линия>" — progress.js начисляет за них очки.
+ * Ответы и выбранный режим пишутся в localStorage "pec-vis-<линия>" (журнал ответов — на будущее, для статистики).
  */
 (function () {
   "use strict";
@@ -123,7 +123,7 @@
     ".kx-hint{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;min-height:32px}" +
     ".kx-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.kx-leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}" +
     "@media (prefers-reduced-motion:no-preference){.kx-svg .mk,.kx-svg .rad{transition:transform .12s}}" +
-    // карточка в модулях
+    // значок окружности (на кнопке «Окружность»)
     ".kx-mini{width:84px;height:84px}.kx-mini .ci{fill:none;stroke:currentColor;stroke-width:.05;opacity:.85}.kx-mini .ax{stroke:currentColor;stroke-width:.025;opacity:.4}" +
     ".kx-ico{width:18px;height:18px;margin-right:8px;flex:none;vertical-align:-3px}.kx-ico .ci{fill:none;stroke:currentColor;stroke-width:.12}.kx-ico .ax{stroke:currentColor;stroke-width:.06;opacity:.5}.kx-ico .mk{fill:currentColor}.kx-ico .rad{stroke:currentColor;stroke-width:.1}.kx-ico .arc{display:none}" +
     ".kx-mini .mk{fill:var(--accent)}.kx-mini .rad{stroke:var(--accent);stroke-width:.05}.kx-mini .arc{fill:none;stroke:var(--gold,#C99A00);stroke-width:.06;stroke-linecap:round}";
@@ -402,7 +402,7 @@
     });
   }
 
-  /* ---------- карточка в модулях ---------- */
+  /* ---------- значок окружности ---------- */
   function mini() {
     var s = sv("svg", { viewBox: "-1.25 -1.25 2.5 2.5", "class": "kx-mini", "aria-hidden": "true" });
     s.append(sv("line", { x1: -1.2, y1: 0, x2: 1.2, y2: 0, "class": "ax" }), sv("line", { x1: 0, y1: -1.2, x2: 0, y2: 1.2, "class": "ax" }), sv("circle", { cx: 0, cy: 0, r: 1, "class": "ci" }));
