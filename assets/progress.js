@@ -17,7 +17,7 @@
     { xp: 50, name: "Обычно", note: "около 5 задач в день" },
     { xp: 100, name: "Интенсив", note: "около 10 задач в день" }
   ];
-  var XP = { right: 10, wrong: 2, again: 5, againWrong: 1, attempt: 20 };
+  var XP = { right: 10, wrong: 2, again: 5, againWrong: 1, attempt: 20, vis: 5, visWrong: 1 };
   var BANK_XP = { 1: 10, 2: 15, 3: 20 };
   var MAX_STOCK = 2, STOCK_EVERY = 7;
   var ACH = [
@@ -85,7 +85,7 @@
 
   /* ---------- что уже решено (читается из записей страницы) ---------- */
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
-  function g(name) { try { return eval(name); } catch (e) { return undefined; } } // const-переменные страницы не видны через window
+  function g(name) { try { return (0, eval)(name); } catch (e) { return undefined; } } // const-переменные страницы не видны через window
   function snapshot() {
     var out = {}; if (!LINE) return out;
     var DATA = g("DATA"), CTX = g("CTX"), PB = g("PB");
@@ -109,6 +109,9 @@
     if (w && w.cur && w.cur.a) Object.keys(w.cur.a).forEach(function (id) {
       if (w.cur.a[id]) out[LINE + ":w:" + w.cur.week + ":" + id] = { ok: !!(w.hist && w.hist[id] === "right") };
     });
+    // тренажёр «Единичная окружность» (visual.js): каждый ответ — отдельная запись
+    var vis = read("pec-vis-" + LINE);
+    if (vis && Array.isArray(vis.log)) vis.log.forEach(function (e) { if (e && e.t) out[LINE + ":v:" + e.t] = { ok: !!e.ok, vis: true }; });
     // пробный экзамен и срезы: каждая законченная попытка
     if (CTX) Object.keys(CTX).forEach(function (k) {
       var st = read(CTX[k].key); if (!st || !st.hist) return;
@@ -120,6 +123,7 @@
   }
   function gain(s, f, k) {
     if (f.exam) return f.right * XP.right + (f.total - f.right) * XP.wrong + XP.attempt;
+    if (f.vis) return f.ok ? XP.vis : XP.visWrong;
     var seen = s.facts[k];
     if (seen && seen !== "old" && seen === today()) return 0; // та же задача второй раз за день — без очков
     if (seen) return f.ok ? XP.again : XP.againWrong;
@@ -439,6 +443,7 @@
     [["10", " — верный ответ в тесте ДЗ, разминке или банке (в банке за уровень 2 — 15, за уровень 3 — 20)"],
      ["2", " — за попытку, даже если ответ неверный"],
      ["5", " — та же задача снова в другой день (повторение)"],
+     ["5", " — задача тренажёра «Единичная окружность» (кнопка «Окружность» у тем 14 и 15)"],
      ["+20", " — за законченный пробный экзамен или срез, плюс очки за каждую задачу"]].forEach(function (r) {
       var li = mk("li"); li.append(mk("b", null, r[0]), document.createTextNode(r[1])); ul.append(li);
     });

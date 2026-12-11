@@ -17,12 +17,12 @@
     feedback: "https://github.com/stepanbelotelov/pec-matematika/issues/new?title={title}&body={text}"
   };
 
-  // очки, цель дня и серия — assets/progress.js (рядом с этим файлом)
+  // соседние файлы: progress.js — очки, цель дня и серия; visual.js — тренажёр «Единичная окружность»
   (function () {
     var me = document.currentScript && document.currentScript.src;
     if (!me) return;
-    var p = document.createElement("script"); p.defer = true; p.src = me.replace(/extras\.js(\?.*)?$/, "progress.js");
-    document.head.appendChild(p);
+    function addScript(name) { var p = document.createElement("script"); p.defer = true; p.src = me.replace(/extras\.js(\?.*)?$/, name); document.head.appendChild(p); }
+    addScript("progress.js"); addScript("visual.js");
   })();
 
   var LINE = /\/cvut\//.test(location.pathname) ? "ČVUT" : /\/vse\//.test(location.pathname) ? "VŠE" : "";
