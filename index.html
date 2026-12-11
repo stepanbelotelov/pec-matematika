@@ -61,7 +61,7 @@ a:focus-visible { outline: 3px solid #E0C15A; outline-offset: -6px }
 .cont[hidden] { display: none }
 .cont small { font-weight: 500; opacity: .7 }
 .cont .ar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--n-bg); color: var(--n-fg) }
-.cont.is-vse { background: var(--v-btn); color: #fff } .cont.is-vse .ar { background: #fff; color: var(--v-btn) }
+.cont.is-vse { background: var(--v-btn); color: #fff } .cont.is-vse .ar { background: #fff; color: var(--v-btn) } .cont.is-vse small { opacity: 1 } /* полупрозрачный текст на оранжевом не проходил по контрасту */
 .cont.is-cvut { background: transparent; color: var(--c-accent); border: 1px solid var(--c-accent); border-radius: 0; font-family: var(--f-mono); letter-spacing: .04em } .cont.is-cvut .ar { border-radius: 0; background: var(--c-accent); color: var(--c-bg) }
 
 /* ---- два мира ---- */
@@ -138,14 +138,25 @@ a:focus-visible { outline: 3px solid #E0C15A; outline-offset: -6px }
 footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); color: var(--n-muted); font-size: 13px; line-height: 1.55; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between }
 
 @media (prefers-reduced-motion: no-preference) {
-  .split { transition: grid-template-columns .5s cubic-bezier(.2,.8,.2,1) }
-  .split:has(.vse:hover), .split:has(.vse:focus-visible) { grid-template-columns: 1.22fr 1fr; --seam: 55% }
-  .split:has(.cvut:hover), .split:has(.cvut:focus-visible) { grid-template-columns: 1fr 1.22fr; --seam: 45% }
   .or { transition: left .5s cubic-bezier(.2,.8,.2,1) }
   .go .ar { transition: transform .25s } .half:hover .go .ar { transform: translateX(4px) }
   .cvut .sig .w { animation: drift 9s linear infinite } .cvut .sig .w2 { animation: drift 14s linear infinite reverse }
   .vse .blob { animation: float 16s ease-in-out infinite alternate }
   .prog .bar i { transition: width .9s cubic-bezier(.2,.8,.2,1) }
+}
+/* Половина расширяется только при настоящем наведении мышью и на широком экране.
+   На телефоне касание оставляет :hover «залипшим», и страница перестраивалась в две узкие колонки прямо под пальцем.
+   Текст и кнопка ČVUT при этом стоят на месте: отступ слева компенсирует сдвиг шва (0,5 − 1/2,22 ≈ 4,955vw),
+   иначе кнопка уезжала из-под курсора. */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .split { transition: grid-template-columns .5s cubic-bezier(.2,.8,.2,1) }
+  .cvut, .cvut > :not(.sig):not(.mine) { transition: padding-left .5s cubic-bezier(.2,.8,.2,1), margin-left .5s cubic-bezier(.2,.8,.2,1) }
+  .split:has(.vse:hover), .split:has(.vse:focus-visible) { grid-template-columns: 1.22fr 1fr; --seam: 55% }
+  .split:has(.cvut:hover), .split:has(.cvut:focus-visible) { grid-template-columns: 1fr 1.22fr; --seam: 45% }
+  .split:has(.vse:hover) .cvut, .split:has(.vse:focus-visible) .cvut { padding-left: max(0px, calc(clamp(24px, 5vw, 72px) - 4.955vw)) }
+  /* на широких экранах отступ меньше сдвига шва — остаток добирает отрицательное поле у содержимого */
+  .split:has(.vse:hover) .cvut > :not(.sig):not(.mine), .split:has(.vse:focus-visible) .cvut > :not(.sig):not(.mine) { margin-left: min(0px, calc(clamp(24px, 5vw, 72px) - 4.955vw)) }
+  .split:has(.cvut:hover) .cvut, .split:has(.cvut:focus-visible) .cvut { padding-left: calc(clamp(24px, 5vw, 72px) + 4.955vw) }
 }
 @keyframes drift { to { transform: translateX(-200px) } }
 @keyframes float { to { transform: translate(-60px, 40px) scale(1.08) } }
