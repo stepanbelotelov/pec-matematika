@@ -1,5 +1,5 @@
 /* PEC · визуальный тренажёр «Единичная окружность» (окно #kruh-<тема>).
- * Кнопка «Окружность» — в карточке текущей темы и в строке темы в индексе тем (темы — в TOPICS ниже).
+ * Кнопка «Окружность» — в карточке текущей темы и в карточке станции на пути курса (темы — в TOPICS ниже).
  * Файл НЕ генерируется gen.py — правится вручную. Его подключает assets/extras.js.
  *
  * Три режима:
@@ -410,7 +410,7 @@
     s.append(sv("line", { x1: 0, y1: 0, x2: p[0], y2: p[1], "class": "rad" }), sv("circle", { cx: p[0], cy: p[1], r: .11, "class": "mk" }));
     return s;
   }
-  // кнопка «Окружность» — в карточке текущей темы и в строке темы в индексе тем
+  // кнопка «Окружность» — в карточке текущей темы и в карточке станции на пути курса
   var linkBtn = g("linkBtn"), renderWeek0 = g("renderWeek"), renderList0 = g("renderList"), latest = g("latest");
   function btnIcon(b) { var m = mini(); m.setAttribute("class", "kx-ico"); b.prepend(m); return b; }
   if (typeof linkBtn === "function" && typeof renderWeek0 === "function") {
@@ -421,7 +421,17 @@
     };
     try { window.renderWeek(); } catch (e) {}
   }
-  if (typeof linkBtn === "function" && typeof renderList0 === "function") {
+  var pcPop0 = g("pcPop");
+  if (typeof linkBtn === "function" && typeof pcPop0 === "function") {
+    // «Путь курса»: чип в карточке станции (pcPop вызывается из pcStation — перехватываем глобальную функцию)
+    window.pcPop = function (n, st, t) {
+      var p = pcPop0.apply(this, arguments), acts = p && p.querySelector(".pc-acts");
+      if (acts && t && TOPICS[n]) acts.append(btnIcon(linkBtn("chip kx-btn", HASH + n, "Окружность")));
+      return p;
+    };
+    if (typeof renderList0 === "function" && document.querySelector("#months .pc-pop")) { try { renderList0(); } catch (e) {} }
+  } else if (typeof linkBtn === "function" && typeof renderList0 === "function") {
+    // старая разметка: список тем по месяцам
     window.renderList = function () {
       renderList0.apply(this, arguments);
       document.querySelectorAll("#months .tl-row").forEach(function (row) {
