@@ -991,6 +991,27 @@ body.line-cvut { --faint: #7A8FA4 }
   .line-vse .calc-keys { gap: 4px; padding: 6px }
   .calc:not([hidden]) ~ .tooldock { display: none }
 }
+
+/* ===== Инструменты: одна круглая кнопка в углу вместо полосы и рейки ===== */
+.tooldock, .tooldock:not(.over), .tooldock.over { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: none;
+  flex-direction: column; align-items: flex-end; gap: 8px; padding: 0; background: none; border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none }
+.tooldock > * { pointer-events: auto }
+body.has-dock { padding-bottom: 0 }
+.tooldock .tl-fab.calc-fab { width: 48px; height: 48px; min-height: 48px; padding: 0; flex: none; justify-content: center; border-radius: 50%; box-shadow: 0 8px 24px -10px rgba(0,0,0,.6) }
+.tooldock .tl-fab svg.tl-ico { width: 24px; height: 24px; margin: 0 }
+.tooldock .tl-fab .tl-x { display: none; font: 400 26px/1 var(--f-body, system-ui) }
+.tooldock.open .tl-fab .tl-ico { display: none }
+.tooldock.open .tl-fab .tl-x { display: block }
+.tooldock .tl-menu { display: flex; flex-direction: column; align-items: flex-end; gap: 8px }
+.tooldock .tl-menu[hidden] { display: none }
+.tooldock .tl-menu .calc-fab.calc-fab { position: static; width: auto; height: auto; min-height: 44px; padding: 10px 16px; flex: none; justify-content: flex-start; box-shadow: 0 8px 24px -10px rgba(0,0,0,.6) }
+.tooldock .tl-menu .calc-fab.calc-fab .lb { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap }
+.tooldock .tl-menu .calc-fab[hidden] { display: none }
+.line-vse .tooldock .tl-menu .calc-fab.calc-fab, .line-vse .tooldock .tl-fab.calc-fab { box-shadow: 0 12px 30px -12px rgba(15,15,18,.55) }
+.line-cvut .tooldock .tl-fab.calc-fab { border-radius: 0 }
+/* поверх ответов ДЗ на телефоне кнопка поднята, как раньше иконки */
+@media (max-width: 600px) { .tooldock.over { bottom: calc(env(safe-area-inset-bottom, 0px) + 80px) } }
+@media (min-width: 1260px) { .tooldock:not(.over) ~ .calc, .calc { right: 80px; bottom: 24px } }
 </style>
 
 </head><body><!--BODY-->
@@ -2838,7 +2859,22 @@ function buildCalc() {
   const gfab = el("button", "calc-fab gfab"); gfab.type = "button"; gfab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12h21M4.5 2v20" stroke-width="1.3" opacity=".5"/><path d="M6 3.5Q14 27 22 3.5" stroke-width="2.2"/></svg> <span class="lb">Графики</span>'; gfab.title = "Графики функций"; gfab.setAttribute("aria-label", "Графики функций");
   gfab.addEventListener("click", () => { toggle(false); if (!$("viewer").hidden && current) setGraph(true); else go("grafy"); });
   const dock = el("aside", "tooldock"); dock.setAttribute("aria-label", "Инструменты");
-  dock.append(gfab, fab);
+  // одна круглая кнопка «Инструменты» вместо постоянной полосы; пункты — в маленьком меню над ней
+  const menu = el("div", "tl-menu"); menu.id = "tl-menu"; menu.hidden = true; menu.append(gfab, fab);
+  const tfab = el("button", "calc-fab tl-fab"); tfab.type = "button"; tfab.title = "Инструменты: графики и калькулятор";
+  tfab.setAttribute("aria-label", "Инструменты: графики и калькулятор"); tfab.setAttribute("aria-expanded", "false"); tfab.setAttribute("aria-controls", "tl-menu");
+  tfab.innerHTML = '<svg class="tl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5Q7 1 11 12.5" stroke-width="2.1"/><path d="M17.5 3.5v7M14 7h7M14.5 15.5l6 6M20.5 15.5l-6 6M3 18.5h8" stroke-width="2.1"/></svg><span class="tl-x" aria-hidden="true">×</span>';
+  const menuOpen = (open) => { menu.hidden = !open; tfab.setAttribute("aria-expanded", String(open)); dock.classList.toggle("open", open); };
+  tfab.addEventListener("click", () => {
+    const items = [gfab, fab].filter((b) => !b.hidden);
+    if (items.length === 1 && menu.hidden) { items[0].click(); return; } // остался один инструмент — сразу он
+    menuOpen(menu.hidden); if (!menu.hidden) items[0].focus();
+  });
+  [gfab, fab].forEach((b) => b.addEventListener("click", () => menuOpen(false)));
+  document.addEventListener("click", (e) => { if (!menu.hidden && !dock.contains(e.target)) menuOpen(false); });
+  dock.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { e.stopPropagation(); menuOpen(false); tfab.focus(); } });
+  window.addEventListener("hashchange", () => menuOpen(false));
+  dock.append(menu, tfab);
   document.body.append(pane, dock);
   const syncOver = () => dock.classList.toggle("over", !$("viewer").hidden || !$("sheetwrap").hidden);
   const mo = new MutationObserver(syncOver); ["viewer", "sheetwrap"].forEach((id) => mo.observe($(id), { attributes: true, attributeFilter: ["hidden"] })); syncOver();
