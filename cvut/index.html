@@ -1043,11 +1043,25 @@ body.has-dock { padding-bottom: 0 }
 /* поверх ответов ДЗ на телефоне кнопка поднята, как раньше иконки */
 @media (max-width: 600px) { .tooldock.over { bottom: calc(env(safe-area-inset-bottom, 0px) + 80px) } }
 @media (min-width: 1260px) { .tooldock:not(.over) ~ .calc, .calc { right: 80px; bottom: 24px } }
+
+/* ===== Ссылка «← Выбор линии» на главный экран (VŠE / ČVUT) ===== */
+.to-home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap }
+.to-home, .to-home svg { flex: none }
+.to-home:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.line-cvut .statusbar .to-home { color: var(--fg); min-height: 40px; margin-block: -14px; padding-inline: 0 4px }
+.line-cvut .statusbar .to-home:hover { color: var(--accent) }
+.line-vse .topnav .to-home { min-height: 40px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); font-size: 14px; font-weight: 600; background: color-mix(in srgb, var(--paper) 70%, transparent) }
+.line-vse .topnav .to-home:hover { border-color: var(--fg) }
+@media (max-width: 760px) {
+  .line-vse .topnav .wrap { gap: 12px }
+  .line-vse .topnav .to-home { width: 40px; padding: 0; justify-content: center }
+  .line-vse .topnav .to-home .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+}
 </style>
 
 </head><body><!--BODY-->
 <script>(function(){var f=function(){document.body.classList.add("line-cvut")};document.body?f():document.addEventListener("DOMContentLoaded",f)})()</script>
-<div class="statusbar" role="region" aria-label="Статус курса"><div class="wrap"><span class="live">PEC · Laboratoř</span><span>Linie ČVUT</span><span class="hide">135 мин / занятие</span><span class="sp"></span><span class="hide">FIT · FEL · FBMI · FJFI</span><span id="hero-date"></span></div></div>
+<div class="statusbar" role="region" aria-label="Статус курса"><div class="wrap"><a class="to-home" href="../"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span class="t">Выбор линии</span></a><span class="live">PEC · Laboratoř</span><span>Linie ČVUT</span><span class="hide">135 мин / занятие</span><span class="sp"></span><span class="hide">FIT · FEL · FBMI · FJFI</span><span id="hero-date"></span></div></div>
 <header class="wrap hero">
   <div>
     <div class="lbl">Подготовительный курс · математика</div>
