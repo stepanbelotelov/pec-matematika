@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Переносит темы 13–16 (лекции, ДЗ, скрипты проверки) в папку курса PEC на вашем компьютере.
+"""Переносит темы 13–17 (лекции, ДЗ, скрипты проверки) в папку курса PEC на вашем компьютере.
 
 Запуск из распакованного архива:
     python3 sync_pec.py /путь/к/PEC            # только показывает, что будет сделано
     python3 sync_pec.py /путь/к/PEC --apply    # делает
 
 Что делает (по правилам CLAUDE_CODE.md):
-  1. Ваши старые папки 13_…–16_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
+  1. Ваши старые папки 13_…–17_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
   2. Копирует новые папки 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/, 16_Komplexni_cisla/
-     и _pro_lekci_17/ (заготовка тождества Эйлера для лекции 17).
+     и 17_Goniometricky_tvar_komplexniho_cisla/ (тема 17 написана, но НЕ открыта на сайте;
+     заготовка _pro_lekci_17/ с тождеством Эйлера уже вставлена в лекцию 17 ČVUT).
   3. Кладёт стиль новых лекций как _Styl/pec2.sty — ваш _Styl/pec.sty не трогается.
   4. _Web/gen.py: "upto" → 16 для обеих линий (старая версия — в _archiv/): на сайте открыты темы до 16.
-     Следующие темы открываются только по команде преподавателя.
+     Тема 17 и следующие открываются только по команде преподавателя (тогда "upto" → 17).
   5. Kurz_CVUT.tex и Kurz_VSE.tex не трогает (книги собираются с вашим pec.sty, а новые лекции — с pec2.sty).
   6. README.md: запись в журнал.
 Ничего не удаляет; каждый изменённый файл сначала копируется в _archiv/ с датой в имени.
@@ -21,7 +22,7 @@ import os, re, sys, shutil, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOPICS = ["13_Logaritmicke_rovnice_a_nerovnice", "14_Goniometricke_funkce",
           "15_Goniometricke_rovnice_a_nerovnice", "16_Komplexni_cisla",
-          "_pro_lekci_17"]   # заготовка «e^{iπ}+1=0» для лекции 17 ČVUT
+          "17_Goniometricky_tvar_komplexniho_cisla"]   # 17 — написана, не открыта (upto остаётся 16)
 LECTURES_UNUSED = {"CVUT": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_CVUT",
                      "14_Goniometricke_funkce/Lekce_14_Goniometricke_funkce_CVUT"],
             "VSE": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_VSE",
@@ -34,7 +35,9 @@ JOURNAL = (f"\n- {TODAY} — Темы 13 «Logaritmické rovnice a nerovnice» �
            "Написаны темы 15 «Goniometrické rovnice a nerovnice» и 16 «Komplexní čísla» (лекции и ДЗ, обе линии; "
            "check_15.py, check_16.py); обе открыты (PR #29, #30). "
            "На сайте черта сопряжения \\overline теперь рисуется рамкой сверху (функция fixOverlines в index.html). "
-           "Старые версии папок 13–16 — в `_archiv/`.\n")
+           "Написана тема 17 «Goniometrický tvar komplexního čísla. Moivreova věta» (лекции ČVUT и VŠE, ДЗ обеих линий; "
+           "check_17.py), в лекцию 17 ČVUT вставлен výhled «e^{iπ}+1=0». Тема 17 на сайте НЕ открыта (upto = 16). "
+           "Старые версии папок 13–17 — в `_archiv/`.\n")
 
 def main():
     if len(sys.argv) < 2:
@@ -85,13 +88,13 @@ def main():
     # 5. Kurz_*.tex — НЕ меняем: книги грузят ваш _Styl/pec.sty, а новые лекции написаны для pec2.sty
     #    (имена команд частично совпадают, поэтому подключить оба стиля в одной книге нельзя).
     plan.append("Kurz_CVUT.tex / Kurz_VSE.tex не меняются: новые лекции собраны со стилем pec2.sty. "
-                "Чтобы добавить их в книгу, нужно сначала перевести лекции на ваш pec.sty (или собрать книгу 13–16 отдельно).")
+                "Чтобы добавить их в книгу, нужно сначала перевести лекции на ваш pec.sty (или собрать книгу 13–17 отдельно).")
 
     # 6. README
     rd = os.path.join(pec, "README.md")
     if os.path.exists(rd):
         r = open(rd, encoding="utf-8").read()
-        if "открыты лекции и ДЗ 13–16 (PR #25–#30)" not in r:
+        if "Написана тема 17 «Goniometrický tvar" not in r:
             archive(rd); plan.append("README.md: запись в журнал")
             if apply: open(rd, "a", encoding="utf-8").write(JOURNAL)
     else:

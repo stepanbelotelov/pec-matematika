@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{17}
+\pecnovyvzhled
+% Карта выводов темы 17 продолжает карту лекции 16 (VŠE): D, K1–K7 → K8–K11
+\newcommand\Kv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}K#1}}
+\newcommand\rovnaK[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}K#1}}{=}}}
+
+\begin{document}
+
+\peczahlavi{Goniometrický tvar komplexního čísla. Moivreova věta}{PROSINEC}{Модуль и аргумент; умножение и деление в гониометрическом виде; формула Муавра для степеней; сколько корней у уравнения $z^n=w$}
+\gdef\pecnazev{Goniometrický tvar. Moivreova věta}% короткое имя для колонтитула
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (90 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+6 мин & Na úvod: $(1+i)^8$ по рисунку & 3 мин & Matematická pauza (поворот спрайта) \\
+4 мин & Opakování 16 — по памяти & 10 мин & Blok III: Moivre \Kv{10}, пример 4 \\
+20 мин & Blok I: \Kv8, примеры 1–2 & 8 мин & Blok IV: $z^n=w$, \Kv{11} \\
+15 мин & Blok II: \Kv9, пример 3 & 24 мин & Najdi chybu, úlohy 1–12, Shrnutí \\
+\end{tabularx}
+\smallskip
+Главное: у комплексного числа есть длина $|z|$ и угол $\varphi$; при умножении длины умножаются, углы складываются. В программе VŠE нет формул сложения синуса и косинуса, поэтому \Kv9 не доказываем, а проверяем на примере (Objevná úloha B) и объясняем рисунком. Нужна только таблица значений $\sin$, $\cos$ из лекции 14 — пусть лежит перед глазами. У тестов кафедры математики VŠE этой темы нет; она нужна тем, кто сдаёт ещё на VUT, ČZU или технические программы (úlohy 11–12 — из теста VUT FSI). Темп спокойный: главное — переход $a+bi\leftrightarrow r(\cos\varphi+i\sin\varphi)$ и формула Муавра.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: \texorpdfstring{$(1+i)^8$}{(1+i)\^{}8} PODLE OBRÁZKU}
+\begin{minipage}[t]{0.55\linewidth}
+На рисунке — точки $1,\ (1+i),\ (1+i)^2,\ \dots,\ (1+i)^5$ в гауссовой плоскости (лекция 16). Посчитайте их сами по \Kv2: $(1+i)^2=2i$, $(1+i)^3=2i(1+i)=-2+2i$, \dots\\[2pt]
+\textbf{Вопрос к группе:} куда попадёт $(1+i)^8$? Сначала угадайте.\\
+\textbf{A)} $16$\qquad \textbf{B)} $-16$\qquad \textbf{C)} $16\,i$\qquad \textbf{D)} $8+8i$
+
+\smallskip
+\textbf{Разбор.} Каждое умножение на $1+i$ \emph{поворачивает} точку на $45^\circ$ и \emph{растягивает} в $\sqrt2$ раз. Восемь умножений: поворот на $8\cdot45^\circ=360^\circ$ — полный оборот, точка снова на положительной полуоси; длина $\left(\sqrt2\right)^8=16$. Ответ \textbf{A}: $(1+i)^8=16$. Проверка: $(1+i)^8=\left((1+i)^2\right)^4=(2i)^4=16\,i^4=16$. \ok
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.62,font=\scriptsize]
+\draw[pecgrey!70,->] (-4.8,0) -- (1.9,0) node[below] {Re};
+\draw[pecgrey!70,->] (0,-4.7) -- (0,2.6) node[left] {Im};
+\foreach \p in {(1,0),(1,1),(0,2),(-2,2),(-4,0),(-4,-4)} \draw[pecgrey,dashed] (0,0) -- \p;
+\draw[pecteal,thick] (1,0) -- (1,1) -- (0,2) -- (-2,2) -- (-4,0) -- (-4,-4);
+\foreach \p/\n/\pos in {(1,0)/0/below right,(1,1)/1/right,(0,2)/2/above right,(-2,2)/3/above,(-4,0)/4/above left,(-4,-4)/5/left}
+  \fill[pecteal] \p circle (2.6pt) node[\pos,black] {$\n$};
+\draw[pecamber,->,>=Stealth] (0.9,0) arc (0:45:0.9) node[pos=0.6,right,font=\tiny] {$45^\circ$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Подписи — показатель $n$ у $(1+i)^n$. Каждый шаг: поворот на $45^\circ$ и растяжение в $\sqrt2$ раз\par}
+\end{minipage}
+
+\textbf{Вывод.} Умножение комплексных чисел — это поворот и растяжение. Чтобы считать так, число записывают длиной и углом: это goniometrický tvar.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{VUT FSI} (2014, 2017): «прочитать» число $\cos\pi+i\sin\pi$ — úloha 11.
+\item \textbf{VUT FSI}: сколько корней у $x^4+1=0$ в $\mathbb C$ — úloha 12.
+\item Большие степени вроде $(1+i)^{10}$ или $(\sqrt3+i)^6$ — без формулы Муавра это 10 умножений, с ней — одна строка.
+\end{enumerate}
+\end{tabbox}
+
+\begin{tabbox}{OPAKOVÁNÍ: LEKCE 16 (4 минуты, по памяти)}
+a) $(1+i)^2$.\qquad b) $\left|1+\sqrt3\,i\right|$.\qquad c) $i^3$.\qquad d) $\cos\dfrac\pi3$ a $\sin\dfrac\pi3$ (lekce 14).
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — задача-близнец сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Карта выводов продолжается: формулы \Kv8–\Kv{11}. Úlohy 1–10 — vlastní úlohy, 11–12 — из вступительных тестов.\par}
+
+\section{Blok I: Absolutní hodnota a argument}
+
+\begin{objevna}{A}{Délka a směr}
+Vyznačte v Gaussově rovině čísla $1+i$, \ $2i$ \ a \ $-3$. U každého určete vzdálenost od $0$ a úhel mezi jeho polopřímkou (z bodu $0$) a kladnou poloosou Re. Úhel měřte proti směru hodinových ručiček.
+\end{objevna}
+
+\begin{minipage}[t]{0.6\linewidth}
+Точку $[a;b]$ можно задать не координатами, а \textbf{длиной} $r=|z|$ (\Kv6) и \textbf{углом} $\varphi$. Точка единичной окружности под углом $\varphi$ — это $[\cos\varphi;\sin\varphi]$ (лекция 14). Растянем её в $r$ раз: $a=r\cos\varphi$, $b=r\sin\varphi$.
+
+\begin{vzorec}{K8}{z K6 a definice $\sin$, $\cos$ (lekce 14)}
+$z=a+bi\ne0$: \qquad $z=|z|\,(\cos\varphi+i\sin\varphi)$\\[2pt]
+$\cos\varphi=\dfrac a{|z|},\quad \sin\varphi=\dfrac b{|z|}$, \qquad $\varphi\in\langle0;2\pi)$ — \textbf{argument} čísla $z$
+\end{vzorec}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{2pt}
+\begin{tikzpicture}[scale=0.95,font=\scriptsize]
+\draw[pecgrey!70,->] (-0.5,0) -- (3.6,0) node[below] {Re};
+\draw[pecgrey!70,->] (0,-0.4) -- (0,2.6) node[left] {Im};
+\draw[pecgrey,dashed] (1,0) arc (0:90:1);
+\draw[pecteal,thick,->] (0,0) -- (3,2);
+\fill[pecteal] (3,2) circle (2pt) node[above right] {$z=a+bi$};
+\draw[pecgrey,dashed] (3,0) -- (3,2) node[midway,right] {$b=r\sin\varphi$};
+\node[below] at (1.9,0) {$a=r\cos\varphi$};
+\node[pecteal,above left] at (1.6,1.07) {$r=|z|$};
+\draw[pecamber,->,>=Stealth] (0.7,0) arc (0:33.7:0.7) node[pos=0.55,right,font=\tiny] {$\varphi$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}$a$ и $b$ — катеты, $r$ — гипотенуза прямоугольного треугольника\par}
+\end{minipage}
+
+\begin{priklad}{1}{z algebraického do goniometrického tvaru}
+a) $z=1+i$: \ $|z|=\sqrt2$, \ $\cos\varphi=\frac1{\sqrt2}=\frac{\sqrt2}2$, $\sin\varphi=\frac{\sqrt2}2$ \ $\Rightarrow$ \ $\varphi=\frac\pi4$: \quad $1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$.\\
+b) $z=-1+\sqrt3\,i$: \ $|z|=2$, \ $\cos\varphi=-\frac12$, $\sin\varphi=\frac{\sqrt3}2$ \ $\Rightarrow$ \ II. kvadrant, $\varphi=\frac{2\pi}3$: \quad $z=2\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)$.\\
+c) $z=-5$: \ $|z|=5$, \ $\cos\varphi=-1$, $\sin\varphi=0$ \ $\Rightarrow$ \ $\varphi=\pi$: \quad $-5=5(\cos\pi+i\sin\pi)$.
+\proc{в b) $\cos\varphi<0$, $\sin\varphi>0$. В какой четверти лежит точка и почему угол не $\frac\pi3$?}
+\end{priklad}
+
+\begin{tedty}{1}
+Zapište v goniometrickém tvaru: a) $4i$;\quad b) $1-i$;\quad c) $\sqrt3+i$.
+\end{tedty}
+
+\begin{priklad}{2}{z goniometrického do algebraického tvaru}
+$2\left(\cos\frac{5\pi}6+i\sin\frac{5\pi}6\right)=2\left(-\frac{\sqrt3}2+\frac12\,i\right)=-\sqrt3+i$.
+\proc{почему $-2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$ — \emph{не} goniometrický tvar, хотя это то же число?}
+\end{priklad}
+
+\begin{tedty}{2}
+Převeďte na algebraický tvar: a) $4\left(\cos\frac\pi3+i\sin\frac\pi3\right)$;\quad b) $3\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$.
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: DVĚ PASTI}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item \textbf{Четверть.} Угол определяют \emph{оба} числа: $\cos\varphi$ и $\sin\varphi$. У $1+i$ угол $\frac\pi4$, у $-1-i$ — $\frac{5\pi}4$, хотя $\frac ba=1$ в обоих случаях. Нарисуйте точку!
+\item \textbf{Вид записи.} Goniometrický tvar — это $r(\cos\varphi+i\sin\varphi)$ с $r>0$, одним углом и знаком «$+$». У отрицательного числа угол $\pi$: $-5=5(\cos\pi+i\sin\pi)$.
+\end{itemize}
+\end{tabbox}
+
+\section{Blok II: Násobení a dělení}
+
+\begin{objevna}{B}{Co se děje s úhly?}
+$1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$ a $i=1\cdot\left(\cos\frac\pi2+i\sin\frac\pi2\right)$. Spočítejte algebraicky součin $(1+i)\cdot i$ a zapište ho v goniometrickém tvaru. Jakou má absolutní hodnotu a jaký argument? Porovnejte s argumenty a absolutními hodnotami činitelů.
+\end{objevna}
+
+\begin{vzorec}{K9}{z K2 a součtových vzorců}
+$r_1(\cos\alpha+i\sin\alpha)\cdot r_2(\cos\beta+i\sin\beta)=r_1r_2\bigl(\cos(\alpha+\beta)+i\sin(\alpha+\beta)\bigr)$\\[2pt]
+$\dfrac{r_1(\cos\alpha+i\sin\alpha)}{r_2(\cos\beta+i\sin\beta)}=\dfrac{r_1}{r_2}\bigl(\cos(\alpha-\beta)+i\sin(\alpha-\beta)\bigr)$\\[2pt]
+Násobení: absolutní hodnoty \textbf{násobíme}, argumenty \textbf{sčítáme}. \ Dělení: dělíme a odčítáme.
+\end{vzorec}
+{\small\textbf{Откуда это.} Перемножим скобки по \Kv2: получатся выражения $\cos\alpha\cos\beta-\sin\alpha\sin\beta$ и $\sin\alpha\cos\beta+\cos\alpha\sin\beta$. Это формулы косинуса и синуса суммы — их доказывают в старших классах гимназии, но к экзамену VŠE они не нужны. Нам достаточно проверки на примере (Objevná B) и рисунка: умножение на число с модулем 1 — это поворот.\par}
+
+\begin{priklad}{3}{součin a podíl}
+a) $2\left(\cos\frac\pi6+i\sin\frac\pi6\right)\cdot3\left(\cos\frac\pi3+i\sin\frac\pi3\right)\rovnaK9 6\left(\cos\frac\pi2+i\sin\frac\pi2\right)=6i$.\\
+b) $\dfrac{6(\cos\pi+i\sin\pi)}{2\left(\cos\frac\pi2+i\sin\frac\pi2\right)}\rovnaK9 3\left(\cos\frac\pi2+i\sin\frac\pi2\right)=3i$.\quad Проверка: $\frac{-6}{2i}=\frac{-3}{i}=3i$ (\Kv5). \ok
+\proc{умножение на $i$ поворачивает точку на $90^\circ$. Куда перейдёт точка $[2;1]$ при умножении на $i$?}
+\end{priklad}
+
+\begin{tedty}{3}
+a) $4\left(\cos\frac\pi8+i\sin\frac\pi8\right)\cdot2\left(\cos\frac{3\pi}8+i\sin\frac{3\pi}8\right)$;\qquad b) $\dfrac{6\left(\cos\frac{4\pi}3+i\sin\frac{4\pi}3\right)}{3\left(\cos\frac\pi3+i\sin\frac\pi3\right)}$. \ Výsledek v algebraickém tvaru.
+\end{tedty}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: JAK POČÍTAČ OTÁČÍ OBRÁZKY}
+Чтобы повернуть картинку в игре на $30^\circ$, программа хранит каждую точку $[x;y]$ как число $x+yi$ и умножает его на $\cos30^\circ+i\sin30^\circ=\frac{\sqrt3}2+\frac12\,i$ (\Kv9). Одно умножение — и точка повёрнута.\\
+\textbf{Вопросы классу:} 1) Куда перейдёт точка $[2;0]$? 2) Сколько поворотов на $30^\circ$ вернут картинку на место?
+\end{tabbox}
+
+\section{Blok III: Moivreova věta}
+
+\begin{vzorec}{K10}{z K9: $n$-krát násobíme stejné číslo}
+\textbf{Moivreova věta:} \qquad $\bigl[r(\cos\varphi+i\sin\varphi)\bigr]^n=r^n(\cos n\varphi+i\sin n\varphi)$, \qquad $n\in\mathbb N$
+\end{vzorec}
+\begin{dukaz}
+По \Kv9 при каждом умножении на $z$ модуль умножается на $r$, а к углу прибавляется $\varphi$. После $n$ умножений: модуль $r^n$, угол $n\varphi$.
+\end{dukaz}
+
+\begin{priklad}{4}{mocniny}
+a) $(1+i)^8=\left[\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)\right]^8\rovnaK{10}\left(\sqrt2\right)^8(\cos2\pi+i\sin2\pi)=16$ \ (введение).\\
+b) $\sqrt3+i=2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$; \ $(\sqrt3+i)^6\rovnaK{10}2^6(\cos\pi+i\sin\pi)=-64$.
+\proc{почему нельзя написать $(\sqrt3+i)^6=\sqrt3^{\,6}+i^6$?}
+\end{priklad}
+
+\begin{tedty}{4}
+a) $(1-i)^4$;\qquad b) $\left(\cos\frac\pi5+i\sin\frac\pi5\right)^{10}$.
+\end{tedty}
+
+\section{Blok IV: Kolik řešení má \texorpdfstring{$z^n=w$}{z\^{}n=w}?}
+
+\begin{minipage}[t]{0.62\linewidth}
+\begin{vzorec}{K11}{z K10}
+Rovnice $z^n=w$ ($w\ne0$) má v $\mathbb C$ právě $n$ řešení. Všechna mají absolutní hodnotu $\sqrt[n]{|w|}$ a leží ve vrcholech pravidelného $n$-úhelníku se středem v~$0$; sousední se liší o úhel $\frac{2\pi}n$.
+\end{vzorec}
+\begin{priklad}{5}{$z^4=16$}
+$|z|=\sqrt[4]{16}=2$; jedno řešení je $z=2$. Ostatní dostaneme otáčením o $\frac{2\pi}4=\frac\pi2$ (násobením $i$): \ $2i$, \ $-2$, \ $-2i$. \ Výsledek: $z\in\{2;\,2i;\,-2;\,-2i\}$ — čtverec.
+\proc{проверьте по \Kv3, что $(2i)^4=16$.}
+\end{priklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{4pt}
+\begin{tikzpicture}[scale=0.72,font=\scriptsize]
+\draw[pecgrey!70,->] (-2.7,0) -- (2.8,0) node[below] {Re};
+\draw[pecgrey!70,->] (0,-2.6) -- (0,2.7) node[left] {Im};
+\draw[pecgrey,dashed] (0,0) circle (2);
+\draw[pecteal,thick] (2,0) -- (0,2) -- (-2,0) -- (0,-2) -- cycle;
+\fill[pecteal] (2,0) circle (2.4pt) node[below right] {$2$};
+\fill[pecteal] (0,2) circle (2.4pt) node[above right] {$2i$};
+\fill[pecteal] (-2,0) circle (2.4pt) node[below left] {$-2$};
+\fill[pecteal] (0,-2) circle (2.4pt) node[below right] {$-2i$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Řešení $z^4=16$: čtverec na kružnici o poloměru 2\par}
+\end{minipage}
+
+\begin{tedty}{5}
+a) Kolik řešení má rovnice $z^3=-8$ v $\mathbb C$? Které z nich je reálné?\qquad b) Najděte všechna řešení rovnice $z^4=1$.
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: TŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «$-1-i$: \ $\frac ba=1$, tedy $\varphi=\frac\pi4$ a $-1-i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$.»\\
+\textbf{Jana:} «$\left[2\left(\cos\frac\pi4+i\sin\frac\pi4\right)\right]^4=2(\cos\pi+i\sin\pi)=-2$.»\\
+\textbf{Lukáš:} «Rovnice $z^3=8$ má jediné řešení $z=2$.»\\[2pt]
+Найдите ошибку в каждом решении и укажите формулу (\Kv{…}), которая её исправляет.
+\end{tabbox}
+
+\section{Úlohy}
+
+\begin{uloha}{Úloha 1: Goniometrický tvar\vlastni}
+Goniometrický tvar čísla $2i$ je
+\optsL{$2(\cos0+i\sin0)$}{$2\left(\cos\frac\pi2+i\sin\frac\pi2\right)$}{$2(\cos\pi+i\sin\pi)$}{$2\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 2: Argument\vlastni}
+Argument $\varphi\in\langle0;2\pi)$ čísla $1+\sqrt3\,i$ je
+\opts{$\frac\pi6$}{$\frac{2\pi}3$}{$\frac\pi3$}{$\frac{5\pi}3$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 3: Algebraický tvar\vlastni}
+$4(\cos\pi+i\sin\pi)=$
+\opts{$-4$}{$4$}{$-4i$}{$4i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 4: Algebraický tvar\vlastni}
+$2\left(\cos\frac\pi4+i\sin\frac\pi4\right)=$
+\opts{$2+2i$}{$1+i$}{$\sqrt2-\sqrt2\,i$}{$1+\sqrt2\,i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 5: Součin\vlastni}
+$3\left(\cos\frac\pi5+i\sin\frac\pi5\right)\cdot2\left(\cos\frac{4\pi}5+i\sin\frac{4\pi}5\right)=$
+\opts{$5$}{$-5$}{$6$}{$-6$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 6: Podíl\vlastni}
+$\dfrac{8\left(\cos\frac\pi2+i\sin\frac\pi2\right)}{2\left(\cos\frac\pi6+i\sin\frac\pi6\right)}=$
+\opts{$4i$}{$2\sqrt3+2i$}{$2+2\sqrt3\,i$}{$6$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 7: Mocnina\vlastni}
+$\left(\cos\frac\pi4+i\sin\frac\pi4\right)^4=$
+\opts{$-1$}{$1$}{$i$}{$4i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 8: Šestá mocnina\vlastni}
+$(1+i)^6=$
+\opts{$8i$}{$8$}{$-8$}{$6+6i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 9: Absolutní hodnota mocniny\vlastni}
+$\left|(1+i)^{10}\right|=$
+\opts{$10$}{$1024$}{$10\sqrt2$}{$32$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha 10: Kořeny jedničky\vlastni}
+Všechna řešení rovnice $z^4=1$ v $\mathbb C$ jsou
+\opts{$\pm1$}{$\pm1$, $\pm i$}{$1$}{$\pm i$}{jiná odpověď}
+\end{uloha}
+
+\nadpis{Úlohy z přijímacích testů}
+{\small Условия — дословно из вступительных тестов VUT v Brně, FSI (тест на 1 балл за задачу).\par}
+
+\begin{uloha}{Úloha 11 --- VUT FSI, MATEMATIKA 2014, zadání č. 2 (úloha 11)}
+Komplexní číslo $\cos\pi+i\cdot\sin\pi$ je rovno
+\begin{tvrzeni}[a]
+\item $1$
+\item $i$
+\item $-1$
+\item $-i$
+\item $0$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 12 --- VUT FSI, MATEMATIKA 2014, zadání č. 4 (úloha 11)}
+Rovnice $x^4+1=0$ má v oboru komplexních čísel právě
+\begin{tvrzeni}[a]
+\item čtyři kořeny
+\item tři kořeny
+\item dva kořeny
+\item jeden kořen
+\item žádný kořen
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 2 a 4 (tytéž úlohy i v MATEMATICE 2017). Historie: A. de Moivre (1707, 1722).}
+
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+$z=|z|(\cos\varphi+i\sin\varphi)$, \ $\varphi\in\langle0;2\pi)$\\
+$\cos\varphi=\frac a{|z|}$, \ $\sin\varphi=\frac b{|z|}$ \ (pozor na kvadrant)\\
+$-r=r(\cos\pi+i\sin\pi)$\\
+$ri=r\left(\cos\frac\pi2+i\sin\frac\pi2\right)$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+Násobení: $|z_1z_2|=|z_1|\,|z_2|$, argumenty sečíst\\
+Dělení: $\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}$, argumenty odečíst\\
+Moivre: $z^n=r^n(\cos n\varphi+i\sin n\varphi)$\\
+$z^n=w\ne0$: $n$ řešení, pravidelný $n$-úhelník
+\end{minipage}
+\end{tabbox}
+
+\needspace{14\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & переводить $a+bi$ в goniometrický tvar (\Kv8) & пример 1 $\to$ úlohy 1, 2\\
+\zaskrtni & переводить goniometrický tvar в $a+bi$ & пример 2 $\to$ úlohy 3, 4, 11\\
+\zaskrtni & умножать и делить в goniometrickém tvaru (\Kv9) & пример 3 $\to$ úlohy 5, 6\\
+\zaskrtni & возводить в степень по формуле Муавра (\Kv{10}) & пример 4 $\to$ úlohy 7–9\\
+\zaskrtni & считать корни уравнения $z^n=w$ (\Kv{11}) & пример 5 $\to$ úlohy 10, 12\\
+\end{tabularx}
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 17 dostanete na samostatném listu. Příště: téma 18 „Posloupnosti“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+goniometrický tvar & тригонометрическая форма & Moivreova věta & формула Муавра \\
+argument komplexního čísla & аргумент комплексного числа & pravidelný $n$-úhelník & правильный $n$-угольник \\
+otočení & поворот & jednotková kružnice & единичная окружность \\
+proti směru hodinových ručiček & против часовой стрелки & kvadrant & четверть (координатная) \\
+\bottomrule
+\end{tabularx}}
+
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к úlohám 1–12 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Opakování & a) $2i$; b) $2$; c) $-i$; d) $\frac12$ a $\frac{\sqrt3}2$.\\
+Objevné A–B & A) $\sqrt2$, $\frac\pi4$; \ $2$, $\frac\pi2$; \ $3$, $\pi$. \ B) $(1+i)i=-1+i=\sqrt2\left(\cos\frac{3\pi}4+i\sin\frac{3\pi}4\right)$: модуль $\sqrt2\cdot1$, угол $\frac\pi4+\frac\pi2=\frac{3\pi}4$.\\
+Teď ty 1–2 & 1) a) $4\left(\cos\frac\pi2+i\sin\frac\pi2\right)$; b) $\sqrt2\left(\cos\frac{7\pi}4+i\sin\frac{7\pi}4\right)$; c) $2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$. \ 2) a) $2+2\sqrt3\,i$; b) $-3i$.\\
+Příklad 3 & Почему: $i(2+i)=-1+2i$, точка $[-1;2]$.\\
+Teď ty 3–4 & 3) a) $8\left(\cos\frac\pi2+i\sin\frac\pi2\right)=8i$; b) $2(\cos\pi+i\sin\pi)=-2$. \ 4) a) $(\sqrt2)^4(\cos7\pi+i\sin7\pi)=-4$; b) $\cos2\pi+i\sin2\pi=1$.\\
+Mat. pauza & 1) $2\left(\frac{\sqrt3}2+\frac12i\right)=\sqrt3+i$, точка $[\sqrt3;1]$. 2) $12$ (поворот на $360^\circ$).\\
+Teď ty 5 & a) 3 řešení, reálné je $-2$ (ещё $1\pm\sqrt3\,i$). \ b) $\pm1$, $\pm i$.\\
+Najdi chybu & Petr: точка в III четверти — угол $\frac{5\pi}4$ (\Kv8). Jana: модуль тоже в степень: $2^4=16$, ответ $-16$ (\Kv{10}). Lukáš: в $\mathbb C$ три решения: $2$ и $-1\pm\sqrt3\,i$ (\Kv{11}).\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–12]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 B & $|2i|=2$, bod na kladné poloose Im & 7 A & $\cos\pi+i\sin\pi$\\
+2 C & $|z|=2$, $\cos\varphi=\frac12$, $\sin\varphi=\frac{\sqrt3}2$ & 8 E & $8\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)=-8i$ — нет среди A–D\\
+3 A & $\cos\pi=-1$, $\sin\pi=0$ & 9 D & $(\sqrt2)^{10}=2^5$\\
+4 E & $2\cdot\frac{\sqrt2}2=\sqrt2$: $\sqrt2+\sqrt2\,i$ — нет среди A–D & 10 B & \Kv{11}: 4 řešení, čtverec\\
+5 D & $6(\cos\pi+i\sin\pi)$ & 11 c & $-1+0\cdot i$\\
+6 C & $4\left(\cos\frac\pi3+i\sin\frac\pi3\right)$ & 12 a & \Kv{11}: $n=4$\\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом (точно, sympy): \texttt{check\_17.py}.
+\end{ucitel}
+
+\end{document}

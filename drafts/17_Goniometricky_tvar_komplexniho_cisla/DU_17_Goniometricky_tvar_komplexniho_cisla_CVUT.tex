@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{17}
+\pecnovyvzhled
+\newcommand\Kv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}K#1}}
+
+\begin{document}
+
+\pecduzahlavi{Goniometrický tvar komplexního čísla. Moivreova věta}{модуль и аргумент, переход между формами, умножение и деление в гониометрическом виде, формула Муавра, уравнения $z^n=w$}
+\gdef\pecnazev{Goniometrický tvar. Moivreova věta}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 16) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи из настоящих тестов — обязательно & ≈ 25 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора, с таблицей значений $\sin$ и $\cos$ из лекции 14. Проверка: ответ из goniometrického tvaru переведите в $a+bi$ и сравните с подсчётом по \Kv2 (для небольших степеней).
+\item В решениях указаны формулы карты выводов лекций 16 и 17: \Kv1–\Kv{10} и \Kv{11}–\Kv{15}.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item Части A–C — vlastní úlohy; часть D — дословно из тестов VUT FSI и VUT FAST.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Goniometrický tvar}
+Goniometrický tvar čísla $2+2i$ je
+\optsL{$2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$}{$2\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$}{$2\sqrt2\left(\cos\frac{3\pi}4+i\sin\frac{3\pi}4\right)$}{$4\left(\cos\frac\pi4+i\sin\frac\pi4\right)$}{$2\sqrt2\left(\cos\frac\pi2+i\sin\frac\pi2\right)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Argument záporného čísla}
+Argument $\varphi\in\langle0;2\pi)$ čísla $-3$ je
+\opts{$0$}{$\frac\pi2$}{$\pi$}{$\frac{3\pi}2$}{číslo $-3$ argument nemá}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Ryze imaginární číslo}
+Goniometrický tvar čísla $-4i$ je
+\optsT{$4\left(\cos\frac\pi2+i\sin\frac\pi2\right)$}{$4(\cos\pi+i\sin\pi)$}{$2\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$}{$4\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$}{$4\left(\cos\frac{7\pi}4+i\sin\frac{7\pi}4\right)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Argument ve III. kvadrantu}
+Argument $\varphi\in\langle0;2\pi)$ čísla $-\sqrt3-i$ je
+\opts{$\frac\pi6$}{$\frac{5\pi}6$}{$\frac{7\pi}6$}{$\frac{11\pi}6$}{$\frac{4\pi}3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Algebraický tvar}
+$2\left(\cos\frac{3\pi}4+i\sin\frac{3\pi}4\right)=$
+\opts{$\sqrt2+\sqrt2\,i$}{$-\sqrt2+\sqrt2\,i$}{$-1+i$}{$\sqrt2-\sqrt2\,i$}{$-2+2i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Algebraický tvar}
+$6\left(\cos\frac{4\pi}3+i\sin\frac{4\pi}3\right)=$
+\opts{$-3-3\sqrt3\,i$}{$3-3\sqrt3\,i$}{$-3\sqrt3-3i$}{$-3+3\sqrt3\,i$}{$-6i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Součin}
+$2\left(\cos\frac\pi{12}+i\sin\frac\pi{12}\right)\cdot5\left(\cos\frac\pi4+i\sin\frac\pi4\right)=$
+\optsT{$7\left(\cos\frac\pi3+i\sin\frac\pi3\right)$}{$10i$}{$5\sqrt3+5i$}{$5+5\sqrt3\,i$}{$10$}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Podíl}
+$\dfrac{12\left(\cos\frac{7\pi}4+i\sin\frac{7\pi}4\right)}{4\left(\cos\frac\pi4+i\sin\frac\pi4\right)}=$
+\opts{$3i$}{$-3i$}{$-8i$}{$3$}{$-3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Mocnina jednotkového čísla}
+$\left(\cos\frac\pi{10}+i\sin\frac\pi{10}\right)^5=$
+\opts{$1$}{$-1$}{$-i$}{$5i$}{$i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Šestá mocnina}
+$(1-i)^6=$
+\opts{$-8i$}{$8$}{$8i$}{$6-6i$}{$-8$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Třetí mocnina}
+$\left(-1+\sqrt3\,i\right)^3=$
+\opts{$8$}{$-8$}{$8i$}{$-8i$}{$-1+3\sqrt3\,i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Absolutní hodnota součinu mocnin}
+$\left|(1+i)^4\cdot\left(\sqrt3-i\right)^2\right|=$
+\opts{$8$}{$32$}{$4$}{$16$}{$64$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Počet řešení}
+Kolik řešení má rovnice $z^5=-32$ v $\mathbb C$?
+\opts{$1$}{$2$}{$3$}{$4$}{$5$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Třetí odmocnina z $-1$}
+Všechna řešení rovnice $z^3=-1$ v $\mathbb C$ jsou
+\optsL{$-1$}{$-1$, \ $\frac12+\frac{\sqrt3}2i$, \ $\frac12-\frac{\sqrt3}2i$}{$\pm1$, \ $\pm i$}{$1$, \ $-\frac12+\frac{\sqrt3}2i$, \ $-\frac12-\frac{\sqrt3}2i$}{$-1$, \ $i$, \ $-i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 16}
+$\dfrac{2+i}{2-i}=$
+\opts{$1$}{$\frac{5+4i}3$}{$\frac{3+4i}5$}{$\frac{3-4i}5$}{$i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 16}
+Řešení rovnice $z^2+4z+8=0$ v $\mathbb C$ jsou
+\opts{$2\pm2i$}{$-2\pm4i$}{$-4\pm2i$}{$-2\pm\sqrt2\,i$}{$-2\pm2i$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Obrovská mocnina}
+Reálná část čísla $(1+i)^{2026}$ je
+\opts{$0$}{$2^{1013}$}{$-2^{1013}$}{$1$}{$2^{2026}$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Kdy je mocnina záporná?}
+Nejmenší $n\in\mathbb N$, pro které je $\left(\sqrt3+i\right)^n$ záporné reálné číslo, je
+\opts{$3$}{$6$}{$12$}{$2$}{$4$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Podíl mocnin}
+$\dfrac{(1+i)^9}{(1-i)^7}=$
+\opts{$i$}{$-2$}{$2i$}{$-2i$}{$2$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Součet kořenů}
+Součet všech řešení rovnice $z^6=64$ v $\mathbb C$ je
+\opts{$2$}{$12$}{$0$}{$6$}{$64$}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Čtverec v Gaussově rovině}
+Řešení rovnice $z^4=16i$ jsou vrcholy čtverce. Jeho obsah je
+\opts{$4$}{$16$}{$2$}{$8$}{$4\sqrt2$}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Číslo a jeho převrácená hodnota}
+Je-li $z=\cos\varphi+i\sin\varphi$, pak $z+\dfrac1z=$
+\opts{$2\cos\varphi$}{$2i\sin\varphi$}{$0$}{$1$}{$2$}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Vzorce pro trojnásobný úhel}
+Umocněte $(\cos\varphi+i\sin\varphi)^3$ dvakrát: podle \Kv{14} a podle binomické věty (\Kv2). Porovnáním reálných a imaginárních částí odvoďte vzorce pro $\cos3\varphi$ a $\sin3\varphi$ (jen pomocí $\cos\varphi$, resp.\ $\sin\varphi$). Ověřte je pro $\varphi=\frac\pi3$.
+\end{zajimava}
+
+\begin{zajimava}{C2}{Kořeny jedničky se vyruší}
+Dokažte, že součet všech $n$ řešení rovnice $z^n=1$ ($n\ge2$) je $0$. Nápověda: co se stane se součtem, když ho vynásobíte číslem $\cos\frac{2\pi}n+i\sin\frac{2\pi}n$? (Nebo: vzorec pro součet geometrické posloupnosti.)
+\end{zajimava}
+
+\begin{zajimava}{C3}{Kolik je $i^i$?}
+Podle Eulerova vzorce z výhledu lekce, $e^{i\varphi}=\cos\varphi+i\sin\varphi$, je $i=e^{i\pi/2}$. Spočítejte formálně $i^i=\left(e^{i\pi/2}\right)^i$. Je výsledek reálný? Kolik je přibližně? ($e^{1{,}5708}\approx4{,}81$.)
+\end{zajimava}
+
+\begin{zajimava}{C4}{Šestiúhelník}
+Pravidelný šestiúhelník se středem v počátku má jeden vrchol v bodě $1+i$. Najděte sousední vrchol (proti směru hodinových ručiček) v algebraickém tvaru. Rovnici $z^n=w$, jejímiž řešeními jsou všechny vrcholy, napište také.
+\end{zajimava}
+
+\cast{D}{Úlohy z testů vysokých škol}{≈ 25 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Все задачи — дословно из настоящих тестов; варианты сохранены (у FAST — четыре варианта a–d). Соседние варианты этих тестов разобраны в лекции (úlohy 17–20).
+\item D2, D3 — спрашивают только модуль: дробь считать не нужно, хватит \Kv8 и \Kv7. D4, D5 — степени $i$ (\Kv3) или формула Муавра: $i=\cos\frac\pi2+i\sin\frac\pi2$.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 3 (úloha 11, 1 bod)}
+Dělením komplexních čísel $\dfrac{1+i}i$ obdržíme
+\begin{tvrzeni}[a]
+\item $1-i$
+\item $1+i$
+\item $-1+i$
+\item $-1-i$
+\item $1$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VUT FAST, kombinovaný test z matematiky a fyziky (otázka 129)}
+Určete velikost (absolutní hodnotu) komplexního čísla $\dfrac{(1-i)(1+i)}{1-i\sqrt3}$
+\begin{tvrzeni}[a]
+\item $5$
+\item $3$
+\item $i$
+\item $1$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VUT FAST, kombinovaný test z matematiky a fyziky (otázka 128)}
+Určete velikost (absolutní hodnotu) komplexního čísla $\dfrac{1-2i}{1+i}\cdot(-i)$
+\begin{tvrzeni}[a]
+\item $1$
+\item $0$
+\item $5$
+\item $\dfrac{\sqrt{10}}2$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- VUT FSI, přijímací test MATEMATIKA 2017, zadání č. 2 (úloha 11, 1 bod)}
+$i^{2017}=$
+\begin{tvrzeni}[a]
+\item $1$
+\item $i$
+\item $-1$
+\item $-i$
+\item $0$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- VUT FAST, kombinovaný test z matematiky a fyziky (otázka 127)}
+Vypočtěte $1+i^4+i^5+i^9=$, kde $i$ je imaginární jednotka
+\begin{tvrzeni}[a]
+\item $2i$
+\item $i$
+\item $3$
+\item $2+2i$
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 3 (táž úloha i v roce 2017, zadání č. 6), a MATEMATIKA 2017, zadání č. 2; VUT v Brně, FAST — kombinovaný test z matematiky a fyziky, otázky 127–129. Úlohy A–C jsou vlastní.}
+
+{\small\textit{Příště: téma 18 „Posloupnosti“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- B}. $|z|=\sqrt8=2\sqrt2$, $\cos\varphi=\sin\varphi=\frac{\sqrt2}2$ (\Kv{11}). A — забыли модуль, D — сложили $2+2$.
+\item \textbf{A2~--- C}. Точка на отрицательной полуоси: $-3=3(\cos\pi+i\sin\pi)$.
+\item \textbf{A3~--- D}. $|z|=4$, $\cos\varphi=0$, $\sin\varphi=-1$. C — неверный модуль.
+\item \textbf{A4~--- C}. $|z|=2$, $\cos\varphi=-\frac{\sqrt3}2$, $\sin\varphi=-\frac12$ — III четверть. A — угол только по $\tg\varphi$.
+\item \textbf{A5~--- B}. $2\left(-\frac{\sqrt2}2+\frac{\sqrt2}2i\right)$.
+\item \textbf{A6~--- A}. $\cos\frac{4\pi}3=-\frac12$, $\sin\frac{4\pi}3=-\frac{\sqrt3}2$.
+\item \textbf{A7~--- D}. \Kv{12}: $10\left(\cos\frac\pi3+i\sin\frac\pi3\right)$, так как $\frac\pi{12}+\frac{3\pi}{12}=\frac\pi3$. A — модули сложили.
+\item \textbf{A8~--- B}. \Kv{13}: $3\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$.
+\item \textbf{A9~--- E}. \Kv{14}: $\cos\frac\pi2+i\sin\frac\pi2=i$.
+\item \textbf{A10~--- C}. $1-i=\sqrt2\left(\cos\frac{7\pi}4+i\sin\frac{7\pi}4\right)$; $8\left(\cos\frac{21\pi}2+i\sin\frac{21\pi}2\right)=8\left(\cos\frac\pi2+i\sin\frac\pi2\right)$. Проверка: $(1-i)^2=-2i$, $(-2i)^3=-8i^3=8i$.
+\item \textbf{A11~--- A}. $-1+\sqrt3\,i=2\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)$; $8(\cos2\pi+i\sin2\pi)=8$.
+\item \textbf{A12~--- D}. \Kv8, \Kv{14}: $\left(\sqrt2\right)^4\cdot2^2=4\cdot4$.
+\item \textbf{A13~--- E}. \Kv{15}: $n=5$, $w\ne0$.
+\item \textbf{A14~--- B}. $-1=\cos\pi+i\sin\pi$; углы $\frac\pi3$, $\pi$, $\frac{5\pi}3$ (\Kv{15}). D — корни уравнения $z^3=1$.
+\item \textbf{A15~--- C}. \Kv5: $\frac{(2+i)^2}{5}=\frac{3+4i}5$.
+\item \textbf{A16~--- E}. $D=16-32=-16$, \Kv9: $\frac{-4\pm4i}2$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- A}. $(1+i)^2=2i$, $(2i)^{1013}=2^{1013}\,i^{1013}=2^{1013}\,i$ ($1013=4\cdot253+1$) — чисто мнимое. Или: угол $2026\cdot\frac\pi4=506{,}5\,\pi$, т.\,е. $\frac\pi2$ по модулю $2\pi$.
+\item \textbf{B2~--- B}. Угол $n\cdot\frac\pi6$ должен быть равен $\pi+2k\pi$: наименьшее $n=6$, $(\sqrt3+i)^6=-64$. При $n=12$ — положительное $4096$.
+\item \textbf{B3~--- E}. $1+i=\sqrt2\left(\cos\frac\pi4+\dots\right)$, $1-i=\sqrt2\left(\cos\left(-\frac\pi4\right)+\dots\right)$: модуль $\frac{(\sqrt2)^9}{(\sqrt2)^7}=2$, угол $\frac{9\pi}4+\frac{7\pi}4=4\pi$.
+\item \textbf{B4~--- C}. Корни — вершины правильного шестиугольника с центром $0$, они разбиваются на пары противоположных: $z$ и $-z$.
+\item \textbf{B5~--- D}. $|z|=\sqrt[4]{16}=2$: вершины на окружности радиуса 2, диагональ квадрата 4, площадь $\frac{4\cdot4}2=8$.
+\item \textbf{B6~--- A}. \Kv{13}: $\frac1z=\cos(-\varphi)+i\sin(-\varphi)=\cos\varphi-i\sin\varphi=\overline z$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $(c+is)^3=c^3+3c^2is+3c(is)^2+(is)^3=(c^3-3cs^2)+i(3c^2s-s^3)$. Сравниваем с $\cos3\varphi+i\sin3\varphi$ и используем $s^2=1-c^2$: $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$, \ $\sin3\varphi=3\sin\varphi-4\sin^3\varphi$. Для $\varphi=\frac\pi3$: $4\cdot\frac18-\frac32=-1=\cos\pi$; $3\cdot\frac{\sqrt3}2-4\cdot\frac{3\sqrt3}8=0=\sin\pi$.
+\item \textbf{C2}. Пусть $S$ — сумма корней, $u=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$. Умножение на $u$ поворачивает многоугольник корней на $\frac{2\pi}n$ — каждый корень переходит в соседний, поэтому $uS=S$. Так как $u\ne1$, получаем $S=0$. (Иначе: $1+u+\dots+u^{n-1}=\frac{u^n-1}{u-1}=0$.)
+\item \textbf{C3}. $i^i=e^{i\cdot i\pi/2}=e^{-\pi/2}\approx\frac1{4{,}81}\approx0{,}208$ — вещественное число! (Строго говоря, у $i$ бесконечно много записей $e^{i(\pi/2+2k\pi)}$, поэтому у $i^i$ бесконечно много значений $e^{-\pi/2-2k\pi}$; $e^{-\pi/2}$ — главное.)
+\item \textbf{C4}. Умножаем на $\cos\frac\pi3+i\sin\frac\pi3=\frac12+\frac{\sqrt3}2i$: $(1+i)\left(\frac12+\frac{\sqrt3}2i\right)=\frac{1-\sqrt3}2+\frac{1+\sqrt3}2\,i$. Все вершины — корни $z^6=(1+i)^6=-8i$.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- a)}. $\frac{1+i}i=\frac{(1+i)(-i)}{1}=-i-i^2=1-i$ (\Kv5). Или: модуль $\sqrt2$, угол $\frac\pi4-\frac\pi2=-\frac\pi4$.
+\item \textbf{D2~--- d)}. \Kv8: $\frac{|1-i|\cdot|1+i|}{|1-i\sqrt3|}=\frac{\sqrt2\cdot\sqrt2}{2}=1$. Ловушки: c) $i$ — модуль не бывает мнимым.
+\item \textbf{D3~--- d)}. \Kv8: $\frac{|1-2i|}{|1+i|}\cdot|-i|=\frac{\sqrt5}{\sqrt2}\cdot1=\frac{\sqrt{10}}2$.
+\item \textbf{D4~--- b)}. $2017=4\cdot504+1$ (\Kv3). Или Муавр: $i^{2017}=\cos\frac{2017\pi}2+i\sin\frac{2017\pi}2$, а $\frac{2017\pi}2=504\cdot2\pi+\frac\pi2$.
+\item \textbf{D5~--- d)}. $i^4=1$, $i^5=i$, $i^9=i$: $1+1+i+i=2+2i$.
+\end{itemize}
+
+\end{document}

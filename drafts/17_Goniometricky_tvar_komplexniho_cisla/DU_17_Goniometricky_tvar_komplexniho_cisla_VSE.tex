@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{17}
+\pecnovyvzhled
+\newcommand\Kv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}K#1}}
+
+\begin{document}
+
+\pecduzahlavi{Goniometrický tvar komplexního čísla. Moivreova věta}{модуль и аргумент, переход между алгебраической и гониометрической формой, умножение и деление, формула Муавра, число корней уравнения $z^n=w$}
+\gdef\pecnazev{Goniometrický tvar. Moivreova věta}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 16) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 20 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 25 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора, с таблицей значений $\sin$ и $\cos$ из лекции 14. Сначала нарисуйте точку — так проще не ошибиться с четвертью.
+\item В решениях указаны формулы карты выводов лекций 16 и 17: \Kv1–\Kv7 и \Kv8–\Kv{11}.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Части A–C — vlastní úlohy. В части D: D1–D2 — дословно из тестов VUT FSI и VUT FAST, D3–D6 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Goniometrický tvar}
+Goniometrický tvar čísla $3i$ je
+\optsT{$3(\cos0+i\sin0)$}{$3(\cos\pi+i\sin\pi)$}{$3\left(\cos\frac\pi2+i\sin\frac\pi2\right)$}{$3\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Záporné číslo}
+Goniometrický tvar čísla $-2$ je
+\optsT{$2(\cos0+i\sin0)$}{$2(\cos\pi+i\sin\pi)$}{$2\left(\cos\frac\pi2+i\sin\frac\pi2\right)$}{$2\left(\cos\frac{3\pi}2+i\sin\frac{3\pi}2\right)$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Absolutní hodnota a argument}
+Absolutní hodnota a argument čísla $1+i$ jsou
+\opts{$\sqrt2$ a $\frac\pi4$}{$2$ a $\frac\pi4$}{$\sqrt2$ a $\frac{3\pi}4$}{$1$ a $\frac\pi4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Argument ve II. kvadrantu}
+Argument $\varphi\in\langle0;2\pi)$ čísla $-1+i$ je
+\opts{$\frac{5\pi}4$}{$\frac{7\pi}4$}{$\frac\pi4$}{$\frac{3\pi}4$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Argument ve IV. kvadrantu}
+Argument $\varphi\in\langle0;2\pi)$ čísla $\sqrt3-i$ je
+\opts{$\frac\pi6$}{$\frac{5\pi}6$}{$\frac{7\pi}6$}{$\frac{5\pi}3$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Algebraický tvar}
+$3\left(\cos\frac\pi2+i\sin\frac\pi2\right)=$
+\opts{$3$}{$3i$}{$-3i$}{$3+3i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Algebraický tvar}
+$2\left(\cos\frac\pi3+i\sin\frac\pi3\right)=$
+\opts{$\sqrt3+i$}{$2+2\sqrt3\,i$}{$1+\sqrt3\,i$}{$1-\sqrt3\,i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Algebraický tvar}
+$\sqrt2\left(\cos\frac{5\pi}4+i\sin\frac{5\pi}4\right)=$
+\opts{$1+i$}{$-1+i$}{$1-i$}{$-1-i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Součin}
+$2\left(\cos\frac\pi4+i\sin\frac\pi4\right)\cdot4\left(\cos\frac\pi4+i\sin\frac\pi4\right)=$
+\opts{$6i$}{$8$}{$8i$}{$8+8i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Podíl}
+$\dfrac{10\left(\cos\frac{5\pi}6+i\sin\frac{5\pi}6\right)}{5\left(\cos\frac\pi3+i\sin\frac\pi3\right)}=$
+\opts{$2i$}{$5i$}{$2$}{$-2i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Mocnina jednotkového čísla}
+$\left(\cos\frac\pi6+i\sin\frac\pi6\right)^6=$
+\opts{$1$}{$-1$}{$i$}{$6i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Osmá mocnina}
+$(1-i)^8=$
+\opts{$-16$}{$16i$}{$8$}{$256$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Třetí mocnina}
+$\left(\sqrt3+i\right)^3=$
+\opts{$8$}{$8i$}{$-8i$}{$3\sqrt3+i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Počet řešení}
+Kolik řešení má rovnice $z^3=8$ v $\mathbb C$?
+\opts{$1$}{$2$}{$3$}{$8$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 16}
+$(3+i)(3-i)=$
+\opts{$10$}{$8$}{$9$}{$8-6i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 16}
+Řešení rovnice $z^2+2z+5=0$ v $\mathbb C$ jsou
+\opts{$1\pm2i$}{$-1\pm2i$}{$-2\pm i$}{$-1\pm4i$}{jiná odpověď}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 20 min}
+
+\begin{uloha}{Úloha B1: Dvanáctá mocnina}
+$(1+i)^{12}=$
+\opts{$64$}{$64i$}{$-64$}{$-64i$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Kdy vyjde kladné číslo?}
+Nejmenší $n\in\mathbb N$, pro které je $(1+i)^n$ kladné reálné číslo, je
+\opts{$4$}{$8$}{$2$}{$16$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Otočení bodu}
+Bod $[3;1]$ otočíme kolem počátku o $90^\circ$ proti směru hodinových ručiček. Dostaneme bod
+\opts{$[1;-3]$}{$[-3;1]$}{$[3;-1]$}{$[-1;3]$}{jiná odpověď}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Reálné kořeny}
+Kolik řešení rovnice $z^6=1$ v $\mathbb C$ je reálných?
+\opts{$2$}{$1$}{$0$}{$6$}{jiná odpověď}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Čtverec jedním násobením}
+Čtverec se středem v počátku má jeden vrchol v bodě $2+i$. Najděte ostatní tři vrcholy. Nápověda: násobení číslem $i$ je otočení o $90^\circ$.
+\end{zajimava}
+
+\begin{zajimava}{C2}{Vzorce, které jste neprobírali}
+Spočítejte $(\cos\varphi+i\sin\varphi)^2$ dvakrát: podle \Kv{10} a roznásobením (\Kv2). Porovnejte reálné a imaginární části. Jaké dva vzorce pro $\cos2\varphi$ a $\sin2\varphi$ jste dostali? Ověřte je pro $\varphi=\frac\pi6$.
+\end{zajimava}
+
+\begin{zajimava}{C3}{Kdy je mocnina reálná?}
+Pro která $n\in\mathbb N$ je $(1+i)^n$ reálné číslo? Pro která je ryze imaginární?
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 25 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item В тестах кафедры математики VŠE этой темы нет; она встречается у VUT (FSI, FAST). Задачи FSI разобраны в лекции (úlohy 11–12) — здесь соседние варианты.
+\item D1–D2 — дословно, варианты сохранены (у FAST — четыре варианта a–d). D2 спрашивает только модуль: дробь считать не нужно.
+\item D3–D6 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 6 (úloha 11)}
+Komplexní číslo $\dfrac{1+i}{1-i}$ je rovno
+\begin{tvrzeni}[a]
+\item $1$
+\item $i$
+\item $-i$
+\item $0$
+\item $-1$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VUT FAST, kombinovaný test z matematiky a fyziky (otázka 130)}
+Určete velikost (absolutní hodnotu) komplexního čísla $\dfrac{\sqrt3+i}{1+i\sqrt3}$
+\begin{tvrzeni}[a]
+\item $1$
+\item $5$
+\item $i$
+\item $-2$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- ve stylu testu VŠE (vlastní úloha)}
+Goniometrický tvar čísla $-\sqrt3+i$ je
+\begin{tvrzeni}[a]
+\item $2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$
+\item $2\left(\cos\frac{2\pi}3+i\sin\frac{2\pi}3\right)$
+\item $2\left(\cos\frac{5\pi}6+i\sin\frac{5\pi}6\right)$
+\item $4\left(\cos\frac{5\pi}6+i\sin\frac{5\pi}6\right)$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- ve stylu testu VŠE (vlastní úloha)}
+$\left[2\left(\cos\frac\pi{12}+i\sin\frac\pi{12}\right)\right]^6=$
+\begin{tvrzeni}[a]
+\item $12i$
+\item $64$
+\item $32i$
+\item $64i$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+$\left|\left(\sqrt3+i\right)^5\right|=$
+\begin{tvrzeni}[a]
+\item $10$
+\item $32$
+\item $16$
+\item $2^{10}$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Kolik reálných řešení má rovnice $z^4=-16$?
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $2$
+\item $4$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 6 (táž úloha i v roce 2017, zadání č. 5); VUT v Brně, FAST — kombinovaný test z matematiky a fyziky, otázka 130. Úlohy A–C a D3–D6 jsou vlastní.}
+
+{\small\textit{Příště: téma 18 „Posloupnosti“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- C}. Точка на положительной полуоси Im: $|z|=3$, $\varphi=\frac\pi2$ (\Kv8).
+\item \textbf{A2~--- B}. Точка на отрицательной полуоси Re: $\varphi=\pi$.
+\item \textbf{A3~--- A}. \Kv6: $\sqrt{1+1}$; $\cos\varphi=\sin\varphi=\frac{\sqrt2}2$.
+\item \textbf{A4~--- D}. $|z|=\sqrt2$, $\cos\varphi=-\frac{\sqrt2}2$, $\sin\varphi=\frac{\sqrt2}2$ — II четверть.
+\item \textbf{A5~--- E}. $|z|=2$, $\cos\varphi=\frac{\sqrt3}2$, $\sin\varphi=-\frac12$: $\varphi=\frac{11\pi}6$ — такого варианта нет.
+\item \textbf{A6~--- B}. $\cos\frac\pi2=0$, $\sin\frac\pi2=1$.
+\item \textbf{A7~--- C}. $2\left(\frac12+\frac{\sqrt3}2i\right)$.
+\item \textbf{A8~--- D}. $\sqrt2\left(-\frac{\sqrt2}2-\frac{\sqrt2}2i\right)$.
+\item \textbf{A9~--- C}. \Kv9: $8\left(\cos\frac\pi2+i\sin\frac\pi2\right)$.
+\item \textbf{A10~--- A}. \Kv9: $2\left(\cos\frac\pi2+i\sin\frac\pi2\right)$, так как $\frac{5\pi}6-\frac{2\pi}6=\frac\pi2$.
+\item \textbf{A11~--- B}. \Kv{10}: $\cos\pi+i\sin\pi$.
+\item \textbf{A12~--- E}. $(\sqrt2)^8\left(\cos14\pi+i\sin14\pi\right)=16$ — такого варианта нет. Проверка: $(1-i)^2=-2i$, $(-2i)^4=16$.
+\item \textbf{A13~--- B}. $\sqrt3+i=2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$; $8\left(\cos\frac\pi2+i\sin\frac\pi2\right)$.
+\item \textbf{A14~--- C}. \Kv{11}: $2$ и $-1\pm\sqrt3\,i$.
+\item \textbf{A15~--- A}. \Kv4: $9+1$.
+\item \textbf{A16~--- B}. $D=4-20=-16$, \Kv7: $\frac{-2\pm4i}2$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- C}. $(\sqrt2)^{12}(\cos3\pi+i\sin3\pi)=64\cdot(-1)$. Или: $(2i)^6=64\,i^6=-64$.
+\item \textbf{B2~--- B}. Угол $n\cdot\frac\pi4$ должен быть кратен $2\pi$: $n=8$, $(1+i)^8=16$. При $n=4$ получается $-4$ — отрицательное.
+\item \textbf{B3~--- D}. $i(3+i)=-1+3i$ (\Kv9).
+\item \textbf{B4~--- A}. Корни — вершины правильного шестиугольника с вершиной $1$; на оси Re лежат две: $\pm1$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $i(2+i)=-1+2i$, \ $i(-1+2i)=-2-i$, \ $i(-2-i)=1-2i$.
+\item \textbf{C2}. $\cos^2\varphi-\sin^2\varphi+2i\sin\varphi\cos\varphi=\cos2\varphi+i\sin2\varphi$, поэтому $\cos2\varphi=\cos^2\varphi-\sin^2\varphi$, $\sin2\varphi=2\sin\varphi\cos\varphi$. Для $\varphi=\frac\pi6$: $\frac34-\frac14=\frac12=\cos\frac\pi3$, $2\cdot\frac12\cdot\frac{\sqrt3}2=\frac{\sqrt3}2=\sin\frac\pi3$.
+\item \textbf{C3}. Угол $\frac{n\pi}4$: вещественное — когда $n$ делится на 4; чисто мнимое — когда $n=4k+2$ (угол $\frac\pi2$ или $\frac{3\pi}2$).
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- b)}. \Kv5: $\frac{(1+i)^2}{2}=\frac{2i}2=i$. Или \Kv9: модули равны, углы $\frac\pi4-\frac{7\pi}4=-\frac{3\pi}2$, а это то же, что $\frac\pi2$.
+\item \textbf{D2~--- a)}. $|\sqrt3+i|=2$, $|1+i\sqrt3|=2$, частное модулей — $1$. Ловушки: c) $i$ и d) $-2$ — модуль не бывает мнимым или отрицательным.
+\item \textbf{D3~--- c)}. $|z|=2$, $\cos\varphi=-\frac{\sqrt3}2$, $\sin\varphi=\frac12$ — II четверть, $\varphi=\frac{5\pi}6$.
+\item \textbf{D4~--- d)}. \Kv{10}: $64\left(\cos\frac\pi2+i\sin\frac\pi2\right)$.
+\item \textbf{D5~--- b)}. $|\sqrt3+i|=2$, модуль степени — $2^5$.
+\item \textbf{D6~--- a)}. Вещественное число в четвёртой степени не бывает отрицательным. Все 4 корня ($\pm\sqrt2\pm\sqrt2\,i$) комплексные.
+\end{itemize}
+
+\end{document}
