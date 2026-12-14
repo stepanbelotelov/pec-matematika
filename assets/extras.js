@@ -17,12 +17,12 @@
     feedback: "https://github.com/stepanbelotelov/pec-matematika/issues/new?title={title}&body={text}"
   };
 
-  // мини-игры тем (файлы рядом с этим): visual.js — «Единичная окружность» (14–15), gauss.js — «Гауссова плоскость» (16–17).
+  // мини-игры тем (файлы рядом с этим): hry.js — тренажёры тем 1–13, visual.js — «Единичная окружность» (14–15), gauss.js — «Гауссова плоскость» (16–17).
   // Новая игра — файл в assets/ и строка в этом списке.
   (function () {
     var me = document.currentScript && document.currentScript.src;
     if (!me) return;
-    ["visual.js", "gauss.js"].forEach(function (name) {
+    ["visual.js", "gauss.js", "hry.js"].forEach(function (name) {
       var v = document.createElement("script"); v.defer = true; v.src = me.replace(/extras\.js(\?.*)?$/, name);
       document.head.appendChild(v);
     });
