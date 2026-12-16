@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{18}
+\pecnovyvzhled
+% Карта выводов темы 18 начинается заново: P1–P7 (опираются на функции, лекция 9). На них стоят темы 19 и 20
+\newcommand\Pv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}P#1}}
+\newcommand\rovnaP[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}P#1}}{=}}}
+
+\begin{document}
+
+\peczahlavi{Posloupnosti}{PROSINEC}{Последовательность — функция на $\mathbb N$; формула $n$-го члена и рекуррентное задание; монотонность и ограниченность; сумма первых $n$ членов и приём Гаусса; «какой по счёту член» и «сколько членов». Формулы \Pv1–\Pv7 — фундамент тем 19 и 20}
+\gdef\pecnazev{Posloupnosti}% короткое имя для колонтитула
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (135 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+8 мин & Na úvod: спички, $3n+1$ & 4 мин & Matematická pauza (Ханойская башня) \\
+4 мин & Opakování: функции (лекция 9) & 20 мин & Blok III: суммы \Pv5–\Pv7, примеры 5–6 \\
+25 мин & Blok I: \Pv1, \Pv2, примеры 1–2 & 15 мин & Blok IV: «какой член?», пример 7 \\
+20 мин & Blok II: \Pv3, \Pv4, примеры 3–4; Praxe I & 34 мин & Najdi chybu, тактика, úlohy 7–20, Shrnutí \\
+ & & 5 мин & Výhled: Фибоначчи и золотое сечение \\
+\end{tabularx}
+\smallskip
+Главная идея: последовательность — это \textbf{функция, у которой вместо $x$ стоит номер $n=1,2,3,\dots$} Всё из лекции 9 работает, но график — отдельные точки, а монотонность проверяем по знаку $a_{n+1}-a_n$. Тема 17 теперь дополнительная (нужна только для FEL), поэтому opakování — по лекции 9. Новая карта выводов: \Pv1–\Pv7; в темах 19–20 из них выводятся формулы арифметической и геометрической последовательности. Главные ошибки: $a_{n+1}=a_n+1$ вместо подстановки, монотонность «по трём членам», неверное число слагаемых в сумме, $a_n=s_n-s_{n-1}$ при $n=1$ (Najdi chybu). Если не успеваете — úlohy 13–16 и výhled переходят в начало лекции 19.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: KOLIK SIREK?}
+\begin{minipage}[t]{0.55\linewidth}
+Из спичек выкладываем ряд квадратов (рисунок справа). На один квадрат нужно 4 спички, на два — 7, на три — 10.\\[2pt]
+\textbf{Вопрос к группе} (сначала угадайте): сколько спичек нужно на ряд из 100 квадратов?\\
+\textbf{A)} $400$\qquad \textbf{B)} $301$\qquad \textbf{C)} $300$\qquad \textbf{D)} $304$
+
+\smallskip
+\textbf{Разбор.} Первый квадрат — 4 спички, каждый следующий добавляет только 3 (одна сторона общая). Для $n$ квадратов: $4+3(n-1)=3n+1$. Для $n=100$: $301$. Ответ \textbf{B}. Ответ A — «каждый квадрат по 4», он не учитывает общие стороны. Проверка: $n=1,2,3$ дают $4,7,10$. \ok
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{2pt}
+\begin{tikzpicture}[scale=0.62,font=\scriptsize,line cap=round]
+\tikzset{sirka/.style={pecamber!85!black,line width=1.6pt}}
+\foreach \y/\k in {3.2/1,1.6/2,0/3} {
+  \foreach \i in {0,...,\k} \draw[sirka] (\i*1.2,\y) -- (\i*1.2,\y+1.2);
+  \foreach \i in {1,...,\k} { \draw[sirka] (\i*1.2-1.2,\y) -- (\i*1.2,\y); \draw[sirka] (\i*1.2-1.2,\y+1.2) -- (\i*1.2,\y+1.2); }
+}
+\node[right] at (1.5,3.8) {$n=1$: \ $4$};
+\node[right] at (2.7,2.2) {$n=2$: \ $7$};
+\node[right] at (3.9,0.6) {$n=3$: \ $10$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Каждый новый квадрат добавляет 3 спички\par}
+\end{minipage}
+
+\textbf{Вывод.} Получилась \textbf{последовательность} $4,7,10,13,\dots$ Её можно задать двумя способами: «каждый следующий член на 3 больше предыдущего» или сразу «$n$-й член равен $3n+1$». Сегодня учимся пользоваться обоими.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{ČVUT FEL} (vzorový test): две рекуррентные последовательности, найти $b_{11}$ — úloha 17.
+\item \textbf{VUT FSI} (2014, 2017): сумма всех нечётных чисел от 1 до 99, всех чётных от 2 до 100 — приём Гаусса (\Pv6, \Pv7). Úloha 18.
+\item \textbf{VUT FSI}: 36 труб сложены «пирамидой» — сколько в нижнем ряду? Это сумма $1+2+\dots+n$. Úloha 19.
+\item \textbf{VUT FSI}: выбрать формулу $n$-го члена по первому члену и правилу — úloha 20. Темы 19–20 (арифметическая и геометрическая последовательности) — одна из самых частых тем тестов; они стоят на \Pv1–\Pv7.
+\end{enumerate}
+\end{tabbox}
+
+\begin{tabbox}{OPAKOVÁNÍ: FUNKCE, LEKCE 9 (4 минуты, без тетради и конспекта)}
+a) $f(x)=\dfrac{2x-1}{x+1}$: \ $f(1)$ a $f(2)$.\qquad b) Definiční obor této funkce $f$.\qquad c) Kdy je funkce $y=kx+q$ rostoucí?\qquad d) Je funkce $y=x^2$ rostoucí na $\mathbb R$?
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — похожая задача сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Новая карта выводов: \Pv1–\Pv7 (опираются на функции, лекция 9). Řešené příklady, Teď ty и úlohy 1–16 — vlastní úlohy; úlohy 17–20 — из настоящих тестов.\par}
+
+\section{Blok I: Posloupnost a její zadání}
+
+\begin{objevna}{A}{Jak to pokračuje?}
+Napište další dva členy a pokuste se najít pravidlo — buď pomocí pořadí členu $n$, nebo pomocí předchozích členů:\quad
+a) $1,\ 4,\ 9,\ 16,\ \dots$\qquad b) $2,\ 5,\ 8,\ 11,\ \dots$\qquad c) $1,\ 1,\ 2,\ 3,\ 5,\ 8,\ \dots$
+\end{objevna}
+
+\begin{minipage}[t]{0.6\linewidth}
+Последовательность — это занумерованный список чисел: первый член, второй, третий… То есть каждому натуральному $n$ сопоставлено число $a_n$ — а это и есть \textbf{функция} (лекция 9), только аргумент пробегает $1,2,3,\dots$ и обозначается $n$, а значение пишут не $f(n)$, а $a_n$.
+
+\begin{vzorec}{P1}{definice; funkce — lekce 9}
+\textbf{Posloupnost} je funkce, jejímž definičním oborem je množina $\mathbb N$.\\
+Hodnota v čísle $n$ je \textbf{$n$-tý člen} $a_n$; zápis $(a_n)_{n=1}^{\infty}$ nebo krátce $(a_n)$.\\
+Zadání \textbf{vzorcem pro $n$-tý člen}: $a_n=f(n)$, např. $a_n=3n+1$.\\
+\textbf{Graf} posloupnosti tvoří izolované body $[n;a_n]$ — nespojujeme je.
+\end{vzorec}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{2pt}
+\begin{tikzpicture}[xscale=0.72,yscale=0.2,font=\scriptsize]
+\draw[pecgrey!70,->] (-0.4,0) -- (5.4,0) node[below] {$n$};
+\draw[pecgrey!70,->] (0,-1.5) -- (0,15.5) node[left] {$a_n$};
+\draw[pecgrey,dashed] (0.3,1.9) -- (4.9,15.7) node[pos=0.88,left] {$y=3x+1$};
+\foreach \n in {1,...,4} { \fill[pecteal] (\n,3*\n+1) circle (3pt); \draw[pecgrey!70] (\n,0.4) -- (\n,-0.4) node[below] {$\n$}; }
+\foreach \y in {4,7,10,13} \node[left,pecteal] at (0,\y) {$\y$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Graf posloupnosti $a_n=3n+1$ — jen body nad $n=1,2,3,\dots$; přímka je graf funkce\par}
+\end{minipage}
+
+Если список конечный ($n=1,\dots,k$), говорят о \textbf{konečné posloupnosti}. Второй способ — задать начало и правило перехода к следующему члену:
+
+\begin{vzorec}{P2}{rekurentní zadání}
+Zadáme první člen $a_1$ (případně několik prvních členů) a pravidlo, jak z předchozích členů vypočítat další, např.\\
+$a_{n+1}=a_n+3$, \quad $a_{n+1}=2a_n$, \quad $a_{n+2}=a_{n+1}+a_n$.\qquad Člen $a_n$ počítáme postupně: $a_1\to a_2\to\dots\to a_n$.
+\end{vzorec}
+\begin{dukaz}
+Почему так задана ровно одна последовательность: $a_1$ дан; если известны все члены до $a_n$, правило даёт $a_{n+1}$ — и так шаг за шагом для каждого $n$ (это и есть математическая индукция). Цена: чтобы узнать $a_{100}$, нужно посчитать все 99 предыдущих — если не удастся угадать и проверить формулу $a_n=f(n)$.
+\end{dukaz}
+
+\begin{priklad}{1}{vzorec pro $n$-tý člen}
+a) $a_n=\dfrac{2n-1}{n+1}$: \ $a_1=\frac12$, \ $a_2=\frac33=1$, \ $a_3=\frac54$, \ $a_{10}=\frac{19}{11}$.\\
+b) $a_n=(-1)^n\cdot n$: \ $-1,\ 2,\ -3,\ 4,\ \dots$ \ — множитель $(-1)^n$ чередует знаки.\\
+c) $a_n=n^2-3n$: \ $a_{n+1}\rovnaP1(n+1)^2-3(n+1)=n^2-n-2$ \ — подставляем $n+1$ \emph{вместо каждого} $n$.
+\proc{почему $a_{n+1}$ — это не $a_n+1=n^2-3n+1$? Сравните при $n=1$: $a_2=?$}
+\end{priklad}
+
+\begin{tedty}{1}
+a) $a_n=\dfrac{n+3}{2n}$: \ $a_1$, $a_2$, $a_3$.\quad b) $a_n=(-1)^{n+1}\cdot2^n$: \ $a_1$ až $a_4$.\quad c) $a_n=n^2+n$: \ napište $a_{n+1}$ a zjednodušte $a_{n+1}-a_n$.
+\end{tedty}
+
+\begin{priklad}{2}{z rekurentního zadání ke vzorci}
+a) $a_1=4$, $a_{n+1}=3a_n$: \ $4,\ 12,\ 36,\ 108,\ \dots$ \ Каждый раз умножаем на 3: $a_n=4\cdot3^{n-1}$ (проверка: $n=1$: $4$; $n=2$: $12$ \ok).\\
+b) $a_1=2$, $a_{n+1}=a_n+5$: \ $2,\ 7,\ 12,\ 17,\ \dots$ \ К $a_1$ прибавили 5 ровно $(n-1)$ раз: $a_n=2+5(n-1)=5n-3$.\\
+c) Спички: $a_1=4$, $a_{n+1}=a_n+3$ \ $\Rightarrow$ \ $a_n=4+3(n-1)=3n+1$.
+\proc{почему в a) показатель $n-1$, а не $n$? Сколько раз умножали на 3, чтобы получить $a_4$?}
+\end{priklad}
+
+{\small\textbf{Имена на будущее.} Если разность соседних членов постоянна ($a_{n+1}=a_n+d$, как в b, c), последовательность называется \textbf{aritmetická} (тема 19, $d$ — diference). Если постоянно отношение ($a_{n+1}=a_n\cdot q$, как в a), — \textbf{geometrická} (тема 20, $q$ — kvocient). Úloha 20 из теста FSI — ровно пример 2a.\par}
+
+\begin{tedty}{2}
+a) $a_1=1$, $a_{n+1}=2a_n+1$: \ $a_2$ až $a_5$; uhodněte vzorec (nápověda: přičtěte $1$).\quad b) $a_1=10$, $a_{n+1}=a_n-4$: \ $a_6$ a vzorec pro $a_n$.\\
+c) $a_1=1$, $a_2=2$, $a_{n+2}=a_{n+1}\cdot a_n$: \ $a_3$ až $a_6$.
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: TŘI PASTI}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item \textbf{$a_{n+1}$ — подстановка.} Для $a_n=n^2-3n$: $a_{n+1}=(n+1)^2-3(n+1)$, а не $a_n+1$. И $a_{2n}=(2n)^2-3\cdot2n$, а не $2a_n$.
+\item \textbf{Номер и значение.} $a_5$ — пятый член, а не число 5. «Какой по счёту член равен 19?» — ищем $n$, а не $a_n$.
+\item \textbf{Несколько членов не определяют формулу.} $1,2,4,\dots$ — это и $2^{n-1}$, и $\frac{n^2-n+2}2$ (четвёртые члены: $8$ и $7$). Формулу по первым членам можно только угадать, а проверять — по правилу из условия.
+\end{itemize}
+\end{tabbox}
+
+\section{Blok II: Monotonie a omezenost}
+
+\begin{objevna}{B}{Rostou, nebo ne?}
+Spočítejte prvních pět členů posloupností $a_n=\dfrac{2n+1}{n+1}$ a $b_n=n^2-6n$. Které rostou? Může být některý člen $a_n$ větší než $2$? Kde je $b_n$ nejmenší?
+\end{objevna}
+
+Как и у функций (лекция 9): возрастает — значит, с ростом номера растут значения. Для последовательности достаточно сравнивать \emph{соседей}.
+
+\begin{vzorec}{P3}{z definice monotonie funkce (lekce 9)}
+$(a_n)$ je \textbf{rostoucí} $\Leftrightarrow$ $a_{n+1}>a_n$ pro každé $n\in\mathbb N$ $\Leftrightarrow$ $a_{n+1}-a_n>0$ pro každé $n$;\\
+\textbf{klesající}: $a_{n+1}-a_n<0$; \quad \textbf{neklesající}: $a_{n+1}-a_n\ge0$; \quad \textbf{nerostoucí}: $a_{n+1}-a_n\le0$ \ (pro každé $n$).\\
+Jsou-li všechny členy kladné: \ rostoucí $\Leftrightarrow$ $\dfrac{a_{n+1}}{a_n}>1$ pro každé $n$ \ (klesající: $<1$).\\
+Rostoucí posloupnost: z $m<n$ plyne $a_m<a_n$.
+\end{vzorec}
+\begin{dukaz}
+$a_{n+1}>a_n$ $\Leftrightarrow$ $a_{n+1}-a_n>0$: вычли $a_n$ из обеих частей (лекция 6). Если $a_n>0$, делим на $a_n$, знак неравенства не меняется: $a_{n+1}>a_n$ $\Leftrightarrow$ $\frac{a_{n+1}}{a_n}>1$. Наконец, при $m<n$: $a_m<a_{m+1}<\dots<a_n$ — цепочка неравенств между соседями.
+\end{dukaz}
+
+\begin{priklad}{3}{monotonie}
+a) $a_n=\dfrac{2n+1}{n+1}$: \ $a_{n+1}-a_n=\dfrac{2n+3}{n+2}-\dfrac{2n+1}{n+1}=\dfrac{(2n+3)(n+1)-(2n+1)(n+2)}{(n+1)(n+2)}$\\[2pt]
+\hspace*{4em}$=\dfrac{2n^2+5n+3-(2n^2+5n+2)}{(n+1)(n+2)}=\dfrac1{(n+1)(n+2)}>0$ \ — \textbf{rostoucí}.\\
+b) $b_n=\dfrac{2^n}n$ (kladné členy): \ $\dfrac{b_{n+1}}{b_n}=\dfrac{2^{n+1}}{n+1}\cdot\dfrac n{2^n}=\dfrac{2n}{n+1}\ge1$, \ rovnost jen pro $n=1$ ($b_1=b_2=2$) — \textbf{neklesající}, ale ne rostoucí.\\
+c) $c_n=n^2-6n$: \ $c_{n+1}-c_n=2n-5$ \ — záporné pro $n=1,2$, kladné pro $n\ge3$: \ \textbf{není monotónní}.
+\proc{почему в b) удобнее отношение, а в c) — разность? Можно ли в c) делить на $c_n$?}
+\end{priklad}
+
+\begin{tedty}{3}
+Rozhodněte o monotonii: \ a) $a_n=5-2n$;\quad b) $a_n=\dfrac n{n+2}$;\quad c) $a_n=\dfrac{3^n}{2^{n+1}}$;\quad d) $a_n=(-1)^n$.
+\end{tedty}
+
+\begin{minipage}[t]{0.65\linewidth}
+\begin{vzorec}{P4}{definice; z P3}
+\textbf{Shora omezená}: existuje $h$, že $a_n\le h$ pro každé $n$.\\
+\textbf{Zdola omezená}: existuje $d$, že $a_n\ge d$ pro každé $n$.\\
+\textbf{Omezená} = shora i zdola omezená.\\
+Rostoucí i neklesající: zdola omezená, $a_n\ge a_1$.\\
+Klesající i nerostoucí: shora omezená, $a_n\le a_1$.
+\end{vzorec}
+\begin{dukaz}
+По \Pv3 при $n>1$: $a_1<a_n$ для возрастающей (для неубывающей $a_1\le a_n$). Для убывающей — наоборот.
+\end{dukaz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\vspace{2pt}
+\begin{tikzpicture}[xscale=0.5,yscale=1.7,font=\scriptsize]
+\draw[pecgrey!70,->] (-0.3,0) -- (7.6,0) node[below] {$n$};
+\draw[pecgrey!70,->] (0,-0.1) -- (0,2.35) node[left] {$a_n$};
+\draw[pecred,dashed] (0,2) -- (7.4,2) node[pos=0.5,above] {$h=2$};
+\draw[pecblue,dashed] (0,1.5) -- (7.4,1.5);
+\node[pecblue,left] at (0,1.5) {$\frac32$};
+\node[pecred,left] at (0,2) {$2$};
+\foreach \n in {1,...,7} { \fill[pecteal] (\n,{(2*\n+1)/(\n+1)}) circle (2.4pt); \draw[pecgrey!70] (\n,0.05) -- (\n,-0.05) node[below] {$\n$}; }
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}$a_n=\frac{2n+1}{n+1}$ roste a leží mezi $\frac32$ a $2$; $2$ nikdy nedosáhne\par}
+\end{minipage}
+
+\begin{priklad}{4}{omezenost}
+a) $a_n=\dfrac{2n+1}{n+1}=\dfrac{2(n+1)-1}{n+1}=2-\dfrac1{n+1}$: \ $\frac1{n+1}>0$, proto $a_n<2$; \ rostoucí (příklad 3a), proto $a_n\ge a_1=\frac32$ (\Pv4). \ $\frac32\le a_n<2$ — \textbf{omezená}.\\
+b) $b_n=n^2-6n=(n-3)^2-9\ge-9$ — \textbf{zdola omezená} (nejmenší člen $b_3=-9$); shora ne: $b_n$ přeroste každé $h$.\\
+c) $c_n=(-1)^n\cdot n$: \ $-1,\ 2,\ -3,\ 4,\ \dots$ — není omezená ani shora, ani zdola.
+\proc{число 2 не член последовательности a) — почему оно всё же верхняя граница? Годится ли $h=5$?}
+\end{priklad}
+
+\begin{tedty}{4}
+Je posloupnost omezená? Najděte meze: \ a) $a_n=\dfrac{4n-1}n$;\quad b) $a_n=\dfrac{(-1)^n}n$;\quad c) $a_n=10-n^2$.
+\end{tedty}
+
+\section{Praxe I: členy, monotonie, omezenost}
+
+\begin{uloha}{Úloha 1: Pátý člen\vlastni}
+Pátý člen posloupnosti $a_n=\dfrac{n^2+1}{n+1}$ je
+\opts{$5$}{$\frac{13}3$}{$\frac{26}5$}{$4$}{$\frac{13}6$}
+\end{uloha}
+
+\begin{uloha}{Úloha 2: Člen $a_{n+1}$\vlastni}
+Pro posloupnost $a_n=n^2-2n$ je $a_{n+1}=$
+\opts{$n^2-2n+1$}{$n^2+1$}{$n^2-1$}{$n^2-2n-1$}{$n^2+2n-1$}
+\end{uloha}
+
+\begin{uloha}{Úloha 3: Rekurentní posloupnost\vlastni}
+Je dáno $a_1=2$ a $a_{n+1}=3a_n-2$ pro $n\in\mathbb N$. Pak $a_4=$
+\opts{$10$}{$82$}{$28$}{$26$}{$16$}
+\end{uloha}
+
+\begin{uloha}{Úloha 4: Vzorec podle prvních členů\vlastni}
+Posloupnost $\frac12,\ \frac23,\ \frac34,\ \frac45,\ \dots$ má $n$-tý člen
+\opts{$\frac n{n+1}$}{$\frac{n+1}{n+2}$}{$\frac{n-1}n$}{$\frac1{n+1}$}{$\frac n{2n}$}
+\end{uloha}
+
+\begin{uloha}{Úloha 5: Klesající posloupnost\vlastni}
+Která z posloupností je klesající?
+\opts{$a_n=n^2-4n$}{$a_n=\frac{n+1}n$}{$a_n=(-1)^n\cdot n$}{$a_n=2^n-10$}{$a_n=\frac n{n+1}$}
+\end{uloha}
+
+\begin{uloha}{Úloha 6: Omezenost\vlastni}
+Posloupnost $a_n=\dfrac{3n+2}n$
+\optsL{je jen zdola omezená}{je jen shora omezená}{není omezená ani zdola, ani shora}{je omezená a $2\le a_n\le3$ pro každé $n$}{je omezená a $3<a_n\le5$ pro každé $n$}
+\end{uloha}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: HANOJSKÁ VĚŽ}
+Головоломка: на стержне — пирамида из дисков, внизу самый большой. Её нужно перенести на другой стержень (есть ещё третий, вспомогательный), перекладывая по одному диску и никогда не кладя больший на меньший. Пусть $a_n$ — наименьшее число ходов для $n$ дисков. Чтобы перенести $n+1$ дисков: переносим верхние $n$ на вспомогательный ($a_n$ ходов), большой — на цель (1 ход), потом $n$ дисков — на него ($a_n$ ходов): $a_{n+1}=2a_n+1$, $a_1=1$ — это Teď ty 2a!\\
+\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) Сколько ходов для 3 дисков? Проверьте на трёх монетах. 2) Формула для $a_n$ (Teď ty 2a)? 3) Легенда: монахи перекладывают 64 золотых диска, один ход в секунду. Хватит ли им миллиарда лет? ($2^{64}\approx1{,}8\cdot10^{19}$, в году $\approx3{,}2\cdot10^7$ секунд.)
+\end{tabbox}
+
+\section{Blok III: Součet prvních \texorpdfstring{$n$}{n} členů}
+
+\begin{objevna}{C}{Malý Gauss}
+Sečtěte $1+2+3+\dots+100$ chytře: napište součet dvakrát pod sebe — jednou odpředu, jednou odzadu — a sečtěte čísla ve sloupcích. Kolik je sloupců a kolik je v každém z nich?
+\end{objevna}
+
+\begin{vzorec}{P5}{definice; z P2}
+\textbf{Součet prvních $n$ členů:} \quad $s_n=a_1+a_2+\dots+a_n=\displaystyle\sum_{k=1}^{n}a_k$\\
+$s_1=a_1$, \quad $s_n=s_{n-1}+a_n$, \quad proto \quad $a_n=s_n-s_{n-1}$ \ pro $n\ge2$ \ (a $a_1=s_1$).
+\end{vzorec}
+\begin{dukaz}
+$s_n=(a_1+\dots+a_{n-1})+a_n=s_{n-1}+a_n$ — то есть суммы $s_n$ сами задаются рекуррентно (\Pv2). Переносим $s_{n-1}$ влево. При $n=1$ члена $s_0$ нет — поэтому $a_1$ берём из $s_1$.
+\end{dukaz}
+
+{\small\textbf{Знак $\sum$} (сигма) читается «сумма»: $\sum_{k=1}^{n}a_k$ — «складываем $a_k$ для $k$ от 1 до $n$». Например, $\sum_{k=1}^{4}k^2=1+4+9+16=30$, \ $\sum_{k=1}^{3}(2k+1)=3+5+7=15$.\par}
+
+\begin{minipage}[t]{0.6\linewidth}
+\begin{vzorec}{P6}{Gaussův trik}
+$1+2+3+\dots+n=\dfrac{n(n+1)}2$
+\end{vzorec}
+\begin{dukaz}
+Пусть $s=1+2+\dots+n$. Запишем ещё раз в обратном порядке: $s=n+(n-1)+\dots+1$. Сложим столбцами: $1+n=2+(n-1)=\dots=n+1$ — получилось $n$ столбцов по $n+1$. Значит, $2s=n(n+1)$.
+\end{dukaz}
+
+\begin{vzorec}{P7}{z P6}
+$2+4+6+\dots+2n=n(n+1)$\\[2pt]
+$1+3+5+\dots+(2n-1)=n^2$
+\end{vzorec}
+\begin{dukaz}
+Чётные: $2+4+\dots+2n=2(1+2+\dots+n)\rovnaP6n(n+1)$. Нечётные: каждое нечётное на 1 меньше соседнего чётного, их $n$ штук: $n(n+1)-n=n^2$. Рисунок справа: каждое следующее нечётное число — это «уголок», который превращает квадрат $k\times k$ в квадрат $(k+1)\times(k+1)$.
+\end{dukaz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{2pt}
+\centering
+\begin{tikzpicture}[scale=0.42,font=\scriptsize]
+\foreach \i in {1,...,4} \foreach \j in {1,...,4} {
+  \pgfmathtruncatemacro\m{max(\i,\j)}
+  \ifcase\m\or\def\c{pecteal}\or\def\c{pecblue}\or\def\c{pecamber}\or\def\c{pecred}\fi
+  \fill[\c] (\i,\j) circle (0.3);
+}
+\node[right] at (4.6,2.5) {$1+3+5+7=4^2$};
+\end{tikzpicture}\\[6pt]
+\begin{tikzpicture}[scale=0.42,font=\scriptsize]
+\foreach \r in {0,...,3} \foreach \k in {0,...,\numexpr3-\r\relax}
+  \draw[pecteal,fill=pectealbg] (\k+0.5*\r,0.87*\r) circle (0.5);
+\node[right] at (4.2,1.3) {$4+3+2+1=\frac{4\cdot5}2$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Сверху: нечётные числа — «уголки» квадрата. Снизу: трубы, уложенные пирамидой (úloha 19)\par}
+\end{minipage}
+
+\begin{priklad}{5}{součty}
+a) $1+2+\dots+100\rovnaP6\dfrac{100\cdot101}2=5050$ \ (Objevná C).\\
+b) $1+3+5+\dots+59$: \ сколько слагаемых? $2n-1=59$ $\Rightarrow$ $n=30$; \ \Pv7: $30^2=900$.\\
+c) $11+12+\dots+50=s_{50}-s_{10}=\dfrac{50\cdot51}2-\dfrac{10\cdot11}2=1275-55=1220$.\\
+d) Сколько всего труб в пирамиде, в нижнем ряду которой 12 труб? \ $12+11+\dots+1=\frac{12\cdot13}2=78$.
+\proc{почему в c) вычитаем $s_{10}$, а не $s_{11}$? Сколько слагаемых в сумме $11+\dots+50$?}
+\end{priklad}
+
+\begin{tedty}{5}
+a) $2+4+\dots+60$;\quad b) $\displaystyle\sum_{k=1}^{5}(2k+1)$;\quad c) $21+22+\dots+40$;\quad d) {\sffamily★} Kolik podání ruky proběhne, když si 20 lidí podá ruku každý s každým právě jednou?
+\end{tedty}
+
+\begin{priklad}{6}{člen ze součtu}
+Pro součet prvních $n$ členů platí $s_n=n^2+2n$. Najdeme $a_n$:\\
+$a_1=s_1=3$; \ pro $n\ge2$: \ $a_n\rovnaP5s_n-s_{n-1}=n^2+2n-\bigl[(n-1)^2+2(n-1)\bigr]=2n+1$. \ Pro $n=1$ dává $2n+1$ také $3$, takže $a_n=2n+1$ pro všechna $n$.
+\proc{почему формулу $a_n=s_n-s_{n-1}$ нельзя применять при $n=1$? Проверьте $s_n=n^2+2n+1$: чему равны $a_1$ и $a_2$?}
+\end{priklad}
+
+\begin{tedty}{6}
+Pro součet prvních $n$ členů platí $s_n=2n^2-n$. Určete $a_1$, $a_2$ a vzorec pro $a_n$.
+\end{tedty}
+
+\section{Blok IV: Kolikátý člen? Kolik členů?}
+
+\begin{objevna}{D}{Rovnice s neznámou $n$}
+Je dána posloupnost $a_n=n^2-10n+21$. Je číslo $0$ jejím členem? A číslo $5$? Kolik členů je záporných?
+\end{objevna}
+
+\begin{metoda}
+\textbf{Je číslo $c$ členem posloupnosti?} Řešíme rovnici $a_n=c$ a hledáme řešení $n\in\mathbb N$ — přirozené číslo $n$ je pořadí členu. Žádné přirozené řešení $\Rightarrow$ $c$ není členem.\\
+\textbf{Kolik členů splňuje $a_n<c$} (nebo $>$, $\le$)? Řešíme nerovnici (lekce 6) a počítáme \emph{přirozená} $n$ v řešení — pozor na krajní body.
+\end{metoda}
+
+\begin{priklad}{7}{kolikátý člen, kolik členů}
+a) Je $\frac{19}{10}$ členem posloupnosti $a_n=\frac{2n+1}{n+1}$? \ $\frac{2n+1}{n+1}=\frac{19}{10}$ $\Rightarrow$ $20n+10=19n+19$ $\Rightarrow$ $n=9$: ano, $a_9=\frac{19}{10}$. \ Číslo $2$: $2n+1=2n+2$ — nemá řešení, není členem (příklad 4a).\\
+b) Kolik členů posloupnosti $a_n=50-3n$ je kladných? \ $50-3n>0$ $\Rightarrow$ $n<\frac{50}3=16\frac23$ $\Rightarrow$ $n=1,\dots,16$: \textbf{16 členů}.\\
+c) Kolik lichých čísel je od $1$ do $99$? \ Liché číslo $=2n-1$; \ $2n-1=99$ $\Rightarrow$ $n=50$ — \textbf{50 čísel}, ne 99.
+\proc{почему в b) ответ 16, а не 17 и не $16\frac23$?}
+\end{priklad}
+
+\begin{tedty}{7}
+a) Je číslo $100$ členem posloupnosti $a_n=n^2+n$?\quad b) Kolik členů posloupnosti $a_n=n^2-12n+27$ je záporných?\quad c) Kolikátý člen posloupnosti $a_n=3n+1$ (sirky) je roven $301$?
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: ČTYŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «$a_n=n^2-3n$, tedy $a_{n+1}=n^2-3n+1$.»\\
+\textbf{Jana:} «$a_n=n^2-6n+10$: \ $a_1=5$, $a_2=2$, $a_3=1$ — posloupnost je klesající.»\\
+\textbf{Marek:} «$2+4+6+\dots+100=\dfrac{100\cdot101}2=5050$.»\\
+\textbf{Lukáš:} «$s_n=n^2+1$, proto $a_n=s_n-s_{n-1}=2n-1$ pro všechna $n$, tedy $a_1=1$.»\\[2pt]
+Найдите ошибку в каждом решении и укажите формулу (\Pv{…}), которая её исправляет.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{★ TAKTIKA U ZKOUŠKY: POSLOUPNOSTI ZA 2 MINUTY}
+\begin{enumerate}
+\item Нужно выбрать формулу $n$-го члена? Подставьте $n=1$ и $n=2$ (если надо, $n=3$) во все варианты — обычно остаётся один (úlohy 4, 14, 20).
+\item Рекуррентное задание — таблица: столбцы $n$, $a_n$, $b_n$, строка за строкой. 11 строк — 2 минуты (úloha 17). Можно заметить закономерность, но проверьте её на 2–3 строках.
+\item Сумма «от … до …»: сначала \textbf{число слагаемых} (Blok IV), потом \Pv6, \Pv7 или $s_m-s_k$. Для чисел с постоянным шагом работает пара Гаусса: (первое $+$ последнее)$\,\cdot\,$число слагаемых$\,:2$ (докажем в теме 19).
+\item Монотонность — по знаку $a_{n+1}-a_n$ \emph{для всех} $n$; при степенях и положительных членах — по отношению $\frac{a_{n+1}}{a_n}$. Три первых члена ничего не доказывают.
+\item «Сколько членов…» — неравенство, затем только натуральные $n$; проверьте крайние.
+\item Проверка: подставьте маленькое $n$ в ответ и сравните с условием.
+\end{enumerate}
+\end{tabbox}
+
+\section{Praxe II: součty a rovnice pro \texorpdfstring{$n$}{n}}
+
+\begin{uloha}{Úloha 7: Gaussův součet\vlastni}
+$1+2+3+\dots+40=$
+\opts{$800$}{$1640$}{$840$}{$820$}{$1600$}
+\end{uloha}
+
+\begin{uloha}{Úloha 8: Součet se sigmou\vlastni}
+$\displaystyle\sum_{k=1}^{4}(3k-1)=$
+\opts{$26$}{$22$}{$30$}{$11$}{$24$}
+\end{uloha}
+
+\begin{uloha}{Úloha 9: Člen ze součtu\vlastni}
+Pro součet prvních $n$ členů posloupnosti platí $s_n=3n^2+n$. Pátý člen posloupnosti je
+\opts{$80$}{$28$}{$52$}{$16$}{$34$}
+\end{uloha}
+
+\begin{uloha}{Úloha 10: Záporné členy\vlastni}
+Kolik členů posloupnosti $a_n=n^2-9n+14$ je záporných?
+\opts{$3$}{$4$}{$5$}{$6$}{$7$}
+\end{uloha}
+
+\begin{uloha}{Úloha 11: Kolikátý člen\vlastni}
+Kolikátým členem posloupnosti $a_n=\dfrac{3n-1}{n+2}$ je číslo $\dfrac52$?
+\opts{$10$}{$5$}{$8$}{$\frac52$ není členem}{$12$}
+\end{uloha}
+
+\begin{uloha}{Úloha 12: Monotonie a omezenost\vlastni}
+Posloupnost $a_n=\dfrac{n+5}{n+1}$ je
+\opts{rostoucí a omezená}{rostoucí a neomezená}{klesající a neomezená}{klesající a omezená}{není monotónní}
+\end{uloha}
+
+\begin{uloha}{Úloha 13: Rekurence se dvěma členy\vlastni}
+Je dáno $a_1=1$, $a_2=1$ a $a_{n+2}=a_{n+1}+2a_n$ pro $n\in\mathbb N$. Pak $a_6=$
+\opts{$11$}{$43$}{$21$}{$13$}{$32$}
+\end{uloha}
+
+\begin{uloha}{Úloha 14: Který vzorec?\vlastni}
+Posloupnost $3,\ 5,\ 9,\ 17,\ 33,\ \dots$ je dána vzorcem
+\opts{$a_n=2n+1$}{$a_n=2^n+1$}{$a_n=n^2+2$}{$a_n=2^{n+1}-1$}{$a_n=3^n$}
+\end{uloha}
+
+\begin{uloha}{Úloha 15: Kdy součet přesáhne 100?\vlastni}
+Nejmenší $n$, pro které je $1+2+3+\dots+n>100$, je
+\opts{$10$}{$13$}{$14$}{$15$}{$50$}
+\end{uloha}
+
+\begin{uloha}{Úloha 16 (★ pro rychlé): Dvojciferné násobky tří\vlastni}
+Součet všech dvojciferných čísel dělitelných třemi je
+\opts{$1683$}{$1650$}{$1638$}{$1665$}{$1700$}
+\end{uloha}
+
+\section{Úlohy z reálných přijímacích testů}
+
+\begin{tabbox}[pecpurple]{★ NA CO SI DÁT POZOR}
+\begin{itemize}
+\item Все четыре задачи — дословно из настоящих тестов (FEL ČVUT и VUT FSI); варианты сохранены.
+\item 17 — таблица по \Pv2, ничего больше не нужно. Ловушки в вариантах: $2^{11}$ и $2048$ — это не $b_{11}$.
+\item 18 и 19 — тест FSI на 1 балл: сначала число слагаемых, потом \Pv7 или \Pv6.
+\item 20 — слово «geometrická» и «kvocient $q$» встретятся в теме 20; сейчас хватит примера 2a: $a_1=4$, каждый член в 3 раза больше предыдущего. Подставьте $n=1$ и $n=2$ в варианты.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha 17 --- ČVUT FEL, vzorový test přijímacích zkoušek, zadání VZOR01 (úloha 7, 1 bod)}
+Jsou dány dvě rekurentní posloupnosti $(a_n)_{n=1}^{\infty}$ a $(b_n)_{n=1}^{\infty}$ následujícími vztahy: $a_1=3$, $b_1=0$ a pro $n\geqq2$ platí $a_n=2\cdot a_{n-1}$, $b_n=b_{n-1}+a_n$. Určete $b_{11}$.
+\begin{tvrzeni}[a]
+\item $2^{11}$
+\item $3\cdot2^{10}$
+\item $6138$
+\item $2048$
+\item $0$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 18 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 1 (úloha 14, 1 bod)}
+Součet všech lichých čísel od 1 do 99 je
+\begin{tvrzeni}[a]
+\item $1250$
+\item $3200$
+\item $5050$
+\item $2500$
+\item $1800$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 19 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 8 (úloha 15, 1 bod)}
+36 rour stejného průměru bude uloženo na sebe. Kolik kusů nejméně musí mít zakládající řada?
+\begin{tvrzeni}[a]
+\item $10$
+\item $9$
+\item $8$
+\item $7$
+\item $6$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 20 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 4 (úloha 14, 1 bod)}
+$n$-tý člen geometrické posloupnosti $a_1=4;q=3$ je
+\begin{tvrzeni}[a]
+\item $a_n=\left(\dfrac43\right)^n$
+\item $a_n=4\cdot3^{n-1}$
+\item $a_n=3\cdot4^{n-1}$
+\item $a_n=3\cdot4^{n+1}$
+\item $a_n=3\cdot4^n$
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČVUT v Praze, FEL — Vzorový test přijímacích zkoušek, zadání VZOR01, úloha 7 (feld.cvut.cz); VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 1, 4 a 8 (tytéž úlohy i v roce 2017, zadání č. 7, 1 a 8). Historie: C. F. Gauss (údajně jako školák, 1786), É. Lucas (Hanojská věž, 1883), Leonardo Pisánský — Fibonacci (1202).}
+
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+Posloupnost = funkce na $\mathbb N$: $n\mapsto a_n$\\
+Graf: izolované body $[n;a_n]$\\
+$a_{n+1}$: dosadit $n+1$ za $n$ (ne $a_n+1$)\\
+Rekurentně: $a_1$ a pravidlo $a_{n+1}=g(a_n)$\\
+Rostoucí: $a_{n+1}-a_n>0$ pro každé $n$\\
+Kladné členy: $\frac{a_{n+1}}{a_n}>1$ pro každé $n$ $\Rightarrow$ rostoucí\\
+Omezená: $d\le a_n\le h$ pro každé $n$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+$s_n=a_1+\dots+a_n=\sum_{k=1}^{n}a_k$\\
+$a_1=s_1$, \ $a_n=s_n-s_{n-1}$ pro $n\ge2$\\
+$1+2+\dots+n=\frac{n(n+1)}2$\\
+$1+3+\dots+(2n-1)=n^2$\\
+$2+4+\dots+2n=n(n+1)$\\
+Je $c$ členem? Řešit $a_n=c$, hledat $n\in\mathbb N$\\
+Stálý rozdíl: téma 19; stálý podíl: téma 20
+\end{minipage}
+\end{tabbox}
+
+\needspace{14\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & считать члены по формуле и рекуррентно, подбирать формулу (\Pv1, \Pv2) & примеры 1–2 $\to$ úlohy 1–4, 13, 14, 17, 20\\
+\zaskrtni & определять монотонность и ограниченность (\Pv3, \Pv4) & примеры 3–4 $\to$ úlohy 5, 6, 12\\
+\zaskrtni & считать суммы, $\sum$, член по сумме $s_n$ (\Pv5–\Pv7) & примеры 5–6 $\to$ úlohy 7–9, 15, 16, 18, 19\\
+\zaskrtni & находить «какой по счёту член» и «сколько членов» (Blok IV) & пример 7 $\to$ úlohy 10, 11\\
+\end{tabularx}
+\end{tabbox}
+
+\needspace{26\baselineskip}
+\begin{ucitel}[PRO UČITELE: VÝHLED — FIBONACCI (5 MINUT NA KONCI)]
+\small Не материал к экзамену, а красивый итог темы: рекуррентная последовательность, у которой нет «простой» формулы $n$-го члена, но есть удивительное свойство. Если время кончилось — пусть прочитают дома и ответят на вопросы (ключ в конце). Отношения $\frac{F_{n+1}}{F_n}$ удобно досчитать вместе с классом на калькуляторе.
+\end{ucitel}
+
+\begin{tabbox}[pecpurple]{★ VÝHLED: KRÁLÍCI A ZLATÝ ŘEZ}
+\textbf{Задача Фибоначчи} (1202). Каждая пара кроликов со второго месяца жизни каждый месяц приносит новую пару. Сколько пар будет в $n$-м месяце, если начать с одной новорождённой пары? Ответ — \textbf{čísla Fibonacciho}:
+\[ F_1=F_2=1,\qquad F_{n+2}=F_{n+1}+F_n:\qquad 1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144,\ \dots \]
+Делим соседей: $\frac{F_{n+1}}{F_n}=1;\ 2;\ 1{,}5;\ 1{,}667;\ 1{,}6;\ 1{,}625;\ 1{,}615;\ 1{,}619;\ 1{,}618;\ \dots$ — отношения приближаются к одному числу $x$. Каким? Разделим $F_{n+2}=F_{n+1}+F_n$ на $F_{n+1}$: \ $\frac{F_{n+2}}{F_{n+1}}=1+\frac{F_n}{F_{n+1}}$, \ то есть $x=1+\frac1x$, \ $x^2-x-1=0$ (лекция 3), \ $x=\frac{1+\sqrt5}2\approx1{,}618$ — \textbf{zlatý řez}. Его находят в пропорциях листьев, раковин и картин.
+
+\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) $F_{13}$ и $F_{14}$? 2) Посчитайте суммы $F_1+\dots+F_n$ для $n=1,\dots,5$ и сравните с $F_{n+2}$. Какая закономерность? 3) Возрастает ли последовательность $(F_n)$ по \Pv3? Ограничена ли она?
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 18 dostanete na samostatném listu. Příště: téma 19 „Aritmetická posloupnost“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+posloupnost & последовательность & omezená shora / zdola & ограниченная сверху / снизу \\
+člen posloupnosti & член последовательности & součet prvních $n$ členů & сумма первых $n$ членов \\
+$n$-tý člen & $n$-й член & kolikátý člen & какой по счёту член \\
+rekurentní zadání & рекуррентное задание & přirozené číslo & натуральное число \\
+rostoucí / klesající & возрастающая / убывающая & liché / sudé číslo & нечётное / чётное число \\
+neklesající / nerostoucí & неубывающая / невозрастающая & zlatý řez & золотое сечение \\
+\bottomrule
+\end{tabularx}}
+
+\needspace{14\baselineskip}
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к тестовым úlohám 1–20 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Opakování & a) $f(1)=\frac12$, $f(2)=1$; b) $\mathbb R\setminus\{-1\}$; c) $k>0$; d) ne: na $(-\infty;0\rangle$ klesá, na $\langle0;\infty)$ roste.\\
+Objevné A–D & A) a) $25,36$; $a_n=n^2$. b) $14,17$; $a_n=3n-1$ nebo $a_{n+1}=a_n+3$. c) $13,21$; každý člen je součtem dvou předchozích. \ B) $a_n$: $\frac32,\frac53,\frac74,\frac95,\frac{11}6$ — rostou, $a_n<2$; $b_n$: $-5,-8,-9,-8,-5$ — nejdřív klesají, pak rostou; nejmenší $b_3=-9$. \ C) 100 sloupců po 101, $2s=10100$, $s=5050$. \ D) $0=a_3=a_7$; $5=a_2=a_8$; záporné $a_4,a_5,a_6$ — tři členy.\\
+Teď ty 1–2 & 1) a) $2$, $\frac54$, $1$; b) $2,-4,8,-16$; c) $a_{n+1}=n^2+3n+2$, $a_{n+1}-a_n=2n+2$. \ 2) a) $3,7,15,31$; $a_n=2^n-1$; b) $a_6=-10$, $a_n=14-4n$; c) $2,4,8,32$.\\
+Teď ty 3–4 & 3) a) rozdíl $-2$: klesající; b) rozdíl $\frac2{(n+2)(n+3)}>0$: rostoucí; c) podíl $\frac32>1$: rostoucí; d) $-1,1,-1,\dots$: není monotónní. \ 4) a) $4-\frac1n$: $3\le a_n<4$; b) $-1\le a_n\le\frac12$; c) $a_n\le9$, zdola není omezená.\\
+Mat. pauza & 1) $7$. 2) $a_n=2^n-1$. 3) $2^{64}-1\approx1{,}8\cdot10^{19}$ s $\approx5{,}8\cdot10^{11}$ let — asi 585 miliard let. Miliarda nestačí.\\
+Teď ty 5–7 & 5) a) $30\cdot31=930$; b) $3+5+7+9+11=35$; c) $s_{40}-s_{20}=820-210=610$; d) $\frac{20\cdot19}2=190$. \ 6) $a_1=1$, $a_2=5$, $a_n=4n-3$. \ 7) a) ne: $n^2+n-100=0$ nemá přirozené řešení ($a_9=90$, $a_{10}=110$); b) $3<n<9$: pět členů; c) $n=100$.\\
+Najdi chybu & Petr: подставить $n+1$: $a_{n+1}=n^2-n-2$ (\Pv1). Jana: $a_4=2>a_3$; $a_{n+1}-a_n=2n-5$ меняет знак — не монотонна (\Pv3). Marek: это сумма $1+\dots+100$; чётных 50: $50\cdot51=2550$ (\Pv7). Lukáš: $a_1=s_1=2$; формула $2n-1$ верна только при $n\ge2$ (\Pv5).\\
+Výhled & 1) $F_{13}=233$, $F_{14}=377$. 2) $1,2,4,7,12$ — это $F_{n+2}-1$. 3) $F_1=F_2$: neklesající, od $n=2$ rostoucí; zdola omezená ($F_n\ge1$), shora ne.\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–20]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 B & $\frac{26}6$; C — забыли «$+1$» в знаменателе & 11 E & $6n-2=5n+10$\\
+2 C & $(n+1)^2-2(n+1)$; A — ловушка $a_n+1$ & 12 D & $1+\frac4{n+1}$: $1<a_n\le3$\\
+3 C & $4,\ 10,\ 28$ & 13 C & $3,\ 5,\ 11,\ 21$\\
+4 A & E даёт $\frac12$ при всех $n$ & 14 B & A совпадает только при $n=1,2$\\
+5 B & $1+\frac1n$; A: $-3,-4,-3$ & 15 C & $s_{13}=91$, $s_{14}=105$\\
+6 E & $3+\frac2n$ & 16 D & $3(4+\dots+33)=3(561-6)$; 30 čísel\\
+7 D & $\frac{40\cdot41}2$ & 17 c & $b_n=3(2^n-2)$: $3\cdot2046$\\
+8 A & $2+5+8+11$ & 18 d & 50 čísel, \Pv7: $50^2$\\
+9 B & $s_5-s_4=80-52$ & 19 c & $\frac{8\cdot9}2=36$\\
+10 B & $2<n<7$: $n=3,4,5,6$ & 20 b & $4,\ 12,\ 36$\\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом (точно, sympy): \texttt{check\_18.py}.
+\end{ucitel}
+
+\end{document}

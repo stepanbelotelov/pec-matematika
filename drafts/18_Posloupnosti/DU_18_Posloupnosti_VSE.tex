@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{18}
+\pecnovyvzhled
+\newcommand\Pv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}P#1}}
+
+\begin{document}
+
+\pecduzahlavi{Posloupnosti}{члены по формуле и рекуррентно, подбор формулы, монотонность и ограниченность, суммы и приём Гаусса, член по сумме $s_n$, «какой по счёту член» и «сколько членов»}
+\gdef\pecnazev{Posloupnosti}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 16) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 20 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 25 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора. Рекуррентные задачи — таблицей $n$ | $a_n$, строка за строкой. Формулу из вариантов проверяйте подстановкой $n=1,2,3$.
+\item В решениях указаны формулы карты выводов лекции 18: \Pv1–\Pv7.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Части A–C — vlastní úlohy. В части D: D1–D3 — дословно из тестов VUT FSI, D4–D6 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Čtvrtý člen}
+Čtvrtý člen posloupnosti $a_n=\dfrac{3n-2}{n+2}$ je
+\opts{$\frac73$}{$\frac53$}{$\frac52$}{$1$}{$2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Střídání znamének}
+Třetí člen posloupnosti $a_n=(-1)^n\cdot\dfrac{n+1}n$ je
+\opts{$\frac43$}{$-\frac34$}{$-2$}{$-\frac43$}{$\frac34$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Člen $a_{n+1}$}
+Pro posloupnost $a_n=2n^2-n$ je $a_{n+1}=$
+\opts{$2n^2-n+1$}{$2n^2+n+1$}{$2n^2+3n+1$}{$2n^2+3n$}{$2n^2+4n+1$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Rekurence s druhou mocninou}
+Je dáno $a_1=3$ a $a_{n+1}=a_n^2-2$. Pak $a_3=$
+\opts{$7$}{$47$}{$49$}{$45$}{$2207$}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Rekurence s $n$}
+Je dáno $a_1=1$ a $a_{n+1}=a_n+2n$. Pak $a_5=$
+\opts{$21$}{$13$}{$11$}{$31$}{$9$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Vzorec podle prvních členů}
+Posloupnost $2,\ 6,\ 12,\ 20,\ 30,\ \dots$ je dána vzorcem
+\optsT{$a_n=4n-2$}{$a_n=2^n+2n-2$}{$a_n=2n^2$}{$a_n=n^2+n$}{$a_n=n^2+1$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Monotonie}
+Posloupnost $a_n=7-3n$ je
+\opts{rostoucí}{konstantní}{klesající}{neomezená shora}{neklesající}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Rostoucí posloupnost}
+Která z posloupností je rostoucí?
+\opts{$a_n=\frac1n$}{$a_n=(-2)^n$}{$a_n=n^2-5n$}{$a_n=\frac5{n+1}$}{$a_n=\frac{n-1}n$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Omezená posloupnost}
+Která z posloupností je omezená?
+\opts{$a_n=n^2$}{$a_n=\frac{2n}{n+1}$}{$a_n=-n$}{$a_n=(-1)^n\cdot n$}{$a_n=2^n$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Gaussův součet}
+$1+2+3+\dots+60=$
+\opts{$1800$}{$3660$}{$1830$}{$1860$}{$3600$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Součet čtverců}
+$\displaystyle\sum_{k=1}^{5}k^2=$
+\opts{$55$}{$30$}{$225$}{$50$}{$15$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Lichá čísla}
+$1+3+5+\dots+39=$
+\opts{$780$}{$390$}{$361$}{$400$}{$420$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Člen ze součtu}
+Pro součet prvních $n$ členů platí $s_n=n^2+4n$. Pak $a_n=$
+\opts{$2n+4$}{$n+4$}{$2n+5$}{$2n-3$}{$2n+3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Kladné členy}
+Kolik členů posloupnosti $a_n=100-7n$ je kladných?
+\opts{$15$}{$13$}{$7$}{$14$}{$100$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 16}
+$(2-i)^2=$
+\opts{$3-4i$}{$5-4i$}{$4-4i$}{$3+4i$}{$4-i$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 16}
+$|3-4i|=$
+\opts{$7$}{$25$}{$5$}{$1$}{$\sqrt7$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Dvě rekurentní posloupnosti}
+Je dáno $a_1=1$, $b_1=1$ a pro $n\in\mathbb N$: $a_{n+1}=a_n+2$, $b_{n+1}=b_n+a_{n+1}$. Pak $b_{10}=$
+\opts{$81$}{$19$}{$121$}{$55$}{$100$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Součet se sigmou}
+$\displaystyle\sum_{k=1}^{20}(2k+3)=$
+\opts{$460$}{$480$}{$440$}{$423$}{$500$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Bez násobků pěti}
+Součet všech přirozených čísel od $1$ do $100$, která nejsou dělitelná pěti, je
+\opts{$4050$}{$1050$}{$4000$}{$3950$}{$4040$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Přes tisíc}
+Kolik nejméně prvních lichých čísel $1+3+5+\dots$ musíme sečíst, aby součet přesáhl $1000$?
+\opts{$31$}{$32$}{$33$}{$500$}{$45$}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Collatzova posloupnost}
+Zvolte $a_1$. Je-li $a_n$ sudé, $a_{n+1}=\frac{a_n}2$; je-li liché, $a_{n+1}=3a_n+1$. Vypište posloupnost pro $a_1=6$ a $a_1=7$, dokud nedojdete k $1$. Kolik členů (včetně $1$) má v obou případech? (Že se k $1$ dojde pro každé $a_1$, dodnes nikdo nedokázal.)
+\end{zajimava}
+
+\begin{zajimava}{C2}{Zrnka na šachovnici}
+Na první políčko šachovnice dáme $1$ zrnko, na druhé $2$, na třetí $4$, na každé další dvakrát víc. Spočítejte $s_1,s_2,s_3,s_4$ a uhodněte vzorec pro $s_n$. Dokažte ho: $s_{n+1}=1+2s_n$ (proč?) — stejné pravidlo jako u Hanojské věže. Kolik zrnek je na celé šachovnici?
+\end{zajimava}
+
+\begin{zajimava}{C3}{Úhlopříčky mnohoúhelníku}
+Kolik úhlopříček má konvexní $n$-úhelník? Nápověda: z každého vrcholu vede $n-3$ úhlopříček, ale každou jsme tak počítali dvakrát. Ověřte pro čtverec a pětiúhelník; kolik jich má desetiúhelník? Kolik podání ruky je mezi $n$ lidmi — a proč je to $n$ víc než úhlopříček?
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 25 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item D1–D3 — дословно из тестов VUT FSI (2014, те же задачи и в 2017); варианты сохранены. Соседние варианты разобраны в лекции (úlohy 11–12). В тестах VŠE последовательности встречаются в темах 19–20 — D4–D6 (vlastní úlohy в формате VŠE) — словесные задачи на сегодняшние приёмы.
+\item D1 — сначала число слагаемых, потом \Pv7. D2, D3 — «geometrická posloupnost s kvocientem $q$» значит $a_{n+1}=q\cdot a_n$ (лекция, «Имена на будущее»): выпишите первые члены и подставьте $n=1,2$ в варианты.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 14, 1 bod)}
+Součet všech sudých čísel od 2 do 100 je
+\begin{tvrzeni}[a]
+\item $1250$
+\item $2550$
+\item $5050$
+\item $2500$
+\item $1800$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 8 (úloha 14, 1 bod)}
+$n$-tý člen geometrické posloupnosti $a_1=3;q=4$ je
+\begin{tvrzeni}[a]
+\item $a_n=\left(\dfrac43\right)^n$
+\item $a_n=4\cdot3^{n-1}$
+\item $a_n=3\cdot4^{n-1}$
+\item $a_n=3\cdot4^{n+1}$
+\item $a_n=3\cdot4^n$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 6 (úloha 14, 1 bod)}
+Geometrická posloupnost, která má $a_1=2$ a kvocient $q=-1$ má dvacátý člen
+\begin{tvrzeni}[a]
+\item $12$
+\item $-2$
+\item $-24$
+\item $24$
+\item $2$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- ve stylu testu VŠE (vlastní úloha)}
+V první řadě hlediště je 12 sedadel, v každé další řadě o 2 sedadla více než v řadě předchozí. Kolik sedadel je ve 20. řadě?
+\begin{tvrzeni}[a]
+\item $50$
+\item $52$
+\item $40$
+\item $48$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+Hlediště z úlohy D4 má 20 řad. Kolik sedadel má celkem?
+\begin{tvrzeni}[a]
+\item $640$
+\item $600$
+\item $620$
+\item $1240$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Firma měla v lednu 50 zákazníků. V únoru přibyli 3 noví zákazníci, v březnu 6, v dubnu 9 a tak dále — každý měsíc o 3 více než v předchozím. Žádný zákazník neodešel. Kolik zákazníků měla firma na konci prosince?
+\begin{tvrzeni}[a]
+\item $215$
+\item $248$
+\item $198$
+\item $284$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 6, 8 a 9 (tytéž úlohy i v roce 2017, zadání č. 5, 6 a 8). Úlohy A–C a D4–D6 jsou vlastní.}
+
+{\small\textit{Příště: téma 19 „Aritmetická posloupnost“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- B}. $a_4=\frac{12-2}{6}=\frac{10}6$ (\Pv1). A — знак «$+$» вместо «$-$» в числителе.
+\item \textbf{A2~--- D}. $(-1)^3\cdot\frac43$. B — перевернули дробь.
+\item \textbf{A3~--- C}. $2(n+1)^2-(n+1)=2n^2+4n+2-n-1$. A — ловушка $a_n+1$.
+\item \textbf{A4~--- B}. $a_2=9-2=7$, $a_3=49-2=47$ (\Pv2). C — забыли $-2$.
+\item \textbf{A5~--- A}. $a_2=1+2=3$, $a_3=3+4=7$, $a_4=7+6=13$, $a_5=13+8=21$. B — это $a_4$.
+\item \textbf{A6~--- D}. $n(n+1)$: $1\cdot2$, $2\cdot3$, $3\cdot4$, … A совпадает при $n=1,2$, B — при $n=1,2,3$, но $a_4=22$: проверяйте все данные члены.
+\item \textbf{A7~--- C}. $a_{n+1}-a_n=-3<0$ (\Pv3). Убывающая ограничена сверху числом $a_1=4$ (\Pv4), поэтому D неверно.
+\item \textbf{A8~--- E}. $\frac{n-1}n=1-\frac1n$, разность $\frac1n-\frac1{n+1}>0$. B чередует знаки, C: $-4,-6,-6,-4$ — не монотонна.
+\item \textbf{A9~--- B}. $\frac{2n}{n+1}=2-\frac2{n+1}$: $1\le a_n<2$ (\Pv4). Остальные неограничены.
+\item \textbf{A10~--- C}. \Pv6: $\frac{60\cdot61}2$. B — забыли разделить на 2.
+\item \textbf{A11~--- A}. $1+4+9+16+25$. C — это $(1+\dots+5)^2$.
+\item \textbf{A12~--- D}. $2n-1=39$ $\Rightarrow$ $n=20$ слагаемых, \Pv7: $20^2$.
+\item \textbf{A13~--- E}. \Pv5: $a_1=s_1=5$; $s_n-s_{n-1}=n^2+4n-(n-1)^2-4(n-1)=2n+3$; при $n=1$ тоже $5$.
+\item \textbf{A14~--- D}. $100-7n>0$ $\Rightarrow$ $n<\frac{100}7=14\frac27$: $n=1,\dots,14$.
+\item \textbf{A15~--- A}. $4-4i+i^2=3-4i$.
+\item \textbf{A16~--- C}. $\sqrt{9+16}$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- E}. $a_n=2n-1$ (нечётные), $b_n=1+3+\dots+(2n-1)=n^2$ (\Pv7); $b_{10}=100$. Таблица: $b$: $1,4,9,16,\dots$
+\item \textbf{B2~--- B}. $2(1+\dots+20)+20\cdot3=2\cdot210+60$ (\Pv6). Или: $5+7+\dots+43$.
+\item \textbf{B3~--- C}. $5050-5(1+2+\dots+20)=5050-5\cdot210=5050-1050$.
+\item \textbf{B4~--- B}. \Pv7: $n^2>1000$; $31^2=961$, $32^2=1024$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $6,3,10,5,16,8,4,2,1$ — 9 členů. $7,22,11,34,17,52,26,13,40,20,10,5,16,8,4,2,1$ — 17 členů. (Гипотеза Коллатца, 1937, не доказана до сих пор.)
+\item \textbf{C2}. $s_1=1$, $s_2=3$, $s_3=7$, $s_4=15$: $s_n=2^n-1$. Каждое поле — удвоенное предыдущее, поэтому $s_{n+1}=1+(2+4+\dots+2^n)=1+2(1+2+\dots+2^{n-1})=1+2s_n$; если $s_n=2^n-1$, то $s_{n+1}=1+2^{n+1}-2=2^{n+1}-1$. На доске $2^{64}-1\approx1{,}8\cdot10^{19}$ зёрен — больше, чем пшеницы, собранной человечеством за всю историю.
+\item \textbf{C3}. $\frac{n(n-3)}2$: квадрат 2, пятиугольник 5, десятиугольник 35. Рукопожатий $\frac{n(n-1)}2$ (\Pv6: $1+2+\dots+(n-1)$); разница $\frac{n(n-1)-n(n-3)}2=n$ — это стороны многоугольника: «соседи» тоже жмут руки.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- b)}. $2+4+\dots+100$: $2n=100$, $n=50$; \Pv7: $50\cdot51=2550$. Ловушка c) — сумма всех чисел до 100.
+\item \textbf{D2~--- c)}. $3,\ 12,\ 48,\ \dots$: каждый член в 4 раза больше предыдущего, $a_n=3\cdot4^{n-1}$. Проверка подстановкой $n=1$: a) $\frac43$, b) $4$, c) $3$, d) $48$, e) $12$ — остаётся только c); при $n=2$: $12$ \ok
+\item \textbf{D3~--- b)}. $2,\ -2,\ 2,\ -2,\ \dots$: члены с чётным номером равны $-2$, $a_{20}=-2$ (или $a_n=2\cdot(-1)^{n-1}$).
+\item \textbf{D4~--- a)}. $a_n=12+2(n-1)$ (пример 2 лекции): $a_{20}=12+38=50$. Ловушка b) — $12+2\cdot20$.
+\item \textbf{D5~--- c)}. $12\cdot20+2(0+1+\dots+19)=240+2\cdot190=620$ (\Pv6). Или пара Гаусса: $(12+50)\cdot20:2=620$.
+\item \textbf{D6~--- b)}. Прибавилось $3(1+2+\dots+11)=3\cdot66=198$ (\Pv6; с февраля по декабрь 11 месяцев): $50+198=248$. Ловушки: a) — 10 месяцев вместо 11 ($3\cdot55$), c) — забыли январские 50, d) — 12 месяцев ($3\cdot78$).
+\end{itemize}
+
+\end{document}
