@@ -1,6 +1,7 @@
 /* PEC · офлайн-режим и установка на телефон. Генерируется gen.py (версия ниже меняется при каждой сборке). */
-const LINE = "cvut", VER = "20261216104405";
+const LINE = "cvut", VER = "20261219124601";
 const CORE = "pec-" + LINE + "-core-" + VER, PDF = "pec-" + LINE + "-pdf", CDN = "pec-cdn";
+const REPLACED = { "pdf/lekce_01.pdf": "20261219000000" }; // лекция 1 написана заново
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
               "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
@@ -16,7 +17,12 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith("pec-" + LINE + "-core-") && k !== CORE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith("pec-" + LINE + "-core-") && k !== CORE) {
+      // PDF, заменённые по тому же адресу: у кого кэш старше даты замены — удалить старую копию (один раз)
+      const old = k.slice(("pec-" + LINE + "-core-").length);
+      for (const [p, since] of Object.entries(REPLACED)) if (old < since) await (await caches.open(PDF)).delete(new URL(p, self.registration.scope).href);
+      await caches.delete(k);
+    }
     await self.clients.claim();
   })());
 });
