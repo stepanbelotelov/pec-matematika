@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{2}
+\pecnovyvzhled
+% Карта выводов темы 2: E1–E10 (всё выводится из определения степени как произведения)
+\newcommand\Ev[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}E#1}}
+\newcommand\rovnaE[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}E#1}}{=}}}
+
+\begin{document}
+
+\peczahlavi{Mocnina. Odmocnina}{ŘÍJEN}{Степень с натуральным, нулевым и отрицательным показателем; формулы сокращённого умножения; корень $n$-й степени и $\sqrt{x^2}=|x|$; рациональный показатель; как избавиться от корня в знаменателе. Формулы \Ev1–\Ev{10} выводятся из одного определения — и нужны в темах 8, 10–13}
+\gdef\pecnazev{Mocnina. Odmocnina}% короткое имя для колонтитула
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (135 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+7 мин & Na úvod: лист бумаги до Луны & 4 мин & Matematická pauza (биты и байты) \\
+4 мин & Opakování: множества, лекция 1 & 22 мин & Blok III: \Ev6–\Ev8, пример 4 \\
+22 мин & Blok I: \Ev1, \Ev2, \Ev4, \Ev5, примеры 1, 3 & 18 мин & Blok IV: \Ev9, \Ev{10}, примеры 5–6 \\
+14 мин & Blok II: \Ev3, пример 2; Praxe I & 39 мин & Najdi chybu, тактика, úlohy 7–20, Shrnutí \\
+ & & 5 мин & Výhled: как вавилоняне считали $\sqrt2$ \\
+\end{tabularx}
+\smallskip
+Главная идея: \textbf{всё выводится из одного определения} $a^n=a\cdot a\cdots a$. Правила \Ev2 — это просто подсчёт множителей; $a^0=1$ и $a^{-n}=\frac1{a^n}$ — единственный способ сохранить правила \Ev2; корень — обратная операция; $a^{\frac mn}$ — снова единственный способ сохранить \Ev2. Ученик, который понял вывод, не запоминает таблицу правил. Главные ошибки: $-2^4$ и $(-2)^4$; $(a+b)^2\ne a^2+b^2$; $\sqrt{x^2}=x$ вместо $|x|$; $\sqrt{a+b}\ne\sqrt a+\sqrt b$; $2^{10}+2^{10}=2^{20}$ (Najdi chybu, úloha 6). В тестах ČVUT это 1–2 задачи на 1–3 балла, которые надо решать за минуту. Если не успеваете — úlohy 13–16 и výhled переходят в начало лекции 3.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: LIST PAPÍRU AŽ NA MĚSÍC?}
+\begin{minipage}[t]{0.58\linewidth}
+Лист бумаги толщиной $0{,}1$~мм складываем пополам, потом ещё раз пополам — и так 42 раза (мысленно: больше 7–8 раз руками не получится). При каждом сгибе толщина удваивается.\\[2pt]
+\textbf{Вопрос к группе} (сначала угадайте): какой толщины будет пачка?\\
+\textbf{A)} до потолка\qquad \textbf{B)} выше Снежки\\ \textbf{C)} дальше Луны\qquad \textbf{D)} $4{,}2$~мм
+
+\smallskip
+\textbf{Разбор.} После 42 сгибов слоёв $2^{42}$. Удобно: $2^{10}=1024\approx10^3$, поэтому $2^{42}=2^2\cdot(2^{10})^4\approx4\cdot10^{12}$. Толщина $\approx4\cdot10^{12}\cdot10^{-4}$~м $=4\cdot10^8$~м $=400\,000$~км. До Луны $384\,000$~км. Ответ \textbf{C}. Ответ D — «42 раза по $0{,}1$~мм», то есть сложение вместо умножения. \ok
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{4pt}
+\centering
+\renewcommand\arraystretch{1.12}
+{\small\begin{tabular}{@{}r r@{}}
+\toprule
+сгибов & толщина \\
+\midrule
+$0$ & $0{,}1$ мм \\
+$1$ & $0{,}2$ мм \\
+$10$ & $\approx10$ см \\
+$20$ & $\approx100$ м \\
+$30$ & $\approx100$ км \\
+$42$ & $\approx400\,000$ км \\
+\bottomrule
+\end{tabular}}\\[3pt]
+{\raggedright\scriptsize\color{pecgrey}Каждые 10 сгибов — примерно в 1000 раз толще ($2^{10}\approx10^3$)\par}
+\end{minipage}
+
+\smallskip
+\textbf{Вывод.} Степень — это повторное умножение, и растёт она невероятно быстро. Чтобы считать с ней без калькулятора, нужны правила \Ev1–\Ev{10}, и все они выводятся из одного определения.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{ČVUT FEL, FBMI, VUT FEKT и FSI}: «упростите выражение» со степенями и корнями — почти в каждом варианте, 1–2 балла. Úlohy 17, 18.
+\item \textbf{VUT FSI}: избавиться от корня в знаменателе (usměrnit zlomek). Úloha 19.
+\item \textbf{ČVUT FIT}: ловушка $\sqrt{x^2}=|x|$, 3 балла. Úloha 20.
+\item Темы 8 (иррациональные уравнения), 10–13 (показательная функция и логарифмы) целиком стоят на \Ev3 и \Ev9.
+\end{enumerate}
+\end{tabbox}
+
+\begin{tabbox}{OPAKOVÁNÍ: MNOŽINY, LEKCE 1 (4 минуты, без тетради и конспекта)}
+a) Kolik podmnožin má $\{1,2,3,4\}$?\qquad b) $\langle-2;3)\cap(0;5\rangle=$?\qquad c) Je $0\in\mathbb N$?\\
+d) $|A|=7$, $|B|=5$, $|A\cap B|=2$. Kolik je $|A\cup B|$?
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — похожая задача сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Синие метки \Ev1–\Ev{10} — карта выводов: каждая формула выводится из предыдущих. Řešené příklady, Teď ty и úlohy 1–16 — vlastní úlohy; úlohy 17–20 — из настоящих тестов.\par}
+
+\section{Blok I: Mocnina s přirozeným exponentem}
+
+\begin{objevna}{A}{Spočítejte dvojky}
+Napište $2^3\cdot2^4$ jako součin dvojek. Kolik jich je? Totéž pro $(2^3)^4$ a $\dfrac{2^7}{2^3}$. Kolik je $(-1)^{100}$ a $(-1)^{101}$? Je $-2^4$ totéž co $(-2)^4$?
+\end{objevna}
+
+\begin{vzorec}{E1}{definice}
+Pro $n\in\mathbb N$: \quad $a^n=\underbrace{a\cdot a\cdots a}_{n\text{ činitelů}}$, \quad $a^1=a$. \qquad $a$ — \textbf{základ}, \ $n$ — \textbf{exponent} (mocnitel).
+\end{vzorec}
+
+\begin{vzorec}{E2}{z E1 (počítáme činitele)}
+$a^m\cdot a^n=a^{m+n}$, \qquad $\dfrac{a^m}{a^n}=a^{m-n}$ \ ($a\ne0$, $m>n$), \qquad $(a^m)^n=a^{m\cdot n}$,\\[2pt]
+$(a\cdot b)^n=a^n\cdot b^n$, \qquad $\left(\dfrac ab\right)^n=\dfrac{a^n}{b^n}$ \ ($b\ne0$).
+\end{vzorec}
+\begin{dukaz}
+$a^m\cdot a^n$: $m$ činitelů $a$ a za nimi dalších $n$ — dohromady $m+n$. Podíl: $n$ činitelů se zkrátí, zbude $m-n$. $(a^m)^n$: $n$ skupin po $m$ činitelích — $m\cdot n$. $(ab)^n=ab\cdot ab\cdots ab$ — přeskupíme: $n$ činitelů $a$ a $n$ činitelů $b$.
+\end{dukaz}
+
+\begin{vzorec}{E4}{z E1 (znaménko)}
+$(-a)^n=a^n$ pro sudé $n$, \qquad $(-a)^n=-a^n$ pro liché $n$. \qquad Pozor: $-2^4=-(2^4)=-16$, \ ale $(-2)^4=16$.
+\end{vzorec}
+\begin{dukaz}
+$(-a)^n=(-1)^n\cdot a^n$ (\Ev2) a $(-1)\cdot(-1)=1$: v součinu sudého počtu čísel $-1$ se všechna znaménka vyruší. Mocnina se provádí \emph{před} znaménkem minus: $-2^4$ je «minus $2^4$».
+\end{dukaz}
+
+\begin{priklad}{1}{pravidla E2 a E4}
+a) $2^5\cdot2^3=2^8=256$; \qquad b) $(3^2)^3=3^6=729$, \ ale $3^{2^3}=3^8$ — to je jiné číslo;\\
+c) $(2a^3b)^4=2^4a^{12}b^4=16a^{12}b^4$ \ (\Ev2 pro každý činitel);\\
+d) $(-2)^4=16$, \ $-2^4=-16$, \ $(-2)^3=-8$ \ (\Ev4); \qquad e) $\dfrac{x^7y^2}{x^3y^2}=x^4$ \ ($x,y\ne0$).
+\proc{почему $2^3\cdot3^2\ne6^5$? Когда показатели можно складывать, а когда — основания перемножать?}
+\end{priklad}
+
+\begin{tedty}{1}
+a) Upravte $\dfrac{(x^2y)^3\cdot x^4}{x^5y^2}$ ($x,y\ne0$).\quad b) $(-1)^{2027}+(-1)^{2026}=$?\quad c) $-3^2+(-2)^3=$?\quad d) Jakou číslicí končí $2^{100}$?
+\end{tedty}
+
+\begin{vzorec}{E5}{z E2 a roznásobení (vzorce pro zkrácené násobení)}
+$(a\pm b)^2=a^2\pm2ab+b^2$, \qquad $a^2-b^2=(a-b)(a+b)$,\\[2pt]
+$(a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3$, \qquad $a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$.
+\end{vzorec}
+\begin{dukaz}
+$(a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2$. $(a-b)(a+b)=a^2+ab-ba-b^2$. Třetí mocnina: $(a+b)^3=(a+b)^2(a+b)$ — roznásobte sami. $a^3-b^3$: roznásobte pravou stranu $(a-b)(a^2+ab+b^2)=a^3+a^2b+ab^2-a^2b-ab^2-b^3$.
+\end{dukaz}
+
+\begin{priklad}{2}{zkrácené násobení}
+a) $(2x-3)^2=4x^2-12x+9$; \quad b) $101\cdot99=(100+1)(100-1)=9999$; \quad c) $49^2=(50-1)^2=2401$;\\
+d) $x^3-8=(x-2)(x^2+2x+4)$; \quad e) $(x+1)^3=x^3+3x^2+3x+1$.
+\proc{почему $(a+b)^2\ne a^2+b^2$? Нарисуйте квадрат со стороной $a+b$ — какие два прямоугольника потерялись?}
+\end{priklad}
+
+\begin{tedty}{2}
+a) $(3a+2b)^2=$?\quad b) $1002\cdot998=$?\quad c) $51^2-49^2=$?\quad d) Rozložte na součin: $27x^3+1$.
+\end{tedty}
+
+\section{Blok II: Nulový a záporný exponent}
+
+\begin{objevna}{B}{Co dál?}
+Pokračujte v řadě: $2^3=8$, \ $2^2=4$, \ $2^1=2$, \ $2^0=\ ?$, \ $2^{-1}=\ ?$, \ $2^{-2}=\ ?$ \ Jaké pravidlo řada dodržuje, když exponent klesá o 1?
+\end{objevna}
+
+\begin{vzorec}{E3}{z E2 (jediná možnost, aby E2 platilo dál)}
+Pro $a\ne0$ a $n\in\mathbb N$: \qquad $a^0=1$, \qquad $a^{-n}=\dfrac1{a^n}$, \qquad $\left(\dfrac ab\right)^{-n}=\left(\dfrac ba\right)^n$.\\[2pt]
+Pak pravidla \Ev2 platí pro všechny celé exponenty. \ $0^0$ a $0^{-n}$ nejsou definovány.
+\end{vzorec}
+\begin{dukaz}
+Chceme, aby platilo $a^m\cdot a^n=a^{m+n}$ i pro $n=0$: \ $a^m\cdot a^0=a^m$, tedy $a^0=1$. Pro $n=-m$: \ $a^m\cdot a^{-m}=a^0=1$, tedy $a^{-m}=\frac1{a^m}$. Jiná definice by pravidla \Ev2 porušila. Pro $a=0$ by bylo třeba dělit nulou.
+\end{dukaz}
+
+\begin{priklad}{3}{záporné exponenty a semilogaritmický tvar}
+a) $2^{-3}=\frac18$; \quad b) $\left(\frac23\right)^{-2}=\frac94$; \quad c) $10^0+10^{-1}+10^{-2}=1{,}11$;\\
+d) $(a^{-2}b)^{-3}\cdot a^{-4}=a^6b^{-3}a^{-4}=\dfrac{a^2}{b^3}$ \ ($a,b\ne0$);\\
+e) \textbf{semilogaritmický tvar} $a\cdot10^k$, $1\le a<10$: \ $0{,}000\,042=4{,}2\cdot10^{-5}$; \ $(3\cdot10^8)\cdot(2\cdot10^{-3})=6\cdot10^5$.
+\proc{почему $a^{-n}$ — не отрицательное число? Чему равно $(-2)^{-2}$?}
+\end{priklad}
+
+\begin{tedty}{3}
+a) $5^{-2}\cdot25=$?\quad b) $\left(\frac12\right)^{-3}+3^{-1}\cdot9=$?\quad c) $(x^{-1}y^2)^{-2}\cdot x^{-2}y^5=$? ($x,y\ne0$)\quad d) $\dfrac{0{,}0025\cdot4\cdot10^5}{2\cdot10^{-3}}=$? (semilogaritmický tvar)
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: TŘI PASTI}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item \textbf{Minus před mocninou.} $-3^2=-9$, \ $(-3)^2=9$. Na kalkulačce i v testu rozhoduje závorka.
+\item \textbf{Součet není součin.} $2^{10}+2^{10}=2\cdot2^{10}=2^{11}$, ne $2^{20}$. Pravidla \Ev2 jsou jen pro \emph{součin} a \emph{podíl}; $(a+b)^2$ se roznásobuje (\Ev5).
+\item \textbf{Záporný exponent neznamená záporné číslo.} $2^{-3}=\frac18>0$. Záporný exponent «přesune» mocninu do jmenovatele.
+\end{itemize}
+\end{tabbox}
+
+\section{Praxe I: mocniny}
+
+\begin{uloha}{Úloha 1: Pravidla pro mocniny\vlastni}
+$\dfrac{(2^3)^2\cdot2^{-4}}{2^0}=$
+\opts{$4$}{$\frac14$}{$16$}{$2$}{$32$}
+\end{uloha}
+
+\begin{uloha}{Úloha 2: Znaménka\vlastni}
+$-3^2+(-3)^2-(-3)^3=$
+\opts{$-27$}{$27$}{$9$}{$45$}{$0$}
+\end{uloha}
+
+\begin{uloha}{Úloha 3: Záporné exponenty\vlastni}
+Pro $a,b\ne0$ je $(a^{-2}b^3)^{-2}\cdot a^{-3}b^5=$
+\opts{$ab$}{$\dfrac ba$}{$\dfrac ab$}{$\dfrac{a^7}b$}{$ab^{11}$}
+\end{uloha}
+
+\begin{uloha}{Úloha 4: Semilogaritmický tvar\vlastni}
+$\dfrac{0{,}000\,36\cdot5\cdot10^7}{1{,}2\cdot10^{-2}}=$
+\opts{$1{,}5\cdot10^5$}{$1{,}5\cdot10^{-6}$}{$15\cdot10^6$}{$1{,}5\cdot10^6$}{$6\cdot10^5$}
+\end{uloha}
+
+\begin{uloha}{Úloha 5: Zkrácené násobení\vlastni}
+$(x-3)^2-(x+3)^2=$
+\opts{$0$}{$18$}{$-6x$}{$12x$}{$-12x$}
+\end{uloha}
+
+\begin{uloha}{Úloha 6: Součet mocnin\vlastni}
+$2^{10}+2^{10}=$
+\opts{$2^{20}$}{$4^{10}$}{$2^{11}$}{$4^{20}$}{$2^{100}$}
+\end{uloha}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: BITY A BAJTY}
+Компьютер хранит всё в битах — 0 или 1. В $n$ битах помещается $2^n$ разных значений: в 8 битах (1 байт) — $2^8=256$, поэтому цвет на экране задаётся тремя числами от 0 до 255. Производители дисков считают $1\text{ TB}=10^{12}$ байт, а операционная система — в «двоичных» единицах $2^{40}\approx1{,}1\cdot10^{12}$ байт. Поэтому новый диск «на 1 TB» система показывает как «931 GB».\\
+\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) Сколько разных цветов задают три числа от 0 до 255? Запишите как степень двойки. 2) Почему $2^{10}$ байт называют «килобайтом», хотя это не 1000? 3) Проверьте: $\dfrac{10^{12}}{2^{30}}\approx931$ (подсказка: $2^{30}\approx1{,}074\cdot10^9$).
+\end{tabbox}
+
+\section{Blok III: Odmocnina}
+
+\begin{objevna}{C}{Strana čtverce}
+Čtverec má obsah $50\ \text{cm}^2$. Mezi kterými dvěma celými čísly leží jeho strana? Rozložte $50=25\cdot2$ a zapište stranu přesně. Kolik je $\sqrt{(-3)^2}$? A $\sqrt{9+16}$ — je to $3+4$?
+\end{objevna}
+
+\begin{vzorec}{E6}{definice; obrácení E1}
+Pro $a\ge0$ a $n\in\mathbb N$, $n\ge2$: \quad $\sqrt[n]a$ je to číslo $b\ge0$, pro které $b^n=a$. \quad $\sqrt a=\sqrt[2]a$.\\
+$a$ — \textbf{odmocněnec}, $n$ — \textbf{odmocnitel}. \ Pak $\left(\sqrt[n]a\right)^n=a$ a $\sqrt[n]{a^n}=a$ pro $a\ge0$.\\
+{\small(Některé učebnice připouštějí lichou odmocninu i ze záporného čísla: $\sqrt[3]{-8}=-2$. V testech se raději píše $-\sqrt[3]8$.)}
+\end{vzorec}
+
+\begin{vzorec}{E7}{z E6 a E4}
+$\sqrt{a^2}=|a|$ \ pro každé $a\in\mathbb R$; \qquad obecně $\sqrt[n]{a^n}=|a|$ pro sudé $n$.
+\end{vzorec}
+\begin{dukaz}
+$a^2=|a|^2$ (\Ev4) a $|a|\ge0$, tedy podle \Ev6 je $\sqrt{a^2}$ právě to nezáporné číslo, jehož čtverec je $a^2$ — tedy $|a|$. Pro $a=-3$: $\sqrt{9}=3=|-3|$, ne $-3$.
+\end{dukaz}
+
+\begin{vzorec}{E8}{z E6 a E2}
+Pro $a,b\ge0$: \ $\sqrt[n]{ab}=\sqrt[n]a\cdot\sqrt[n]b$, \quad $\sqrt[n]{\dfrac ab}=\dfrac{\sqrt[n]a}{\sqrt[n]b}$ ($b>0$), \quad $\left(\sqrt[n]a\right)^m=\sqrt[n]{a^m}$,\\[2pt]
+$\sqrt[m]{\sqrt[n]a}=\sqrt[mn]a$, \qquad $\sqrt[np]{a^{mp}}=\sqrt[n]{a^m}$ \ (krácení odmocnitele a exponentu).\\
+Pozor: pro součet nic takového neplatí: $\sqrt{a+b}\ne\sqrt a+\sqrt b$.
+\end{vzorec}
+\begin{dukaz}
+První: $\left(\sqrt[n]a\cdot\sqrt[n]b\right)^n\rovnaE2\left(\sqrt[n]a\right)^n\left(\sqrt[n]b\right)^n=ab$ a číslo vlevo je nezáporné — podle \Ev6 je to $\sqrt[n]{ab}$. Ostatní stejně: umocníme a porovnáme. $\sqrt{9+16}=5$, ale $\sqrt9+\sqrt{16}=7$.
+\end{dukaz}
+
+\begin{priklad}{4}{částečné odmocnění, absolutní hodnota}
+a) $\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2$ \ (\Ev8: vytkneme největší čtverec);\quad b) $\sqrt[3]{54}=\sqrt[3]{27\cdot2}=3\sqrt[3]2$;\\
+c) $\sqrt{(-3)^2}=3$; \quad $\sqrt{\left(1-\sqrt2\right)^2}=\left|1-\sqrt2\right|=\sqrt2-1$ \ (\Ev7: $1<\sqrt2$);\\
+d) $\sqrt2\cdot\sqrt8=\sqrt{16}=4$; \quad $\sqrt[6]{a^3}=\sqrt a$ \ ($a\ge0$, krácení \Ev8).
+\proc{почему в пункте c) ответ $\sqrt2-1$, а не $1-\sqrt2$? Какое из этих чисел отрицательное?}
+\end{priklad}
+
+\begin{tedty}{4}
+a) $\sqrt{75}-\sqrt{12}=$?\quad b) $\sqrt{\left(2-\sqrt5\right)^2}=$?\quad c) $\sqrt[3]{16}+\sqrt[3]{54}=$?\quad d) $\sqrt[4]{81a^8}=$? ($a\in\mathbb R$)
+\end{tedty}
+
+\section{Blok IV: Racionální exponent a usměrňování}
+
+\begin{objevna}{D}{Jaký exponent má odmocnina?}
+Hledáme $x$ tak, aby pro $a>0$ platilo $\left(a^x\right)^2=a$ — tedy aby $a^x$ bylo $\sqrt a$. Podle \Ev2 musí být $2x=1$. Jaký exponent má $\sqrt[3]a$? A $\sqrt[3]{a^2}$?
+\end{objevna}
+
+\begin{vzorec}{E9}{z E2 a E6 (jediná možnost, aby E2 platilo dál)}
+Pro $a>0$, $m\in\mathbb Z$, $n\in\mathbb N$: \qquad $a^{\frac mn}=\sqrt[n]{a^m}$, \qquad $a^{\frac1n}=\sqrt[n]a$.\\
+Pak pravidla \Ev2 platí pro všechny racionální exponenty. \ Strategie: \textbf{všechno převést na $a^{\text{zlomek}}$ a sečíst exponenty.}
+\end{vzorec}
+\begin{dukaz}
+Má-li platit $(a^m)^n=a^{mn}$ i pro zlomky, pak $\left(a^{\frac mn}\right)^n=a^m$, tedy $a^{\frac mn}$ je kladné číslo, jehož $n$-tá mocnina je $a^m$ — podle \Ev6 je to $\sqrt[n]{a^m}$. Že potom platí i ostatní pravidla \Ev2, plyne z \Ev8.
+\end{dukaz}
+
+\begin{priklad}{5}{racionální exponent}
+a) $27^{\frac23}=\left(\sqrt[3]{27}\right)^2=9$; \quad b) $16^{-\frac34}=\dfrac1{\left(\sqrt[4]{16}\right)^3}=\dfrac18$;\\
+c) $\sqrt a\cdot\sqrt[3]a=a^{\frac12+\frac13}=a^{\frac56}$; \quad d) $\sqrt{a\cdot\sqrt[3]a}=\left(a^{1+\frac13}\right)^{\frac12}=a^{\frac23}$ \ ($a>0$).
+\proc{почему в $16^{-\frac34}$ удобнее сначала извлечь корень, а потом возводить в степень?}
+\end{priklad}
+
+\begin{tedty}{5}
+a) $32^{\frac35}=$?\quad b) $\left(\frac19\right)^{-\frac12}=$?\quad c) $\dfrac{\sqrt[3]{a^2}\cdot\sqrt a}{a}=a^{?}$\quad d) $\sqrt[4]{a\sqrt a}=a^{?}$ \ ($a>0$)
+\end{tedty}
+
+\begin{vzorec}{E10}{z E5 a E8 (usměrnění zlomku)}
+$\dfrac1{\sqrt a}=\dfrac{\sqrt a}a$ \ ($a>0$), \qquad $\dfrac1{\sqrt a+\sqrt b}=\dfrac{\sqrt a-\sqrt b}{a-b}$, \qquad $\dfrac1{\sqrt a-\sqrt b}=\dfrac{\sqrt a+\sqrt b}{a-b}$ \ ($a\ne b$).
+\end{vzorec}
+\begin{dukaz}
+Rozšíříme zlomek výrazem, který odstraní odmocninu: $\frac1{\sqrt a}\cdot\frac{\sqrt a}{\sqrt a}$. U součtu rozšíříme «sdruženým» výrazem: $(\sqrt a+\sqrt b)(\sqrt a-\sqrt b)\rovnaE5a-b$.
+\end{dukaz}
+
+\begin{priklad}{6}{usměrňování}
+a) $\dfrac{10}{\sqrt5}=\dfrac{10\sqrt5}5=2\sqrt5$; \quad b) $\dfrac1{\sqrt3-1}=\dfrac{\sqrt3+1}{3-1}=\dfrac{\sqrt3+1}2$; \quad c) $\dfrac1{\sqrt[3]2}=\dfrac{\sqrt[3]4}{\sqrt[3]8}=\dfrac{\sqrt[3]4}2$.
+\proc{почему в пункте c) домножаем на $\sqrt[3]4$, а не на $\sqrt[3]2$?}
+\end{priklad}
+
+\begin{tedty}{6}
+a) $\dfrac{12}{\sqrt6}=$?\quad b) $\dfrac4{\sqrt7+\sqrt3}=$?\quad c) $\dfrac{\sqrt2+1}{\sqrt2-1}=$?
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: ČTYŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «$-2^4=(-2)^4=16$.»\\
+\textbf{Jana:} «$(a+3)^2=a^2+9$.»\\
+\textbf{Marek:} «$\sqrt{x^2}=x$ pro každé reálné $x$, protože odmocnina a druhá mocnina se ruší.»\\
+\textbf{Lukáš:} «$\sqrt{9+16}=\sqrt9+\sqrt{16}=7$.»\\[2pt]
+Найдите ошибку в каждом решении и укажите формулу (\Ev{…}), которая её исправляет.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{★ TAKTIKA U ZKOUŠKY: VÝRAZY ZA MINUTU}
+\begin{enumerate}
+\item Všechny odmocniny přepište na mocniny se zlomkem (\Ev9), čísla rozložte na prvočísla: $4=2^2$, $8=2^3$, $27=3^3$.
+\item Exponenty sečtěte (násobení), odečtěte (dělení), vynásobte (mocnina mocniny) — \Ev2. Teprve na konci převeďte zpět na odmocninu.
+\item U $\sqrt{x^2}$ vždy napište $|x|$ (\Ev7) a podívejte se, co víte o znaménku $x$.
+\item Usměrňování: jmenovatel $\sqrt a\pm\sqrt b$ — rozšiřte opačným znaménkem (\Ev{10}).
+\item Kontrola dosazením: zvolte $a=4$ nebo $a=64$ (mají celé odmocniny) a porovnejte zadání s možnostmi.
+\item Podmínky ($x\ne0$, $a>0$) v možnostech čtěte pozorně: FEL a VŠE se ptají i na ně.
+\end{enumerate}
+\end{tabbox}
+
+\section{Praxe II: odmocniny a racionální exponent}
+
+\begin{uloha}{Úloha 7: Částečné odmocnění\vlastni}
+$\sqrt{50}+\sqrt{18}-\sqrt8=$
+\opts{$6\sqrt2$}{$\sqrt{60}$}{$10$}{$4\sqrt2$}{$8\sqrt2$}
+\end{uloha}
+
+\begin{uloha}{Úloha 8: Absolutní hodnota\vlastni}
+Pro $x=-5$ je $\sqrt{x^2}-x=$
+\opts{$0$}{$-10$}{$25$}{$10$}{$5$}
+\end{uloha}
+
+\begin{uloha}{Úloha 9: Součin odmocnin\vlastni}
+Pro $a>0$ je $\dfrac{\sqrt[3]{a^2}\cdot\sqrt a}{a^{\frac16}}=$
+\opts{$a^{\frac23}$}{$a$}{$\sqrt a$}{$a^{\frac43}$}{$a^{\frac16}$}
+\end{uloha}
+
+\begin{uloha}{Úloha 10: Racionální exponent\vlastni}
+$8^{\frac23}+16^{-\frac12}=$
+\opts{$4$}{$-4$}{$\frac92$}{$\frac{65}{16}$}{$\frac{17}4$}
+\end{uloha}
+
+\begin{uloha}{Úloha 11: Usměrnění\vlastni}
+$\dfrac6{\sqrt3}=$
+\opts{$3\sqrt2$}{$\dfrac{\sqrt3}2$}{$2\sqrt3$}{$6\sqrt3$}{$18$}
+\end{uloha}
+
+\begin{uloha}{Úloha 12: Sdružený výraz\vlastni}
+$\dfrac2{\sqrt5-\sqrt3}=$
+\opts{$\sqrt5-\sqrt3$}{$\sqrt5+\sqrt3$}{$2\left(\sqrt5+\sqrt3\right)$}{$\dfrac{\sqrt5+\sqrt3}2$}{$\dfrac1{\sqrt5+\sqrt3}$}
+\end{uloha}
+
+\begin{uloha}{Úloha 13: Desetinná čísla\vlastni}
+$\sqrt[3]{0{,}008}+\sqrt[4]{0{,}0016}=$
+\opts{$0{,}4$}{$0{,}04$}{$0{,}2$}{$0{,}6$}{$4$}
+\end{uloha}
+
+\begin{uloha}{Úloha 14: Porovnání\vlastni}
+Které z čísel je největší?
+\opts{$2^{30}$}{$3^{20}$}{$5^{12}$}{$10^9$}{všechna jsou stejná}
+\end{uloha}
+
+\begin{uloha}{Úloha 15: Odmocnina ze složeného výrazu\vlastni}
+$\sqrt{4-2\sqrt3}=$
+\opts{$\sqrt3+1$}{$1-\sqrt3$}{$2-\sqrt3$}{$\sqrt3-1$}{$\sqrt2$}
+\end{uloha}
+
+\begin{uloha}{Úloha 16 (★ pro rychlé): Exponent jako neznámá\vlastni}
+Je-li $2^x=5$, pak $4^{x+1}=$
+\opts{$25$}{$20$}{$10$}{$50$}{$100$}
+\end{uloha}
+
+\section{Úlohy z reálných přijímacích testů}
+
+\begin{tabbox}[pecpurple]{★ NA CO SI DÁT POZOR}
+\begin{itemize}
+\item Все четыре задачи — дословно из настоящих тестов (FEL ČVUT, VUT FEKT, VUT FSI, FIT ČVUT); варианты сохранены.
+\item 17 — сократите числа и степени (\Ev2), затем прочитайте условия в вариантах: какие переменные стоят в знаменателе \emph{исходного} выражения?
+\item 18 — всё через степени (\Ev9): $\sqrt x=x^{\frac12}$.
+\item 19 — каждую дробь отдельно (\Ev{10}). 20 — «převrácená hodnota» числа $x$ — это $\frac1x$; затем \Ev7.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha 17 --- ČVUT FEL, vzorový test přijímacích zkoušek, zadání VZOR01 (úloha 9, 1 bod)}
+Výraz $\dfrac{6x^3b^3}{25y^4}\cdot\dfrac{15y}{b^2}$ je roven
+\begin{tvrzeni}[a]
+\item $\dfrac{2x^3b^5}{75y^5}$, pokud $y\ne0\wedge b\ne0\wedge x\ne0$
+\item $\dfrac{18bx^3}{5y^3}$, pokud $y\ne0\wedge b\ne0$
+\item $\dfrac{2x^3b^5}{75y^2}$, pokud $y\ne0\wedge b\ne0$
+\item $\dfrac{5bx^3}{18y^3}$, pokud $y\ne0$
+\item $\dfrac{18bx^3}{5y^3}$, pokud $y\ne0$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 18 --- VUT FEKT, přijímací test MATEMATIKA 2024, verze FEKT 01 (úloha 1, 2 body)}
+Zjednodušte výraz $\sqrt[7]{x^3\cdot\sqrt x}$, kde $x>0$.
+\begin{tvrzeni}[a]
+\item $x^{1/2}$
+\item $x^{-1/2}$
+\item $x^{4/7}$
+\item $x^{-4/7}$
+\item $x^{-7/4}$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 19 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 4 (úloha 2, 1 bod)}
+$\dfrac1{\sqrt3+\sqrt2}+\dfrac1{\sqrt3-\sqrt2}=$
+\begin{tvrzeni}[a]
+\item $3\sqrt2$
+\item $2\sqrt3$
+\item $\dfrac{2\sqrt3}5$
+\item $\dfrac2{2\sqrt3}$
+\item $\dfrac2{\sqrt3}$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 20 --- ČVUT FIT, vzorová přijímací zkouška pro rok 2024 (příklad 3, 3 body)}
+Určete jakému výrazu se rovná druhá odmocnina podílu nenulového čísla $x$ a jeho převrácené hodnoty.
+\begin{tvrzeni}[a]
+\item $|x|$
+\item $\pm x$
+\item $x$
+\item Žádná z ostatních možností není správná.
+\item $1$
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČVUT v Praze, FEL — Vzorový test přijímacích zkoušek, zadání VZOR01, úloha 9 (feld.cvut.cz); VUT v Brně, FEKT — přijímací test MATEMATIKA 2024, verze FEKT 01, úloha 1 (vut.cz); VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 4, úloha 2 (táž úloha i v roce 2017, zadání č. 7) (vut.cz); ČVUT v Praze, FIT — vzorová přijímací zkouška pro rok 2024, příklad 3 (fit.cvut.cz). Historie: N. Oresme (lomené exponenty, 14. stol.), R. Descartes (zápis $a^n$, 1637), Babylonská hliněná tabulka YBC 7289 ($\sqrt2$, asi 1800 př. n. l.).}
+
+\needspace{14\baselineskip}
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+$a^n=a\cdot a\cdots a$ ($n$ činitelů)\\
+$a^m\cdot a^n=a^{m+n}$, \ $\dfrac{a^m}{a^n}=a^{m-n}$, \ $(a^m)^n=a^{mn}$\\
+$(ab)^n=a^nb^n$, \ $\left(\dfrac ab\right)^n=\dfrac{a^n}{b^n}$\\
+$a^0=1$, \ $a^{-n}=\dfrac1{a^n}$ \ ($a\ne0$)\\
+$-2^4=-16$, \ $(-2)^4=16$\\
+$(a\pm b)^2=a^2\pm2ab+b^2$, \ $a^2-b^2=(a-b)(a+b)$\\
+$a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+$\sqrt[n]a=b$ \ $\Leftrightarrow$ \ $b^n=a$, \ $a,b\ge0$\\
+$\sqrt{a^2}=|a|$\\
+$\sqrt[n]{ab}=\sqrt[n]a\cdot\sqrt[n]b$, \ $\sqrt[m]{\sqrt[n]a}=\sqrt[mn]a$\\
+$\sqrt{a+b}\ne\sqrt a+\sqrt b$\\
+$a^{\frac mn}=\sqrt[n]{a^m}$ \ ($a>0$)\\
+$\dfrac1{\sqrt a}=\dfrac{\sqrt a}a$, \ $\dfrac1{\sqrt a-\sqrt b}=\dfrac{\sqrt a+\sqrt b}{a-b}$\\
+$2^{10}=1024\approx10^3$
+\end{minipage}
+\end{tabbox}
+
+\needspace{14\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & упрощать выражения по правилам \Ev1–\Ev4, не путать $-2^4$ и $(-2)^4$ & примеры 1, 3 $\to$ úlohy 1–4, 6, 14, 16\\
+\zaskrtni & пользоваться формулами сокращённого умножения (\Ev5) & пример 2 $\to$ úlohy 5, 15\\
+\zaskrtni & выносить множитель из-под корня, помнить $\sqrt{x^2}=|x|$ (\Ev6–\Ev8) & пример 4 $\to$ úlohy 7, 8, 13, 20\\
+\zaskrtni & переходить к дробным показателям и избавляться от корня в знаменателе (\Ev9, \Ev{10}) & примеры 5–6 $\to$ úlohy 9–12, 17–19\\
+\end{tabularx}
+\end{tabbox}
+
+\needspace{24\baselineskip}
+\begin{ucitel}[PRO UČITELE: VÝHLED — BABYLONSKÁ ODMOCNINA (5 MINUT NA KONCI)]
+\small Не материал к экзамену, а ответ на вопрос «как калькулятор считает корень?». Если время кончилось — пусть прочитают дома и ответят на вопросы (ключ в конце).
+\end{ucitel}
+
+\begin{tabbox}[pecpurple]{★ VÝHLED: JAK BABYLOŇANÉ POČÍTALI \texorpdfstring{$\sqrt2$}{√2}}
+На глиняной табличке YBC 7289 (около 1800 г. до н.\,э.) записано $\sqrt2\approx1{,}414\,213$ — шесть верных знаков. Способ простой. Если $x$ — приближение к $\sqrt2$ и $x>\sqrt2$, то $\frac2x<\sqrt2$: корень лежит между $x$ и $\frac2x$. Возьмём их среднее:
+\[x_{\text{nové}}=\frac12\left(x+\frac2x\right).\]
+Начнём с $x_1=1$: \ $x_2=\frac32=1{,}5$, \ $x_3=\frac{17}{12}\approx1{,}4167$, \ $x_4=\frac{577}{408}\approx1{,}414\,216$. Каждый шаг примерно удваивает число верных знаков. Так же (метод Ньютона) корни считают и современные процессоры.
+
+\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) Вычислите $x_3$ из $x_2$. 2) Почему из $x>\sqrt2$ следует $\frac2x<\sqrt2$? 3) Докажите, что $\frac12\left(x+\frac2x\right)\ge\sqrt2$ для каждого $x>0$ (подсказка: $\left(\sqrt x-\sqrt{\tfrac2x}\right)^2\ge0$, \Ev5).
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 2 dostanete na samostatném listu. Příště: téma 3 „Rovnice (lineární, kvadratické, soustava rovnic)“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+mocnina & степень & odmocnitel & показатель корня \\
+základ mocniny & основание степени & částečné odmocnění & вынесение множителя из-под корня \\
+exponent (mocnitel) & показатель степени & usměrnění zlomku & избавление от корня в знаменателе \\
+druhá / třetí mocnina & квадрат / куб & sdružený výraz & сопряжённое выражение \\
+odmocnina & корень & převrácená hodnota & обратное число \\
+druhá / třetí odmocnina & квадратный / кубический корень & semilogaritmický tvar & стандартный вид числа \\
+odmocněnec & подкоренное выражение & vzorce pro zkrácené násobení & формулы сокращённого умножения \\
+racionální exponent & рациональный показатель & absolutní hodnota & модуль \\
+\bottomrule
+\end{tabularx}}
+
+\needspace{14\baselineskip}
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к тестовым úlohám 1–20 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Opakování & a) $2^4=16$; b) $(0;3)$; c) ne; d) $7+5-2=10$.\\
+Objevné A–D & A) $2^7$, $2^{12}$, $2^4$; $(-1)^{100}=1$, $(-1)^{101}=-1$; $-2^4=-16\ne(-2)^4=16$. \ B) $1,\ \frac12,\ \frac14$ — každý krok dělí dvěma. \ C) $7<\sqrt{50}<8$, $\sqrt{50}=5\sqrt2$; $\sqrt{(-3)^2}=3$; $\sqrt{25}=5\ne7$. \ D) $\sqrt a=a^{\frac12}$, $\sqrt[3]a=a^{\frac13}$, $\sqrt[3]{a^2}=a^{\frac23}$.\\
+Teď ty 1–2 & 1) a) $x^5y$; b) $0$; c) $-17$; d) $6$ (koncové číslice $2,4,8,6$ se opakují po čtyřech, $100$ je dělitelné 4). \ 2) a) $9a^2+12ab+4b^2$; b) $999\,996$; c) $(51-49)(51+49)=200$; d) $(3x+1)(9x^2-3x+1)$.\\
+Teď ty 3 & a) $1$; b) $8+3=11$; c) $x^2y^{-4}\cdot x^{-2}y^5=y$; d) $\frac{1000}{2\cdot10^{-3}}=5\cdot10^5$.\\
+Mat. pauza & 1) $256^3=2^{24}\approx16{,}8$ milionu; 2) $2^{10}=1024$ je nejbližší mocnina dvojky k tisíci; 3) $10^{12}:(1{,}074\cdot10^9)\approx931$.\\
+Teď ty 4 & a) $5\sqrt3-2\sqrt3=3\sqrt3$; b) $\sqrt5-2$ ($2<\sqrt5$); c) $2\sqrt[3]2+3\sqrt[3]2=5\sqrt[3]2$; d) $3a^2$ ($a^2\ge0$, absolutní hodnota není potřeba).\\
+Teď ty 5–6 & 5) a) $2^3=8$; b) $9^{\frac12}=3$; c) $a^{\frac23+\frac12-1}=a^{\frac16}$; d) $\left(a^{\frac32}\right)^{\frac14}=a^{\frac38}$. \ 6) a) $2\sqrt6$; b) $\frac{4(\sqrt7-\sqrt3)}4=\sqrt7-\sqrt3$; c) $\frac{(\sqrt2+1)^2}{2-1}=3+2\sqrt2$.\\
+Najdi chybu & Petr: $-2^4=-16$, mocnina před znaménkem (\Ev4). Jana: chybí $6a$: $(a+3)^2=a^2+6a+9$ (\Ev5). Marek: $\sqrt{x^2}=|x|$, pro $x=-3$ vyjde $3$ (\Ev7). Lukáš: odmocnina součtu není součet odmocnin, $\sqrt{25}=5$ (\Ev8).\\
+Výhled & 1) $\frac12\left(\frac32+\frac43\right)=\frac{17}{12}$. 2) $x>\sqrt2$ $\Rightarrow$ $\frac2x<\frac2{\sqrt2}=\sqrt2$. 3) $\left(\sqrt x-\sqrt{\frac2x}\right)^2=x-2\sqrt2+\frac2x\ge0$, tedy $x+\frac2x\ge2\sqrt2$.\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–20]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 A & $2^{6-4-0}=2^2$ & 11 C & $\frac{6\sqrt3}3$\\
+2 B & $-9+9+27$; A — $(-3)^3$ bez minusu & 12 B & $\frac{2(\sqrt5+\sqrt3)}{5-3}$\\
+3 C & $a^{4-3}b^{-6+5}$; D — $4+3$ & 13 A & $0{,}2+0{,}2$\\
+4 D & $\frac{1{,}8\cdot10^4}{1{,}2\cdot10^{-2}}$ & 14 B & $2^{30}=8^{10}$, $3^{20}=9^{10}$, $5^{12}<10^9<8^{10}$\\
+5 E & \Ev5: $-6x-6x$ & 15 D & $(\sqrt3-1)^2=4-2\sqrt3$, $\sqrt3>1$\\
+6 C & $2\cdot2^{10}$; A — past & 16 E & $4\cdot(2^x)^2=4\cdot25$\\
+7 A & $5\sqrt2+3\sqrt2-2\sqrt2$ & 17 b & $\frac{90x^3b^3y}{25y^4b^2}$; podmínky ze jmenovatelů\\
+8 D & $|-5|+5$ (\Ev7); A — $\sqrt{x^2}=x$ & 18 a & $\left(x^{\frac72}\right)^{\frac17}$\\
+9 B & $a^{\frac23+\frac12-\frac16}=a^1$ & 19 b & $(\sqrt3-\sqrt2)+(\sqrt3+\sqrt2)$\\
+10 E & $4+\frac14$ & 20 a & $\sqrt{x\cdot x}=\sqrt{x^2}=|x|$\\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом (точно, sympy): \texttt{check\_02.py}.
+\end{ucitel}
+
+\end{document}

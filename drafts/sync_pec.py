@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Переносит темы 1 и 13–18 (лекции, ДЗ, скрипты проверки) в папку курса PEC на вашем компьютере.
+"""Переносит темы 1–2 и 13–18 (лекции, ДЗ, скрипты проверки) в папку курса PEC на вашем компьютере.
 
 Запуск из распакованного архива:
     python3 sync_pec.py /путь/к/PEC            # только показывает, что будет сделано
     python3 sync_pec.py /путь/к/PEC --apply    # делает
 
 Что делает (по правилам CLAUDE_CODE.md):
-  1. Ваши старые папки 01_… и 13_…–18_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
-  2. Копирует новые папки 01_Mnozina_Podmnozina/ (тема 1 заново, обе линии), 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/, 16_Komplexni_cisla/
+  1. Ваши старые папки 01_…, 02_… и 13_…–18_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
+  2. Копирует новые папки 01_Mnozina_Podmnozina/ и 02_Mocnina_Odmocnina/ (темы 1 и 2 заново, обе линии), 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/, 16_Komplexni_cisla/
      17_Goniometricky_tvar_komplexniho_cisla/ (открыта как дополнительная тема — нужна для FEL;
      заготовка _pro_lekci_17/ с тождеством Эйлера уже вставлена в лекцию 17 ČVUT) и 18_Posloupnosti/.
   3. Кладёт стиль новых лекций как _Styl/pec2.sty — ваш _Styl/pec.sty не трогается.
@@ -21,6 +21,7 @@ import os, re, sys, glob, shutil, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOPICS = ["01_Mnozina_Podmnozina",              # 1 — написана заново (старая лекция ČVUT уйдёт в _archiv/)
+          "02_Mocnina_Odmocnina",               # 2 — написана заново, теперь и для VŠE
           "13_Logaritmicke_rovnice_a_nerovnice", "14_Goniometricke_funkce",
           "15_Goniometricke_rovnice_a_nerovnice", "16_Komplexni_cisla",
           "17_Goniometricky_tvar_komplexniho_cisla",   # 17 — открыта как дополнительная (для FEL)
@@ -43,8 +44,8 @@ JOURNAL = (f"\n- {TODAY} — Темы 13 «Logaritmické rovnice a nerovnice» �
            "Написана и открыта тема 18 «Posloupnosti» (лекции ČVUT и VŠE, ДЗ обеих линий; новая цепочка P1–P7; "
            "check_18.py), в gen.py upto = 18. "
            "Тема 1 «Množina. Podmnožina» написана заново в вёрстке v2 (лекции ČVUT и VŠE, ДЗ обеих линий; цепочка M1–M8; "
-           "check_01.py) и открыта на сайте для обеих линий; у VŠE тема 2 помечена «вне программы». "
-           "Старые версии папок 01 и 13–18 — в `_archiv/`.\n")
+           "check_01.py) и открыта на сайте для обеих линий. Тема 2 «Mocnina. Odmocnina» написана заново в вёрстке v2 (лекции ČVUT и VŠE, ДЗ обеих линий; цепочка E1–E10; check_02.py) и открыта на сайте для обеих линий — теперь она входит и в программу VŠE. "
+           "Старые версии папок 01, 02 и 13–18 — в `_archiv/`.\n")
 
 def main():
     if len(sys.argv) < 2:
@@ -103,7 +104,7 @@ def main():
     rd = os.path.join(pec, "README.md")
     if os.path.exists(rd):
         r = open(rd, encoding="utf-8").read()
-        if "Тема 1 «Množina. Podmnožina» написана заново" not in r:
+        if "Тема 2 «Mocnina. Odmocnina» написана заново" not in r:
             archive(rd); plan.append("README.md: запись в журнал")
             if apply: open(rd, "a", encoding="utf-8").write(JOURNAL)
     else:

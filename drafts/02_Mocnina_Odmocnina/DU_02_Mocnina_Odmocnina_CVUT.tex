@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{CVUT}{2}
+\pecnovyvzhled
+\newcommand\Ev[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}E#1}}
+
+\begin{document}
+
+\pecduzahlavi{Mocnina. Odmocnina}{правила для степеней, нулевой и отрицательный показатель, стандартный вид числа, формулы сокращённого умножения, корни и $\sqrt{x^2}=|x|$, дробные показатели, избавление от корня в знаменателе}
+\gdef\pecnazev{Mocnina. Odmocnina}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 1) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 25 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи из настоящих тестов — обязательно & ≈ 15 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора. Корни переводите в степени с дробным показателем, числа раскладывайте на простые множители.
+\item В решениях указаны формулы карты выводов лекции 2: \Ev1–\Ev{10}.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item Части A–C — vlastní úlohy; часть D — дословно из тестов ČVUT FBMI, VUT FEKT, VUT FSI и VŠB FAST.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Pravidla pro mocniny}
+$\dfrac{(3^4)^2\cdot3^{-5}}{3^2}=$
+\opts{$\frac13$}{$3$}{$9$}{$27$}{$3^{11}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Znaménka}
+$(-2)^3-(-2)^2-2^2=$
+\opts{$0$}{$-8$}{$-16$}{$16$}{$-4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Záporný exponent zlomku}
+$\left(\dfrac25\right)^{-2}=$
+\opts{$-\frac4{25}$}{$\frac4{25}$}{$-\frac{25}4$}{$\frac52$}{$\frac{25}4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Podíl mocnin}
+Pro $x,y\ne0$ je $\dfrac{x^{-3}y^2}{x^{-5}y^{-1}}=$
+\opts{$x^2y^3$}{$x^{-8}y$}{$x^8y^3$}{$x^2y$}{$x^{-2}y^{-3}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Semilogaritmický tvar}
+$\dfrac{0{,}0003\cdot2\cdot10^5}{6\cdot10^{-4}}=$
+\opts{$10^{-5}$}{$10^4$}{$6\cdot10^5$}{$10^5$}{$10^6$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Rozdíl čtverců dvojčlenů}
+$(2a-b)^2-(2a+b)^2=$
+\opts{$0$}{$-2b^2$}{$-8ab$}{$8ab$}{$-4ab$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Počítání zpaměti}
+$99^2=$
+\opts{$9801$}{$9899$}{$9081$}{$9999$}{$9810$}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Rozklad rozdílu třetích mocnin}
+$x^3-27=$
+\optsT{$(x-3)^3$}{$(x-3)(x^2+3x+9)$}{$(x-3)(x^2-3x+9)$}{$(x+3)(x^2-3x+9)$}{$(x-3)(x+3)^2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Částečné odmocnění}
+$\sqrt{48}-\sqrt{27}+\sqrt{12}=$
+\opts{$\sqrt{33}$}{$9\sqrt3$}{$3$}{$\sqrt3$}{$3\sqrt3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Absolutní hodnota}
+Pro $x<0$ je $\dfrac{\sqrt{x^2}}x=$
+\opts{$1$}{$-1$}{$x$}{$|x|$}{$0$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Racionální exponent}
+$27^{-\frac23}=$
+\opts{$-9$}{$-18$}{$\frac1{18}$}{$\frac19$}{$9$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Odmocnina z odmocniny}
+Pro $a>0$ je $\sqrt[3]{a\sqrt a}=$
+\opts{$a^{\frac12}$}{$a^{\frac16}$}{$a^{\frac56}$}{$a^{\frac32}$}{$a^{\frac23}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Usměrnění}
+$\dfrac{15}{\sqrt5}=$
+\opts{$5\sqrt3$}{$\dfrac{\sqrt5}3$}{$3\sqrt5$}{$15\sqrt5$}{$3$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Sdružený výraz}
+$\dfrac1{\sqrt7-2}=$
+\opts{$\sqrt7+2$}{$\dfrac{\sqrt7-2}3$}{$\dfrac{\sqrt7+2}5$}{$\dfrac{\sqrt7+2}3$}{$\sqrt7-2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 1}
+Kolik podmnožin má množina $\{x\in\mathbb N;\ x\le5\}$?
+\opts{$31$}{$64$}{$25$}{$10$}{$32$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 1}
+$(-1;4\rangle\setminus\langle2;5)=$
+\opts{$(-1;2)$}{$(-1;2\rangle$}{$\langle4;5)$}{$(-1;5)$}{$(2;4\rangle$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Exponent s parametrem}
+Pro každé $n\in\mathbb N$ je $\dfrac{2^{n+2}-2^n}{3\cdot2^{n-1}}=$
+\opts{$1$}{$2^n$}{$2$}{$4$}{$2^{n+1}$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Uspořádání odmocnin}
+Pro čísla $\sqrt3$, $\sqrt[3]5$, $\sqrt[6]{30}$ platí
+\optsT{$\sqrt3<\sqrt[3]5<\sqrt[6]{30}$}{$\sqrt[6]{30}<\sqrt3<\sqrt[3]5$}{$\sqrt[3]5<\sqrt[6]{30}<\sqrt3$}{$\sqrt[3]5<\sqrt3<\sqrt[6]{30}$}{$\sqrt3<\sqrt[6]{30}<\sqrt[3]5$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Součet čtverců}
+$\left(\sqrt3-1\right)^2+\left(\sqrt3+1\right)^2=$
+\opts{$4$}{$6$}{$4+2\sqrt3$}{$2$}{$8$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Usměrnění trojčlenu}
+$\dfrac1{1+\sqrt2+\sqrt3}=$
+\optsT{$\dfrac{2+\sqrt2-\sqrt6}4$}{$\dfrac{2+\sqrt2+\sqrt6}4$}{$\dfrac{1+\sqrt2-\sqrt3}2$}{$\sqrt3-\sqrt2-1$}{$\dfrac{\sqrt6-\sqrt2}4$}
+\end{uloha}
+
+\begin{uloha}{Úloha B5: Odmocnina ze čtverce}
+Pro $x<1$ je $\sqrt{x^2-2x+1}+x=$
+\opts{$2x-1$}{$1$}{$-1$}{$1-2x$}{$x$}
+\end{uloha}
+
+\begin{uloha}{Úloha B6: Exponent jako neznámá}
+Je-li $2^x=3$, pak $8^{\frac x3}\cdot4^{-x}=$
+\opts{$3$}{$\frac19$}{$9$}{$\frac13$}{$-3$}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Poslední dvě číslice}
+Jakými dvěma číslicemi končí $7^{100}$? Nápověda: spočítejte $7^2$ a $7^4$ a použijte \Ev2: $7^{100}=\left(7^4\right)^{25}$. A čím končí $7^{2027}$?
+\end{zajimava}
+
+\begin{zajimava}{C2}{Které číslo je větší?}
+Bez kalkulačky rozhodněte, které z čísel $2^{700}$ a $5^{300}$ je větší. Nápověda: obě čísla jsou stou mocninou něčeho (\Ev2). A co $3^{40}$ a $4^{30}$?
+\end{zajimava}
+
+\begin{zajimava}{C3}{Formát papíru A4}
+List A0 má obsah $1\ \text{m}^2$; přeložením napůl vznikne A1, pak A2 atd. a všechny listy jsou si podobné. Dokažte, že poměr stran musí být $\sqrt2$. Kolik listů A4 se vejde do A0? Ukažte, že A4 má rozměry $2^{-\frac94}$ m $\times$ $2^{-\frac74}$ m (\Ev9) a odhadněte je v centimetrech.
+\end{zajimava}
+
+\begin{zajimava}{C4}{Odmocnina z odmocniny}
+Dokažte, že $\sqrt{2+\sqrt3}=\dfrac{\sqrt6+\sqrt2}2$. Nápověda: obě strany jsou kladné, stačí porovnat jejich druhé mocniny (\Ev5, \Ev6). Najděte podobně $\sqrt{7-4\sqrt3}$.
+\end{zajimava}
+
+\cast{D}{Úlohy z testů vysokých škol}{≈ 15 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item Все задачи — дословно из настоящих тестов; варианты сохранены. У ČVUT FBMI и VŠB FAST четыре варианта a)–d).
+\item D1, D2 — всё через дробные показатели (\Ev9) и правила \Ev2. D3 — отрицательный показатель «уходит» в знаменатель (\Ev3).
+\item D4 — домножить на сопряжённое (\Ev{10}), числитель получится квадратом суммы (\Ev5). D5 — порядок действий: степень, затем деление, затем вычитание. D6 — $a^{-1}=\frac1a$.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- ČVUT FBMI, vzorové testové příklady pro přijímací zkoušku z matematiky, Bc. 2020/21 (příklad 1)}
+Úpravou výrazu $\sqrt[3]{a^2}\cdot\sqrt{a^3}$ získáme:
+\begin{tvrzeni}[a]
+\item $a$
+\item $a^{\frac{13}{6}}$
+\item $a^{\frac76}$
+\item $a^{\frac43}$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- ČVUT FBMI, vzorové testové příklady pro přijímací zkoušku z matematiky, Bc. 2020/21 (příklad 7)}
+Úpravou výrazu $\left(\sqrt{a^3b^2}\right)^3$ získáme:
+\begin{tvrzeni}[a]
+\item $ab^{\frac13}$
+\item $a^6b^4$
+\item $a^{\frac12}b^{\frac32}$
+\item $a^{\frac92}b^3$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VUT FEKT, přijímací test MATEMATIKA 2022, verze FEKT 01 (úloha 4, 2 body)}
+Jak lze přepsat výraz $a^{1/3}b^{-4}$?
+\begin{tvrzeni}[a]
+\item $\frac{\sqrt[4]b}{a^3}$
+\item $\frac{\sqrt[3]a}{\sqrt[4]b}$
+\item $-\frac{b^4}{a^3}$
+\item $-\sqrt[3]a\sqrt[4]b$
+\item $\frac{\sqrt[3]a}{b^4}$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 5 (úloha 1, 1 bod)}
+Usměrněte zlomek $\dfrac{5\sqrt2+4\sqrt3}{5\sqrt2-4\sqrt3}$:
+\begin{tvrzeni}[a]
+\item $98-40\sqrt6$
+\item $49-20\sqrt6$
+\item $49+20\sqrt6$
+\item $49\sqrt2-20\sqrt3$
+\item $49\sqrt2+20\sqrt6$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- VŠB-TU Ostrava, FAST, přijímací zkoušky, varianta 1 (úloha 7)}
+Je-li $y=2$ a $x=-1$, pak $(y+x)^x-(-y:x+1)=$
+\begin{tvrzeni}[a]
+\item $-2$
+\item $0$
+\item $2$
+\item $4$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 10 (úloha 1, 1 bod)}
+$\dfrac{5^{-1}+3^{-1}}{15^{-1}+(-7)^{-1}}=$
+\begin{tvrzeni}[a]
+\item $-7$
+\item $\dfrac7{15}$
+\item $-\dfrac7{15}$
+\item $-7{,}5$
+\item $-\dfrac73$
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČVUT v Praze, FBMI — Tematické okruhy a vzorové testové příklady pro přijímací zkoušku z matematiky, Bc. 2020/21, příklady 1 a 7 (fbmi.cvut.cz); VUT v Brně, FEKT — přijímací test MATEMATIKA 2022, verze FEKT 01, úloha 4 (vut.cz); VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 5 a 10, úloha 1 (tytéž úlohy i v roce 2017) (vut.cz); VŠB-TU Ostrava, FAST — přijímací zkoušky, varianta 1, úloha 7 (fast.vsb.cz). Úlohy A–C jsou vlastní.}
+
+{\small\textit{Příště: téma 3 „Rovnice (lineární, kvadratické, soustava rovnic)“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- B}. $3^{8-5-2}=3^1$ (\Ev2, \Ev3). E — сложили все показатели.
+\item \textbf{A2~--- C}. $(-2)^3=-8$, $(-2)^2=4$, $2^2=4$ (\Ev4): $-8-4-4=-16$. B — потеряли последние два слагаемых.
+\item \textbf{A3~--- E}. \Ev3: $\left(\frac52\right)^2$. Отрицательный показатель не делает число отрицательным.
+\item \textbf{A4~--- A}. $x^{-3-(-5)}y^{2-(-1)}=x^2y^3$. B — вычли $-3-5$.
+\item \textbf{A5~--- D}. $3\cdot10^{-4}\cdot2\cdot10^5=6\cdot10$; $\frac{6\cdot10}{6\cdot10^{-4}}=10^{5}$.
+\item \textbf{A6~--- C}. \Ev5: $(4a^2-4ab+b^2)-(4a^2+4ab+b^2)=-8ab$.
+\item \textbf{A7~--- A}. $(100-1)^2=10000-200+1$ (\Ev5).
+\item \textbf{A8~--- B}. \Ev5: $a^3-b^3=(a-b)(a^2+ab+b^2)$ при $a=x$, $b=3$. Проверка при $x=1$: $-26=(-2)\cdot13$ \ok
+\item \textbf{A9~--- E}. $4\sqrt3-3\sqrt3+2\sqrt3$ (\Ev8). A — сложили подкоренные выражения.
+\item \textbf{A10~--- B}. $\sqrt{x^2}=|x|=-x$ при $x<0$ (\Ev7), $\frac{-x}x=-1$.
+\item \textbf{A11~--- D}. $\left(\sqrt[3]{27}\right)^{-2}=3^{-2}$ (\Ev9).
+\item \textbf{A12~--- A}. $\left(a^{\frac32}\right)^{\frac13}=a^{\frac12}$.
+\item \textbf{A13~--- C}. $\frac{15\sqrt5}5$ (\Ev{10}).
+\item \textbf{A14~--- D}. $\frac{\sqrt7+2}{7-4}$ (\Ev{10}). C — в знаменателе $7-2$ вместо $7-4$.
+\item \textbf{A15~--- E}. $\{1,2,3,4,5\}$, $2^5$. B — с нулём.
+\item \textbf{A16~--- A}. Из $(-1;4\rangle$ убираем всё от 2 (включая) до 5: остаётся $(-1;2)$, точка 2 ушла.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- C}. Вынесем $2^{n-1}$: $\frac{2^{n-1}(8-2)}{3\cdot2^{n-1}}=2$. Проверка при $n=1$: $\frac{8-2}{3}=2$ \ok
+\item \textbf{B2~--- D}. Шестые степени: $\left(\sqrt3\right)^6=27$, $\left(\sqrt[3]5\right)^6=25$, $\left(\sqrt[6]{30}\right)^6=30$; для положительных чисел порядок сохраняется.
+\item \textbf{B3~--- E}. $(4-2\sqrt3)+(4+2\sqrt3)=8$ (\Ev5).
+\item \textbf{B4~--- A}. Сначала $\frac{1+\sqrt2-\sqrt3}{(1+\sqrt2)^2-3}=\frac{1+\sqrt2-\sqrt3}{2\sqrt2}$, потом домножить на $\sqrt2$: $\frac{\sqrt2+2-\sqrt6}4$.
+\item \textbf{B5~--- B}. $\sqrt{(x-1)^2}=|x-1|=1-x$ при $x<1$ (\Ev7); $1-x+x=1$. D — забыли модуль.
+\item \textbf{B6~--- D}. $8^{\frac x3}=2^x$, $4^{-x}=2^{-2x}$; итого $2^{-x}=\frac1{2^x}=\frac13$.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $7^2=49$, $7^4=2401$ — оканчивается на $01$. Произведение чисел, оканчивающихся на 01, снова оканчивается на 01, поэтому $7^{100}$ оканчивается на \textbf{01}. $7^{2027}=\left(7^4\right)^{506}\cdot7^3$: оканчивается так же, как $343$ — на \textbf{43}.
+\item \textbf{C2}. $2^{700}=\left(2^7\right)^{100}=128^{100}$, $5^{300}=125^{100}$, поэтому $2^{700}>5^{300}$. $3^{40}=81^{10}$, $4^{30}=64^{10}$, поэтому $3^{40}>4^{30}$.
+\item \textbf{C3}. Стороны $a>b$; после сгиба — $b$ и $\frac a2$. Подобие: $\frac ab=\frac{b}{a/2}$, $a^2=2b^2$, $\frac ab=\sqrt2$. В A0 — 16 листов A4 (каждый сгиб — пополам, $2^4$). Для A0: $ab=1$, $a=\sqrt2\,b$ $\Rightarrow$ $b=2^{-\frac14}$, $a=2^{\frac14}$. A4 — четыре раза пополам: $2^{-\frac14}:2^2=2^{-\frac94}\approx0{,}210$ м и $2^{\frac14}:2^2=2^{-\frac74}\approx0{,}297$ м — это $21\times29{,}7$ см.
+\item \textbf{C4}. $\left(\frac{\sqrt6+\sqrt2}2\right)^2=\frac{6+2\sqrt{12}+2}4=\frac{8+4\sqrt3}4=2+\sqrt3$; обе стороны положительны. $\sqrt{7-4\sqrt3}=\sqrt{(2-\sqrt3)^2}=2-\sqrt3$ ($2>\sqrt3$).
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- b)}. $a^{\frac23}\cdot a^{\frac32}=a^{\frac{4+9}6}=a^{\frac{13}6}$ (\Ev9, \Ev2).
+\item \textbf{D2~--- d)}. $\sqrt{a^3b^2}=a^{\frac32}b$ ($a,b\ge0$), в кубе: $a^{\frac92}b^3$.
+\item \textbf{D3~--- e)}. $a^{\frac13}=\sqrt[3]a$, $b^{-4}=\frac1{b^4}$ (\Ev3, \Ev9). B — спутали $b^{-4}$ с $b^{-\frac14}$.
+\item \textbf{D4~--- c)}. $\frac{(5\sqrt2+4\sqrt3)^2}{50-48}=\frac{50+40\sqrt6+48}2=49+20\sqrt6$.
+\item \textbf{D5~--- a)}. $(2-1)^{-1}=1$; $-2:(-1)+1=3$; $1-3=-2$.
+\item \textbf{D6~--- a)}. Числитель $\frac15+\frac13=\frac8{15}$, знаменатель $\frac1{15}-\frac17=-\frac8{105}$; $\frac8{15}\cdot\left(-\frac{105}8\right)=-7$.
+\end{itemize}
+
+\end{document}
