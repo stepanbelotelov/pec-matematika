@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{1}
+\pecnovyvzhled
+\newcommand\Mv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}M#1}}
+
+\begin{document}
+
+\pecduzahlavi{Množina. Podmnožina}{запись множеств, $\in$ и $\subseteq$, число подмножеств, объединение, пересечение, разность и дополнение, интервалы, формула включений и исключений, диаграммы Венна для двух и трёх множеств}
+\gdef\pecnazev{Množina. Podmnožina}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — школьное повторение: делимость) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 20 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 25 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора. Интервалы — всегда на числовой оси. Словесные задачи — диаграммой Венна, заполняя её изнутри.
+\item В решениях указаны формулы карты выводов лекции 1: \Mv1–\Mv8.
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Части A–C — vlastní úlohy. В части D: D1–D4 — дословно из тестов ČZU PEF, VŠB FAST и VŠE, D5–D6 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Výčet prvků}
+$\{x\in\mathbb N;\ x^2\le30\}=$
+\optsT{$\{0,1,2,3,4,5\}$}{$\{1,2,3,4\}$}{$\{1,2,\dots,30\}$}{$\{-5,-4,\dots,5\}$}{$\{1,2,3,4,5\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Počet prvků}
+Kolik prvků má množina $\{x\in\mathbb Z;\ -4\le x<3\}$?
+\opts{$6$}{$8$}{$7$}{$5$}{$9$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Počet podmnožin}
+Kolik podmnožin má množina $\{x\in\mathbb N;\ x<7\}$?
+\opts{$128$}{$32$}{$63$}{$64$}{$7$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Zpětně}
+Množina má právě $31$ neprázdných podmnožin. Kolik má prvků?
+\opts{$5$}{$31$}{$6$}{$4$}{$16$}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Které tvrzení neplatí?}
+Pro množinu $A=\{1,\{2\},3\}$ \textbf{neplatí}
+\opts{$1\in A$}{$2\in A$}{$\{2\}\in A$}{$\{1,3\}\subseteq A$}{$\emptyset\subseteq A$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Průnik s doplňkem}
+$U=\{1,2,\dots,10\}$, \ $A$ — sudá čísla z $U$, \ $B=\{x\in U;\ x>6\}$. \ Pak $A\cap B'=$
+\opts{$\{8,10\}$}{$\{1,3,5\}$}{$\{2,4,6,8,10\}$}{$\{7,9\}$}{$\{2,4,6\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Tři množiny}
+Pro $A=\{1,2,3,4\}$, $B=\{3,4,5\}$, $C=\{4,5,6\}$ je $(A\cup B)\cap C=$
+\opts{$\{4\}$}{$\{3,4,5\}$}{$\{1,2,\dots,6\}$}{$\{4,5\}$}{$\{5\}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: De Morgan}
+Pro libovolné množiny $A$, $B$ v základní množině $U$ platí $(A\cap B)'=$
+\opts{$A'\cap B'$}{$A'\cup B'$}{$A\cup B$}{$A\setminus B$}{$B\setminus A$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Průnik intervalů}
+$\langle-2;3)\cap(1;5\rangle=$
+\opts{$(1;3)$}{$\langle1;3\rangle$}{$\langle-2;5\rangle$}{$(1;3\rangle$}{$\langle-2;1)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Sjednocení intervalů}
+$(-\infty;2)\cup\langle2;\infty)=$
+\opts{$\mathbb R\setminus\{2\}$}{$\emptyset$}{$\{2\}$}{$\mathbb R$}{$(2;\infty)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Doplněk intervalu}
+$\mathbb R\setminus(-1;4\rangle=$
+\optsT{$(-\infty;-1)\cup(4;\infty)$}{$(-\infty;-1\rangle\cup\langle4;\infty)$}{$(-\infty;-1\rangle\cup(4;\infty)$}{$\langle-1;4)$}{$(-\infty;-1)\cup\langle4;\infty)$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Přirozená čísla v intervalu}
+Kolik přirozených čísel leží v intervalu $(-3;5\rangle$?
+\opts{$9$}{$6$}{$8$}{$4$}{$5$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: Ani jedno}
+Ve třídě je 32 žáků. Matematiku má rádo 20 z nich, fyziku 15 a oba předměty 9. Kolik žáků nemá rádo ani jeden z předmětů?
+\opts{$6$}{$3$}{$15$}{$26$}{$0$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Právě jedna činnost}
+Ze 40 lidí 25 čte noviny a 22 poslouchá rádio; každý dělá aspoň jedno z toho. Kolik lidí dělá právě jednu z těchto činností?
+\opts{$7$}{$33$}{$47$}{$18$}{$15$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování ze školy — násobky}
+Kolik čísel z množiny $\{1,2,\dots,100\}$ je dělitelných sedmi?
+\opts{$15$}{$13$}{$7$}{$16$}{$14$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování ze školy — společné násobky}
+Nejmenší společný násobek čísel $6$ a $8$ je
+\opts{$48$}{$2$}{$14$}{$24$}{$12$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 25 min}
+
+\begin{uloha}{Úloha B1: Podmnožiny s podmínkou}
+Kolik podmnožin množiny $\{1,2,3,4,5\}$ obsahuje prvek $1$, ale neobsahuje prvek $2$?
+\opts{$16$}{$4$}{$8$}{$7$}{$32$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Ani trojkou, ani pětkou}
+Kolik čísel z množiny $\{1,2,\dots,1000\}$ není dělitelných ani třemi, ani pěti?
+\opts{$467$}{$600$}{$400$}{$533$}{$534$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Všechny tři jazyky}
+Ze 100 studentů umí 60 anglicky, 50 německy a 40 francouzsky; anglicky a německy 25, anglicky a francouzsky 20, německy a francouzsky 15. Žádný z jazyků neumí 8 studentů. Kolik studentů umí všechny tři jazyky?
+\opts{$8$}{$2$}{$0$}{$10$}{$5$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Které tvrzení je pravdivé?}
+V testu byly dvě úlohy. Obě vyřešilo 7 studentů, první celkem 15 studentů, druhou celkem 12 studentů a žádnou 4 studenti. Rozhodněte, které tvrzení je pravdivé.
+\optsL{Test psalo 31 studentů.}{Pouze druhou úlohu vyřešilo 5 studentů.}{Pouze první úlohu vyřešilo 7 studentů.}{Popsaná situace nemůže nastat.}{Žádná z předcházejících možností není správná.}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Holič a Russellův paradox}
+Holič v jedné vesnici holí právě ty muže, kteří se neholí sami. Holí se holič sám? Zkuste obě odpovědi. Totéž o množinách (B. Russell, 1901): $R$ je množina všech množin, které nejsou prvkem sebe sama. Je $R\in R$? Co z toho plyne pro definici \Mv1 — „o každém objektu musí být jasné, zda do množiny patří“?
+\end{zajimava}
+
+\begin{zajimava}{C2}{Pizza s přísadami}
+Pizzerie nabízí 8 přísad a pizzu můžete mít s libovolnými z nich. Kolik různých pizz existuje, má-li každá aspoň jednu přísadu? A kolik jich je se šunkou, ale bez olivy? (\Mv3)
+\end{zajimava}
+
+\begin{zajimava}{C3}{Venn pro čtyři množiny}
+Diagram pro $n$ množin musí mít pro každou kombinaci „uvnitř / vně“ jednu oblast. Kolik oblastí (včetně vnější) potřebují 2, 3, 4 množiny? Čtyři kruhy rozdělí rovinu nejvýše na 14 částí. Stačí čtyři kruhy na Vennův diagram? (Venn proto pro čtyři množiny kreslil elipsy.)
+\end{zajimava}
+
+\begin{zajimava}{C4}{Aspoň jedna sedmička}
+Kolik dvojciferných čísel má aspoň jednu číslici $7$? Nápověda: spočítejte doplněk — čísla bez sedmičky (\Mv4).
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 25 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item D1–D4 — дословно из настоящих тестов (ČZU PEF, VŠB FAST, взор B кафедры математики VŠE); варианты сохранены, у VŠB FAST их четыре: a)–d). D5–D6 — vlastní úlohy в формате VŠE: ответ — интервал или «jiná odpověď».
+\item D1 — «$|x|>0$» значит $x\ne0$. D2, D3 — сначала нарисуйте множества или интервалы.
+\item D4 {\sffamily★} — «nikdo neabsolvoval 2 závody za sebou»: пересечения 1–2 и 2–3 пустые. Неизвестное — число участников второго забега.
+\item D5, D6 — переведите «alespoň», «nejvýše» на язык множеств, как в úlohách 11–12 лекции.
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- ČZU v Praze, PEF, přijímací řízení 2017/2018, Matematika 1 (úloha 9)}
+Jsou dány množiny $A=\{x\in Z;\ |x|>0\}$ a $B=\{x\in Z;\ |x|\le6\}$. Jaký je počet prvků množiny $A\cap B$:
+\begin{tvrzeni}[a]
+\item $10$
+\item $6$
+\item $8$
+\item $4$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- VŠB-TU Ostrava, FAST, přijímací zkoušky, varianta 1 (úloha 1)}
+Jsou dány množiny $A=\{1,2,3,4\}$, $B=\{2,4,6,8\}$. Určete jejich sjednocení $A\cup B$, průnik $A\cap B$ a rozdíl $A\setminus B$.
+\begin{tvrzeni}[a]
+\item $A\cup B=\{1,2,3,4,6,8\},\ A\cap B=\{2,4\},\ A\setminus B=\{1,3\}$
+\item $A\cup B=\{2,4,6\},\ A\cap B=\{1,2,3,4,5,6,7,8\},\ A\setminus B=\{1,3,5,7\}$
+\item $A\cup B=\{1,4,6,7,8\},\ A\cap B=\emptyset,\ A\setminus B=\{1,3,5\}$
+\item $A\cup B=\{1,4,7,8\},\ A\cap B=\{1,3,5\},\ A\setminus B=\emptyset$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VŠB-TU Ostrava, FAST, přijímací zkoušky, varianta 1 (úloha 2)}
+Jsou dány intervaly $A=(2,+\infty)$, $B=\langle1,4)$. Určete jejich sjednocení $A\cup B$, průnik $A\cap B$ a rozdíl $A\setminus B$.
+\begin{tvrzeni}[a]
+\item $A\cup B=\langle1,+\infty),\ A\cap B=(2,4),\ A\setminus B=\langle4,+\infty)$
+\item $A\cup B=(2,4\rangle,\ A\cap B=\langle1,+\infty),\ A\setminus B=(4,+\infty)$
+\item $A\cup B=(1,+\infty),\ A\cap B=(2,4\rangle,\ A\setminus B=(4,+\infty)$
+\item $A\cup B=(-1,+\infty),\ A\cap B=(-2,4\rangle,\ A\setminus B=(4,+\infty)$
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- VŠE, vzor přijímacích zkoušek B, katedra matematiky (úloha 10)}
+Atletický klub Pacov má 120 členů a organizoval 3 závody. Nikdo ze členů neabsolvoval 2 závody za sebou. Alespoň jednoho závodu se zúčastnilo 90 \% členů klubu. Dvou závodů se zúčastnila jedna třetina členů. Na druhém závodu bylo o 20 členů méně než na prvním a o osm méně než na třetím. Počet členů, kteří absolvovali třetí závod patří do intervalu
+\begin{tvrzeni}[a]
+\item $(20;30\rangle$
+\item $(30;40\rangle$
+\item $(40;50\rangle$
+\item $(50;60\rangle$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+V průzkumu mezi 200 studenty se zjistilo, že při studiu pracuje 120 z nich a pravidelně sportuje 90. Nejvýše jednu z těchto dvou činností dělá 160 studentů. Počet studentů, kteří nedělají ani jednu z činností, leží v intervalu
+\begin{tvrzeni}[a]
+\item $(0;20\rangle$
+\item $(20;30\rangle$
+\item $(30;40\rangle$
+\item $(40;50\rangle$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Ve skupině 40 lidí umí 25 anglicky a 18 německy; 8 lidí neumí ani jeden z těchto jazyků. Kolik nejméně lidí musíme ze skupiny náhodně vybrat, abychom měli jistotu, že mezi nimi bude někdo, kdo umí oba jazyky?
+\begin{tvrzeni}[a]
+\item $30$
+\item $11$
+\item $29$
+\item $33$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČZU v Praze, PEF — přijímací řízení 2017/2018, Matematika 1, úloha 9 (pef.czu.cz); VŠB-TU Ostrava, FAST — přijímací zkoušky, varianta 1, úlohy 1 a 2 (fast.vsb.cz); VŠE v Praze — Vzor přijímacích zkoušek B (katedra matematiky), úloha 10 (vse.cz). Úlohy A–C a D5–D6 jsou vlastní.}
+
+{\small\textit{Příště: téma 3 „Rovnice (lineární, kvadratické, soustava rovnic)“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- E}. $5^2=25\le30$, $6^2=36>30$; ноль не натуральный (\Mv6). A — с нулём, D — целые числа.
+\item \textbf{A2~--- C}. $-4,-3,-2,-1,0,1,2$: число $3$ не входит ($x<3$). A — забыли ноль или левый конец.
+\item \textbf{A3~--- D}. Множество $\{1,\dots,6\}$ — 6 элементов, $2^6=64$ (\Mv3). A — посчитали ноль.
+\item \textbf{A4~--- A}. $2^n-1=31$ $\Rightarrow$ $2^n=32$, $n=5$ (\Mv3).
+\item \textbf{A5~--- B}. Элементы $A$: $1$, $\{2\}$, $3$. Число $2$ среди них нет — есть только множество $\{2\}$. $\{1,3\}\subseteq A$ и $\emptyset\subseteq A$ верны (\Mv2).
+\item \textbf{A6~--- E}. $B'=\{1,\dots,6\}$, чётные из них: $2,4,6$ (\Mv4). A — это $A\cap B$.
+\item \textbf{A7~--- D}. $A\cup B=\{1,2,3,4,5\}$, пересечение с $C$: $\{4,5\}$. A — это $A\cap B\cap C$.
+\item \textbf{A8~--- B}. \Mv5: «не (в $A$ и в $B$)» = «не в $A$ или не в $B$». A — это $(A\cup B)'$.
+\item \textbf{A9~--- A}. Общая часть от $1$ до $3$; $1\notin(1;5\rangle$, $3\notin\langle-2;3)$ — оба конца круглые.
+\item \textbf{A10~--- D}. $2$ лежит во втором интервале, все остальные числа — в одном из двух. A — потеряли точку $2$.
+\item \textbf{A11~--- C}. Остаются $x\le-1$ (точка $-1$ в $(-1;4\rangle$ не входит, значит, остаётся) и $x>4$ ($4$ вычли).
+\item \textbf{A12~--- E}. $1,2,3,4,5$ (\Mv6). C — это целые числа $-2,\dots,5$, B — с нулём.
+\item \textbf{A13~--- A}. \Mv7: хотя бы один предмет $20+15-9=26$, ни одного $32-26=6$. D — это «хотя бы один».
+\item \textbf{A14~--- B}. Оба: $25+22-40=7$ (\Mv7); ровно одно: $40-7=33$ (или $18+15$). A — это «оба».
+\item \textbf{A15~--- E}. $7\cdot14=98\le100$, $7\cdot15=105$. Вообще: количество кратных $d$ в $\{1,\dots,n\}$ — целая часть $\frac nd$.
+\item \textbf{A16~--- D}. Кратные 8: $8,16,24$; $24$ делится на 6. A — произведение $6\cdot8$, тоже общий кратный, но не наименьший.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- C}. Про $1$ и $2$ всё решено, про $3,4,5$ — по 2 варианта: $2^3=8$ (идея \Mv3).
+\item \textbf{B2~--- D}. Кратных 3: $333$, кратных 5: $200$, кратных 15: $66$. \Mv7: делится на 3 или на 5 — $333+200-66=467$; остальных $1000-467=533$. A — это дополнение.
+\item \textbf{B3~--- B}. \Mv8: $100-8=92=60+50+40-25-20-15+x=90+x$ $\Rightarrow$ $x=2$.
+\item \textbf{B4~--- B}. Только вторую: $12-7=5$ \ok. Только первую $15-7=8$, всего $8+7+5+4=24$ — значит, A и C неверны, ситуация возможна.
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. Если бреет себя — он из тех, кто бреется сам, и брить себя не должен; если не бреет — обязан. Противоречие в обе стороны. С $R$ так же: $R\in R$ $\Leftrightarrow$ $R\notin R$. Вывод: не всякое «свойство» задаёт множество; поэтому в математике множества строят из уже имеющихся: $\{x\in\mathbb N;\ \dots\}$ — сначала говорим, из какого множества берём $x$.
+\item \textbf{C2}. $2^8-1=255$ пицц. С ветчиной, без оливок: про эти две решено, остальные 6 — свободно: $2^6=64$ (все они непустые, ветчина есть).
+\item \textbf{C3}. $2^2=4$, $2^3=8$, $2^4=16$ областей. Четыре круга дают не больше 14 частей, а нужно 16 — кругами нельзя; эллипсами можно.
+\item \textbf{C4}. Двузначных чисел $90$. Без семёрки: первая цифра — 8 вариантов (1–9 без 7), вторая — 9 (0–9 без 7): $72$. С семёркой: $90-72=18$. Проверка: $70$–$79$ (10 чисел) и $17,27,\dots,97$ без $77$ (8 чисел).
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- e)}. $A=\mathbb Z\setminus\{0\}$, $B=\{-6,\dots,6\}$ (13 чисел). $A\cap B=\{\pm1,\dots,\pm6\}$ — 12 элементов: ни один из вариантов a)–d).
+\item \textbf{D2~--- a)}. Общие элементы $2,4$; в $A$ без $B$: $1,3$; объединение — все шесть различных чисел.
+\item \textbf{D3~--- a)}. На оси: объединение от $1$ (включая) до $\infty$; пересечение $(2,4)$; из $A$ вычитаем $B$ — остаются $x\ge4$, точка $4$ в $B$ не входит, поэтому $\langle4,+\infty)$.
+\item \textbf{D4~--- c)}. Хотя бы в одном забеге $108$ человек, в двух — $40$; пары 1–2 и 2–3 невозможны, значит, все $40$ бежали 1-й и 3-й, а в трёх забегах — никто. Ровно в одном: $108-40=68$. Пусть во втором $b$ человек: только 1-й $b+20-40$, только 3-й $b+8-40$, только 2-й $b$; $3b-52=68$, $b=40$. Третий забег: $40+8=48\in(40;50\rangle$.
+\item \textbf{D5~--- b)}. Обе: $200-160=40$; хотя бы одна: $120+90-40=170$ (\Mv7); ни одной: $200-170=30\in(20;30\rangle$. Ловушка c): $30\notin(30;40\rangle$ — круглая скобка слева.
+\item \textbf{D6~--- a)}. Хотя бы один язык: $40-8=32$; оба: $25+18-32=11$; не знают обоих $40-11=29$. Если не повезёт, первые 29 выбранных — именно они, тридцатый точно знает оба. Ловушка c) — 29 ещё не гарантия.
+\end{itemize}
+
+\end{document}

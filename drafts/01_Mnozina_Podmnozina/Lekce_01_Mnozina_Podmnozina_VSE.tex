@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{1}
+\pecnovyvzhled
+% Карта выводов темы 1: M1–M8 (первая тема курса — всё выводится из определений)
+\newcommand\Mv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}M#1}}
+\newcommand\rovnaM[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}M#1}}{=}}}
+
+\begin{document}
+
+\peczahlavi{Množina. Podmnožina}{ŘÍJEN}{Множество и его элементы; подмножества; объединение, пересечение, разность, дополнение; интервалы; сколько элементов в объединении — диаграммы Венна и слова «alespoň», «nejvýše», «právě». Формулы \Mv1–\Mv8 — язык, на котором записаны ответы всех следующих тем}
+\gdef\pecnazev{Množina. Podmnožina}% короткое имя для колонтитула
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (90 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+7 мин & Na úvod: анкета «ČVUT или VŠE?» & 3 мин & Matematická pauza (поисковик) \\
+3 мин & Rozcvička: числа из школы & 12 мин & Blok III: интервалы, пример 4 \\
+15 мин & Blok I: \Mv1–\Mv3, примеры 1–2 & 18 мин & Blok IV: \Mv7, \Mv8, примеры 5–6 \\
+10 мин & Blok II: \Mv4, \Mv5, пример 3 & 22 мин & Najdi chybu, úlohy 1–12, Shrnutí \\
+\end{tabularx}
+\smallskip
+Первое занятие курса: кроме темы, знакомим с форматом листа и с чешской записью ($0\notin\mathbb N$, $\langle\ \rangle$, $A\setminus B$, $A'$). Главное для VŠE — \textbf{Blok IV}: в тестах кафедры математики и в вузовых тестах VŠE каждый год есть словесная задача на диаграмму Венна со словами «alespoň jeden», «nejvýše jeden», «právě jeden», а ответ часто дан интервалом. Интервалы (Blok III) нужны и для следующих тем. Доказательства — коротко, устно. Úlohy 11–12 — из тестов VŠE.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: ČVUT, NEBO VŠE?}
+\begin{minipage}[t]{0.56\linewidth}
+В анкете курса 30 студентов. На ČVUT хотят подать документы 20, на VŠE — 15, на оба вуза сразу — 8.\\[2pt]
+\textbf{Вопрос к группе} (сначала угадайте): сколько студентов не хотят ни на ČVUT, ни на VŠE?\\
+\textbf{A)} $0$\qquad \textbf{B)} $3$\qquad \textbf{C)} $-5$\qquad \textbf{D)} $13$
+
+\smallskip
+\textbf{Разбор.} $20+15=35$ — больше, чем студентов: восьмерых, кто хочет на оба вуза, мы посчитали дважды. Хотя бы в один вуз хотят $20+15-8=27$ человек, ни в один — $30-27=3$. Ответ \textbf{B}. Ответ C получается, если забыть о пересечении: $30-35$. На рисунке: только ČVUT — 12, оба — 8, только VŠE — 7, никуда — 3; вместе $12+8+7+3=30$. \ok
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{4pt}
+\centering
+\begin{tikzpicture}[scale=0.78,font=\scriptsize]
+\draw[pecgrey] (-2.4,-1.55) rectangle (2.4,1.6);
+\node[pecgrey,anchor=south west] at (-2.4,-1.55) {$U$: 30};
+\fill[pecteal!18] (-0.6,0) circle (1.2); \fill[pecamber!22] (0.6,0) circle (1.2);
+\begin{scope}\clip (-0.6,0) circle (1.2); \fill[pecteal!40] (0.6,0) circle (1.2); \end{scope}
+\draw[pecteal,thick] (-0.6,0) circle (1.2); \draw[pecamber!90!black,thick] (0.6,0) circle (1.2);
+\node at (-1.15,0) {\small 12}; \node at (0,0) {\small\bfseries 8}; \node at (1.15,0) {\small 7};
+\node[pecteal] at (-1.25,1.32) {ČVUT 20}; \node[pecamber!90!black] at (1.3,1.32) {VŠE 15};
+\node at (2.05,-1.25) {\small 3};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Диаграмма Венна: каждый студент — ровно в одной из четырёх областей\par}
+\end{minipage}
+
+\smallskip
+\textbf{Вывод.} Группы людей, чисел, точек — это \textbf{множества}. Чтобы считать без ошибок, нужен язык множеств: «и», «или», «не» и рисунок. На этом языке записаны и ответы всех следующих тем: «řešením je množina $(-\infty;2)\cup\langle5;\infty)$».
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{VŠE, katedra matematiky} (vzory A, B): анкета на две-три группы людей, ответ — интервал. Úloha 11.
+\item \textbf{VŠE, vzorové testy FMV, FFÚ, FPH, FIS} (10 баллов): те же слова «alespoň», «nejvýše» и вопрос «kolik minimálně». Úloha 12.
+\item Во всех следующих темах ответ — множество: область определения, решение неравенства, «výsledek leží v intervalu…».
+\end{enumerate}
+\end{tabbox}
+
+\begin{tabbox}{ROZCVIČKA: ČÍSLA ZE ŠKOLY (3 минуты, без тетради)}
+a) Je $0$ přirozené číslo?\qquad b) Lze $0{,}333\ldots$ zapsat jako zlomek?\qquad c) Lze $\sqrt2$ zapsat jako zlomek?\\ d) Která z čísel $-3;\ 1{,}5;\ \sqrt9;\ \pi$ jsou celá?
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — похожая задача сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Синие метки \Mv1–\Mv8 — карта выводов. Řešené příklady, Teď ty и úlohy 1–10 — vlastní úlohy; úlohy 11–12 — из настоящих тестов VŠE.\par}
+
+\section{Blok I: Množina a podmnožina}
+
+\begin{objevna}{A}{Co patří dovnitř?}
+Vypište všechna přirozená čísla menší než $5$. Patří mezi ně $0$? Kolik je dvojciferných čísel dělitelných $25$? Napište všechny možné «výběry» z množiny $\{a,b\}$ — včetně výběru «nic» a «všechno». Kolik jich je?
+\end{objevna}
+
+\begin{vzorec}{M1}{definice}
+\textbf{Množina} je soubor objektů — \textbf{prvků}; o každém objektu musí být jasné, zda do množiny patří.\\
+$x\in A$ — $x$ je prvkem $A$; \quad $x\notin A$ — není. \quad $\emptyset$ — \textbf{prázdná množina}; \quad $|A|$ — počet prvků konečné množiny.\\
+Zadání \textbf{výčtem prvků}: $A=\{1,2,3,4\}$ (na pořadí a opakování nezáleží: $\{1,2,2\}=\{2,1\}$);\\
+zadání \textbf{charakteristickou vlastností}: $A=\{x\in\mathbb N;\ x<5\}$ — «všechna přirozená $x$, pro která platí $x<5$».\\
+Dvě množiny se \textbf{rovnají}, mají-li tytéž prvky.
+\end{vzorec}
+
+\begin{vzorec}{M2}{definice; z M1}
+$A\subseteq B$ \ ($A$ je \textbf{podmnožinou} $B$) \ $\Leftrightarrow$ \ každý prvek $A$ je prvkem $B$.\\
+Vždy platí $\emptyset\subseteq A$ a $A\subseteq A$. \qquad $A=B$ \ $\Leftrightarrow$ \ $A\subseteq B$ a zároveň $B\subseteq A$.\\
+\textbf{Vlastní podmnožina}: $A\subseteq B$ a $A\ne B$.
+\end{vzorec}
+\begin{dukaz}
+$\emptyset\subseteq A$: чтобы это было неверно, нужен элемент $\emptyset$, которого нет в $A$, — а элементов у $\emptyset$ нет вовсе. $A\subseteq A$: каждый элемент $A$ лежит в $A$. Равенство: если $A\subseteq B$ и $B\subseteq A$, то у $A$ и $B$ одни и те же элементы — по \Mv1 это одно множество.
+\end{dukaz}
+
+\begin{vzorec}{M3}{z M2 (každý prvek: beru, nebo neberu)}
+Má-li množina $n$ prvků, má \textbf{$2^n$ podmnožin} (včetně $\emptyset$ a sebe sama);\\
+neprázdných $2^n-1$, \quad vlastních $2^n-1$, \quad neprázdných vlastních $2^n-2$.
+\end{vzorec}
+\begin{dukaz}
+Составляя подмножество, про каждый из $n$ элементов решаем: «беру» или «не беру» — 2 варианта, и решения независимы. Всего $2\cdot2\cdots2=2^n$ наборов решений, и каждый даёт своё подмножество. «Не беру ничего» — это $\emptyset$, «беру всё» — само множество; их и вычитаем.
+\end{dukaz}
+
+\begin{priklad}{1}{zadání množiny}
+a) $A=\{x\in\mathbb N;\ x\le4\}=\{1,2,3,4\}$, \ $|A|=4$ \ — v české škole $0\notin\mathbb N$ (\Mv6).\\
+b) $B=\{x\in\mathbb Z;\ -2\le x<3\}=\{-2,-1,0,1,2\}$, \ $|B|=5$ \ — číslo $3$ nepatří ($x<3$).\\
+c) $C=\{x\in\mathbb R;\ x^2=-1\}=\emptyset$ \ — žádné reálné číslo nemá záporný čtverec.\\
+d) $\{1,2,2,3\}=\{3,2,1\}$ \ — tytéž prvky (\Mv1).
+\proc{почему $\{\emptyset\}\ne\emptyset$? Сколько элементов у множества $\{\emptyset\}$?}
+\end{priklad}
+
+\begin{tedty}{1}
+Vypište výčtem a určete počet prvků: \ a) $\{x\in\mathbb N;\ x^2<20\}$;\quad b) $\{x\in\mathbb Z;\ -3<x\le1\}$;\quad c) $\{x\in\mathbb N;\ x \text{ dělí } 12\}$;\quad d) $\{x\in\mathbb R;\ x^2-5x+6=0\}$.
+\end{tedty}
+
+\begin{priklad}{2}{podmnožiny}
+$A=\{a,b,c\}$, $n=3$: \ $2^3=8$ podmnožin (\Mv3): \ $\emptyset,\ \{a\},\ \{b\},\ \{c\},\ \{a,b\},\ \{a,c\},\ \{b,c\},\ \{a,b,c\}$.\\
+Neprázdných vlastních je $2^3-2=6$ (bez $\emptyset$ a bez $A$).\\
+Pozor na znaky: \ $a\in A$, \ $\{a\}\subseteq A$, \ ale $\{a\}\notin A$ \ (prvky $A$ jsou písmena, ne množiny).
+\proc{почему пустое множество — подмножество любого множества, но не всегда его элемент?}
+\end{priklad}
+
+\begin{tedty}{2}
+a) Kolik podmnožin má $\{1,2,3,4,5\}$?\quad b) Kolik neprázdných vlastních podmnožin má množina všech přirozených dělitelů čísla $12$?\\
+c) Pravda, nebo ne: \ $2\in\{1,2\}$; \ $\{2\}\in\{1,2\}$; \ $\{2\}\subseteq\{1,2\}$; \ $\emptyset\in\{1,2\}$; \ $\emptyset\subseteq\{1,2\}$?\quad d) Kolik prvků má množina s $64$ podmnožinami?
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: TŘI PASTI}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item \textbf{$\in$ или $\subseteq$.} Элемент «лежит в» множестве: $1\in\{1,2\}$. Множество «входит в» множество: $\{1\}\subseteq\{1,2\}$. Записи $\{1\}\in\{1,2\}$ и $1\subseteq\{1,2\}$ неверны.
+\item \textbf{Ноль.} В чешских учебниках и тестах $\mathbb N=\{1,2,3,\dots\}$, а с нулём — $\mathbb N_0$. Ошибка в нуле меняет ответ «сколько элементов».
+\item \textbf{Знак $\subset$.} В чешской школе $A\subset B$ часто значит просто «podmnožina» (равенство допустимо). Если важно $A\ne B$, в задаче будет написано «vlastní podmnožina».
+\end{itemize}
+\end{tabbox}
+
+\section{Blok II: Operace s množinami}
+
+\begin{objevna}{B}{A, nebo B, nebo obojí?}
+Ze základní množiny $U=\{1,2,\dots,10\}$ vezměme sudá čísla $A=\{2,4,6,8,10\}$ a násobky tří $B=\{3,6,9\}$. Která čísla jsou v $A$ nebo v $B$? Která v obou? Která v $A$, ale ne v $B$? Která nejsou v $A$?
+\end{objevna}
+
+\begin{vzorec}{M4}{definice: slova «nebo», «a zároveň», «ne»}
+\textbf{Sjednocení}: \ $A\cup B=\{x;\ x\in A \text{ nebo } x\in B\}$ \ (aspoň v jedné z množin)\\
+\textbf{Průnik}: \ $A\cap B=\{x;\ x\in A \text{ a zároveň } x\in B\}$; \quad je-li $A\cap B=\emptyset$, množiny jsou \textbf{disjunktní}\\
+\textbf{Rozdíl}: \ $A\setminus B=\{x;\ x\in A \text{ a } x\notin B\}$ \quad (obecně $A\setminus B\ne B\setminus A$)\\
+\textbf{Doplněk} do základní množiny $U$: \ $A'=U\setminus A$
+\end{vzorec}
+
+{\centering
+\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+\foreach \dx/\lab/\k in {0/{A\cup B}/1,5.2/{A\cap B}/2,10.4/{A\setminus B}/3,15.6/{A'}/4} {
+ \begin{scope}[xshift=\dx cm]
+ \draw[pecgrey] (-2.3,-1.5) rectangle (2.3,1.5);
+ \ifcase\k\or
+  \fill[pecteal!35] (-0.6,0) circle (1.1); \fill[pecteal!35] (0.6,0) circle (1.1);
+ \or
+  \begin{scope}\clip (-0.6,0) circle (1.1); \fill[pecteal!35] (0.6,0) circle (1.1); \end{scope}
+ \or
+  \begin{scope}\clip (-0.6,0) circle (1.1); \fill[pecteal!35,even odd rule] (-0.6,0) circle (1.1) (0.6,0) circle (1.1); \end{scope}
+ \or
+  \fill[pecteal!35,even odd rule] (-2.3,-1.5) rectangle (2.3,1.5) (-0.6,0) circle (1.1);
+ \fi
+ \draw[pecteal,thick] (-0.6,0) circle (1.1);
+ \ifnum\k<4 \draw[pecamber!90!black,thick] (0.6,0) circle (1.1); \fi
+ \node at (-1.15,0.95) {$A$}; \ifnum\k<4 \node at (1.2,0.95) {$B$};\fi
+ \node[below] at (0,-1.5) {$\lab$};
+ \end{scope}}
+\end{tikzpicture}\par}
+
+\begin{vzorec}{M5}{z M4 (de Morganova pravidla)}
+$(A\cup B)'=A'\cap B'$, \qquad $(A\cap B)'=A'\cup B'$, \qquad $A\setminus B=A\cap B'$
+\end{vzorec}
+\begin{dukaz}
+$x\in(A\cup B)'$ $\Leftrightarrow$ $x$ не лежит ни в $A$, ни в $B$ $\Leftrightarrow$ $x\in A'$ и $x\in B'$. Второе: $x\notin A\cap B$ $\Leftrightarrow$ $x$ не лежит хотя бы в одном из них $\Leftrightarrow$ $x\in A'\cup B'$. Третье: «в $A$ и не в $B$» — это «в $A$ и в $B'$». На языке слов: отрицание «или» — это «и», отрицание «и» — это «или».
+\end{dukaz}
+
+\begin{priklad}{3}{operace}
+$U=\{1,\dots,10\}$, \ $A=\{2,4,6,8,10\}$, \ $B=\{3,6,9\}$ \ (Objevná B):\\
+$A\cup B=\{2,3,4,6,8,9,10\}$, \ $A\cap B=\{6\}$, \ $A\setminus B=\{2,4,8,10\}$, \ $B\setminus A=\{3,9\}$, \ $A'=\{1,3,5,7,9\}$.\\
+Kontrola \Mv5: \ $(A\cup B)'=\{1,5,7\}$ \ a \ $A'\cap B'=\{1,3,5,7,9\}\cap\{1,2,4,5,7,8,10\}=\{1,5,7\}$. \ok
+\proc{почему $A\setminus B\ne B\setminus A$? Когда они всё-таки равны?}
+\end{priklad}
+
+\begin{tedty}{3}
+$U=\{1,\dots,12\}$, \ $A$ — přirození dělitelé čísla $12$, \ $B$ — lichá čísla z $U$. Určete $A\cup B$, $A\cap B$, $A\setminus B$, $B'$ a počet prvků $(A\cap B)'$.
+\end{tedty}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: VYHLEDÁVAČ UMÍ MNOŽINY}
+Поисковики, библиотечные каталоги и базы данных работают на операциях \Mv4. Запрос «kočka AND pes» — пересечение (страницы, где есть оба слова), «kočka OR pes» — объединение, «kočka NOT pes» (или «kočka -pes») — разность. Каталог товаров с фильтрами «цена до 500» и «в наличии» — тоже пересечение.\\
+\textbf{Вопросы классу} (вдвоём, 3 минуты): поисковик нашёл «kočka» на 500 млн страниц, «pes» — на 800 млн, «kočka AND pes» — на 200 млн. 1) Сколько страниц найдёт «kočka OR pes»? 2) А «kočka NOT pes»? 3) Почему «kočka OR pes» — не $1300$ млн?
+\end{tabbox}
+
+\needspace{12\baselineskip}
+\section{Blok III: Intervaly}
+
+\begin{vzorec}{M6}{definice}
+$\mathbb N=\{1,2,3,\dots\}$ \ ($0\notin\mathbb N$; \ s nulou $\mathbb N_0$), \ $\mathbb Z$ celá, \ $\mathbb Q$ racionální (zlomky $\frac pq$), \ $\mathbb R$ reálná čísla; \ $\mathbb N\subseteq\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R$.\\[2pt]
+\textbf{Intervaly} ($a<b$): \ $(a;b)=\{x\in\mathbb R;\ a<x<b\}$ — \textbf{otevřený}, \ $\langle a;b\rangle=\{x;\ a\le x\le b\}$ — \textbf{uzavřený};\\
+$\langle a;b)$, $(a;b\rangle$ — polouzavřené; \ $(a;\infty)=\{x;\ x>a\}$, \ $(-\infty;b\rangle=\{x;\ x\le b\}$; \ u $\pm\infty$ vždy kulatá závorka.
+\end{vzorec}
+
+\begin{priklad}{4}{operace s intervaly}
+$A=(-2;3\rangle$, \ $B=\langle1;5)$. \ Nakreslíme oba na osu:\\
+$A\cup B=(-2;5)$, \quad $A\cap B=\langle1;3\rangle$, \quad $A\setminus B=(-2;1)$, \quad $B\setminus A=(3;5)$.
+\proc{почему у $A\setminus B$ правый конец — круглая скобка? А почему у $B\setminus A$ левый конец круглый?}
+\end{priklad}
+
+\begin{tedty}{4}
+$A=\langle-3;2)$, \ $B=(0;4\rangle$: \ určete $A\cup B$, $A\cap B$, $A\setminus B$. \ Kolik celých čísel leží v $(-2{,}5;3\rangle$?
+\end{tedty}
+
+\section{Blok IV: Kolik prvků má sjednocení?}
+
+\begin{objevna}{D}{Kdo je započítán dvakrát?}
+Vraťte se k úvodní anketě: $|A|=20$, $|B|=15$, $|A\cap B|=8$. Kolik je $|A\cup B|$? Proč nestačí sečíst $|A|+|B|$? Zkuste uhodnout vzorec pro tři množiny.
+\end{objevna}
+
+\begin{vzorec}{M7}{z M4 (princip inkluze a exkluze)}
+$|A\cup B|=|A|+|B|-|A\cap B|$ \qquad (konečné množiny)
+\end{vzorec}
+\begin{dukaz}
+В сумме $|A|+|B|$ каждый элемент, лежащий только в $A$ или только в $B$, посчитан один раз, а элемент из $A\cap B$ — дважды. Вычитаем $|A\cap B|$ — каждый элемент объединения посчитан ровно один раз.
+\end{dukaz}
+
+\begin{minipage}[t]{0.62\linewidth}
+\begin{vzorec}{M8}{z M7}
+$|A\cup B\cup C|=|A|+|B|+|C|$\\
+\hspace*{3.6em}$-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$
+\end{vzorec}
+\begin{dukaz}
+Возьмём элемент, лежащий ровно в $k$ из трёх множеств. В первой строке он посчитан $k$ раз, в попарных пересечениях вычтен столько раз, сколько пар из его множеств: $k=1$: $1-0+0=1$; $k=2$: $2-1+0=1$; $k=3$: $3-3+1=1$. Каждый элемент объединения посчитан ровно один раз.
+\end{dukaz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{2pt}
+\centering
+\begin{tikzpicture}[scale=0.66,font=\scriptsize]
+\draw[pecgrey] (-2.5,-2.25) rectangle (2.5,2.05);
+\draw[pecteal,thick] (-0.6,0.35) circle (1.25); \draw[pecamber!90!black,thick] (0.6,0.35) circle (1.25); \draw[pecred!80!black,thick] (0,-0.65) circle (1.25);
+\node at (-1.2,0.75) {18}; \node at (1.2,0.75) {15}; \node at (0,-1.35) {20};
+\node at (0,0.95) {7}; \node at (-0.72,-0.5) {12}; \node at (0.72,-0.5) {10}; \node at (0,0.05) {\bfseries 8};
+\node[pecteal] at (-1.95,1.65) {M 45}; \node[pecamber!90!black] at (1.95,1.65) {F 40}; \node[pecred!80!black] at (1.75,-1.85) {I 50};
+\node at (-2.1,-1.85) {10};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Příklad 6: oblasti vyplňujeme od středu\par}
+\end{minipage}
+
+{\small\textbf{Словарь задач.} «Alespoň jeden (z $A$, $B$)» — $A\cup B$; \ «oba, obojí» — $A\cap B$; \ «ani jeden» — $(A\cup B)'$; \ «nejvýše jeden» — $(A\cap B)'$; \ «právě jeden» — $|A|+|B|-2|A\cap B|$; \ «jen $A$» — $A\setminus B$.\par}
+
+\begin{priklad}{5}{dvě množiny}
+Ze 40 studentů se 25 učí angličtinu, 18 němčinu a 7 ani jeden z jazyků. \ Aspoň jeden jazyk: $40-7=33$; \ \Mv7: $33=25+18-|A\cap N|$ $\Rightarrow$ \textbf{oba jazyky 10}.\\
+Jen angličtinu $25-10=15$, jen němčinu $8$; \ právě jeden $15+8=23$; \ nejvýše jeden $40-10=30$.
+\proc{почему «nejvýše jeden» — это 30, а не 23? Кто ещё попадает в «не больше одного»?}
+\end{priklad}
+
+\begin{priklad}{6}{tři množiny}
+Ze 100 studentů chodí 45 na matematiku (M), 40 na fyziku (F), 50 na informatiku (I); M i F 15, M i I 20, F i I 18, všechny tři 8. Kolik nechodí nikam?\\
+\Mv8: $|M\cup F\cup I|=45+40+50-15-20-18+8=90$ \ $\Rightarrow$ \ nikam \textbf{10}.\\
+Diagram od středu: všechny tři 8; jen M a F $15-8=7$, jen M a I $12$, jen F a I $10$; jen M $45-7-12-8=18$, jen F $15$, jen I $20$. Součet oblastí $90$. \ok
+\proc{почему диаграмму заполняют изнутри, начиная с $|M\cap F\cap I|$?}
+\end{priklad}
+
+\begin{tedty}{5}
+a) Ve třídě je 30 žáků: 17 hraje fotbal, 12 florbal, 5 obojí. Kolik nehraje nic? Kolik hraje právě jeden sport?\\
+b) Z 50 lidí pije 30 čaj, 25 kávu a 10 nepije ani jedno. Kolik pije čaj i kávu?
+\end{tedty}
+
+\begin{tedty}{6}
+Ze 60 turistů navštívilo Prahu 35, Brno 28, Olomouc 20; Prahu a Brno 12, Prahu a Olomouc 9, Brno a Olomouc 7, všechna tři města 4. Kolik turistů nebylo v žádném z měst? Kolik bylo jen v Praze?
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: TŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «$\{x\in\mathbb N;\ x<4\}=\{0,1,2,3\}$.»\\
+\textbf{Jana:} «Množina $\{a,b,c\}$ má $2^3=8$ vlastních podmnožin.»\\
+\textbf{Lukáš:} «Ve třídě 28 žáků umí anglicky a 15 německy, takže ve třídě je $28+15=43$ žáků.»\\[2pt]
+Найдите ошибку в каждом решении и укажите формулу (\Mv{…}), которая её исправляет.
+\end{tabbox}
+
+\section{Úlohy}
+
+\begin{uloha}{Úloha 1: Výčet prvků\vlastni}
+$\{x\in\mathbb Z;\ -2<x\le3\}=$
+\optsT{$\{-2,-1,0,1,2,3\}$}{$\{-1,0,1,2\}$}{$\{0,1,2,3\}$}{$\{-2,-1,0,1,2\}$}{$\{-1,0,1,2,3\}$}
+\end{uloha}
+\begin{uloha}{Úloha 2: Počet podmnožin\vlastni}
+Kolik podmnožin má množina $\{a,b,c,d\}$?
+\opts{$8$}{$15$}{$16$}{$14$}{$4$}
+\end{uloha}
+\begin{uloha}{Úloha 3: Prvek, nebo podmnožina?\vlastni}
+Pro $A=\{1,2,3\}$ platí
+\opts{$\{1\}\in A$}{$1\subseteq A$}{$\emptyset\in A$}{$\{1,3\}\subseteq A$}{$\{1,4\}\subseteq A$}
+\end{uloha}
+\begin{uloha}{Úloha 4: Doplněk sjednocení\vlastni}
+$U=\{1,\dots,8\}$, \ $A=\{1,2,3,4\}$, \ $B=\{3,4,5,6\}$. \ Pak $(A\cup B)'=$
+\opts{$\{7,8\}$}{$\{1,2,5,6\}$}{$\{3,4\}$}{$\{5,6,7,8\}$}{$\emptyset$}
+\end{uloha}
+\begin{uloha}{Úloha 5: Rozdíl\vlastni}
+Pro $A=\{1,2,3,4,5\}$ a $B=\{4,5,6\}$ je $A\setminus B=$
+\opts{$\{6\}$}{$\{1,2,3\}$}{$\{1,2,3,6\}$}{$\{4,5\}$}{$\{1,2,3,4,5,6\}$}
+\end{uloha}
+\begin{uloha}{Úloha 6: Průnik intervalů\vlastni}
+$\langle-1;4)\cap(2;6\rangle=$
+\opts{$(2;4)$}{$\langle2;4\rangle$}{$(2;4\rangle$}{$\langle-1;6\rangle$}{$\langle-1;2\rangle$}
+\end{uloha}
+\begin{uloha}{Úloha 7: Doplněk intervalu\vlastni}
+Doplněk intervalu $\langle1;3)$ v $\mathbb R$ je
+\optsT{$(-\infty;1\rangle\cup(3;\infty)$}{$(1;3\rangle$}{$(-\infty;1)\cup(3;\infty)$}{$(-\infty;1)\cup\langle3;\infty)$}{$(-\infty;1\rangle\cup\langle3;\infty)$}
+\end{uloha}
+\begin{uloha}{Úloha 8: Obojí\vlastni}
+Ve skupině 35 lidí 20 lyžuje, 18 bruslí a 6 nedělá ani jedno. Kolik lidí lyžuje i bruslí?
+\opts{$9$}{$3$}{$6$}{$12$}{$29$}
+\end{uloha}
+\begin{uloha}{Úloha 9: Právě jeden\vlastni}
+Z 50 studentů má 32 fyziku, 27 chemii a 12 oba předměty. Kolik studentů má právě jeden z předmětů?
+\opts{$47$}{$35$}{$59$}{$3$}{$20$}
+\end{uloha}
+\begin{uloha}{Úloha 10: Tři kroužky\vlastni}
+Z 50 dětí 23 plave, 25 jezdí na kole a 20 běhá; plave i jezdí 10, plave i běhá 8, jezdí i běhá 9, všechny tři sporty dělají 4. Kolik dětí nedělá žádný z těchto sportů?
+\opts{$0$}{$9$}{$1$}{$4$}{$5$}
+\end{uloha}
+
+\nadpis{Úlohy z přijímacích testů}
+{\small Условия — дословно из тестов VŠE. Сначала переведите слова «alespoň», «nejvýše» на язык множеств, нарисуйте диаграмму, неизвестное — $x$.\par}
+
+\begin{uloha}{Úloha 11 --- VŠE, vzor přijímacích zkoušek A, katedra matematiky (úloha 9)}
+Mezi učiteli proběhla anketa ohledně využívání MS Teams a Zoom při online výuce. Ze získaných dat se zjistilo, že alespoň jeden z těchto programů využívá 250 vyučujících. Maximálně jeden z těchto programů využívá 240 učitelů. MS Teams využívá 130 učitelů a Zoom používá 150 učitelů. Počet vyučujících, kteří nepoužívají žádný z těchto programů, leží v intervalu
+\begin{tvrzeni}[a]
+\item $\langle0;9\rangle$
+\item $\langle10;20\rangle$
+\item $\langle21;30\rangle$
+\item $\langle31;40\rangle$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 12 --- VŠE, vzorový test pro přijímací zkoušky z matematiky -- FMV (příklad 14)}
+O skupině 32 zaměstnanců máme následující informace ve vztahu k ovládání programu MS Teams a tvorbě kontingenčních tabulek. 24 zaměstnanců má alespoň jednu z těchto dovedností. 25 zaměstnanců má nejvýše jednu z nich. MS Teams ovládá o 7 více zaměstnanců, než je počet těch, co umí vytvářet kontingenční tabulky. Kolik minimálně členů musí mít tým, který bude náhodně vytvořený z této skupiny, aby byla jistota, že v týmu bude člen, který umí vytvářet kontingenční tabulky?
+\begin{tvrzeni}[a]
+\item $13$
+\item $21$
+\item $24$
+\item $19$
+\item Žádná z předchozích možností.
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VŠE v Praze — Vzor přijímacích zkoušek A (katedra matematiky), úloha 9 (vse.cz); Vzorový test pro přijímací zkoušky z matematiky -- FMV, příklad 14 (táž úloha i ve vzorových testech FFÚ a FPH a FIS) (vse.cz). Historie: G. Cantor (teorie množin, 1874), J. Venn (diagramy, 1880), A. De Morgan (1847).}
+
+\needspace{14\baselineskip}
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+$x\in A$ prvek; \ $A\subseteq B$ podmnožina; \ $|A|$ počet prvků\\
+$\emptyset\subseteq A$, \ $A\subseteq A$; \ $A=B$ $\Leftrightarrow$ $A\subseteq B$ a $B\subseteq A$\\
+$n$ prvků: $2^n$ podmnožin, neprázdných vlastních $2^n-2$\\
+$A\cup B$: v $A$ nebo v $B$; \ $A\cap B$: v $A$ i v $B$\\
+$A\setminus B$: v $A$, ne v $B$; \ $A'=U\setminus A$\\
+$(A\cup B)'=A'\cap B'$, \ $(A\cap B)'=A'\cup B'$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+$\mathbb N=\{1,2,3,\dots\}$, $0\notin\mathbb N$; \ $\mathbb N\subseteq\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R$\\
+$(a;b)$ bez krajů, $\langle a;b\rangle$ s kraji; u $\infty$ kulatá závorka\\
+$|A\cup B|=|A|+|B|-|A\cap B|$\\
+Tři množiny: $+$ jednotlivé, $-$ dvojice, $+$ trojice\\
+Alespoň jeden: $A\cup B$; ani jeden: $(A\cup B)'$\\
+Právě jeden: $|A|+|B|-2|A\cap B|$; Venn od středu
+\end{minipage}
+\end{tabbox}
+
+\needspace{14\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & задавать множества, различать $\in$ и $\subseteq$, считать подмножества (\Mv1–\Mv3) & примеры 1–2 $\to$ úlohy 1–3\\
+\zaskrtni & находить объединение, пересечение, разность, дополнение (\Mv4, \Mv5) & пример 3 $\to$ úlohy 4, 5\\
+\zaskrtni & записывать интервалы и действовать с ними (\Mv6) & пример 4 $\to$ úlohy 6, 7\\
+\zaskrtni & переводить «alespoň / nejvýše / právě» и решать задачи на диаграммы Венна (\Mv7, \Mv8) & примеры 5–6 $\to$ úlohy 8–12\\
+\end{tabularx}
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 1 dostanete na samostatném listu. Příště: téma 3 „Rovnice (lineární, kvadratické, soustava rovnic)“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+množina & множество & doplněk & дополнение \\
+prvek & элемент & disjunktní množiny & непересекающиеся множества \\
+podmnožina & подмножество & číselný obor & числовое множество \\
+vlastní podmnožina & собственное подмножество & otevřený / uzavřený interval & открытый / замкнутый промежуток \\
+prázdná množina & пустое множество & Vennův diagram & диаграмма Венна \\
+sjednocení & объединение & alespoň jeden & хотя бы один \\
+průnik & пересечение & nejvýše jeden & не более одного \\
+rozdíl & разность & právě jeden & ровно один \\
+\bottomrule
+\end{tabularx}}
+
+\needspace{14\baselineskip}
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к úlohám 1–12 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Rozcvička & a) ne (v české škole $\mathbb N=\{1,2,\dots\}$); b) ano, $\frac13$; c) ne; d) $-3$ a $\sqrt9=3$.\\
+Objevné A, B, D & A) $1,2,3,4$ — nula ne; dvojciferné násobky 25: $25,50,75$ — tři; výběry z $\{a,b\}$: $\emptyset,\{a\},\{b\},\{a,b\}$ — čtyři. \ B) $A\cup B=\{2,3,4,6,8,9,10\}$, oba $\{6\}$, jen $A$: $\{2,4,8,10\}$, mimo $A$: $\{1,3,5,7,9\}$. \ D) $27$; průnik je započítán dvakrát.\\
+Teď ty 1–2 & 1) a) $\{1,2,3,4\}$, 4; b) $\{-2,-1,0,1\}$, 4; c) $\{1,2,3,4,6,12\}$, 6; d) $\{2,3\}$, 2. \ 2) a) $32$; b) dělitelů je 6: $2^6-2=62$; c) pravda, ne, pravda, ne, pravda; d) $6$.\\
+Teď ty 3 & $A=\{1,2,3,4,6,12\}$, $B=\{1,3,5,7,9,11\}$: $A\cup B=\{1,2,3,4,5,6,7,9,11,12\}$, $A\cap B=\{1,3\}$, $A\setminus B=\{2,4,6,12\}$, $B'=\{2,4,6,8,10,12\}$, $|(A\cap B)'|=10$.\\
+Mat. pauza & 1) $500+800-200=1100$ mil. (\Mv7); 2) $500-200=300$ mil.; 3) stránky s oběma slovy by byly započítány dvakrát.\\
+Teď ty 4 & $A\cup B=\langle-3;4\rangle$, $A\cap B=(0;2)$, $A\setminus B=\langle-3;0\rangle$; celých čísel šest ($-2,\dots,3$).\\
+Teď ty 5–6 & 5) a) aspoň jeden $17+12-5=24$, nic $6$; právě jeden $12+7=19$; b) $30+25-40=15$. \ 6) $35+28+20-12-9-7+4=59$: jeden turista; jen Praha $35-12-9+4=18$.\\
+Najdi chybu & Petr: $0\notin\mathbb N$, správně $\{1,2,3\}$ (\Mv6). Jana: vlastních je $2^3-1=7$ — bez samotné $A$ (\Mv3). Lukáš: žáci s oběma jazyky jsou započítáni dvakrát; $|A\cup N|=28+15-|A\cap N|$, a navíc mohou být žáci bez jazyka (\Mv7).\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–12]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 E & $-2$ ne ($-2<x$), $3$ ano & 7 D & závorky na koncích se mění\\
+2 C & $2^4$ & 8 A & $29=20+18-x$\\
+3 D & A, B, C — záměna $\in$ a $\subseteq$ & 9 B & $20+15$; A — aspoň jeden\\
+4 A & $A\cup B=\{1,\dots,6\}$ & 10 E & $23+25+20-10-8-9+4=45$\\
+5 B & prvky $A$, které nejsou v $B$ & 11 b & oba $130+150-250=30$; všech $240+30=270$; žádný $20$\\
+6 A & krajní body $2$ a $4$ nepatří & 12 b & oba $7$; $|T|+|K|=31$, $|K|=12$; bez tabulek $20$, tým $21$\\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом (точно, Python): \texttt{check\_01.py}.
+\end{ucitel}
+
+\end{document}
