@@ -7447,7 +7447,7 @@
    30
   ],
   "body": "Rovnice kružnice se středem v bodě $[2,-3]$ a poloměrem $r=3$ je",
-  "sol": "",
+  "sol": "Středová rovnice $(x-m)^2+(y-n)^2=r^2$ pro $m=2$, $n=-3$, $r=3$: $(x-2)^2+(y+3)^2=9$.",
   "type": "mc",
   "opts": [
    "$(x-2)^2+(y+3)^2=9$",
@@ -7513,7 +7513,7 @@
    2
   ],
   "body": "Jak lze přepsat výraz $a^{1/3}b^{-4}$?",
-  "sol": "",
+  "sol": "$a^{1/3}=\\sqrt[3]a$ a $b^{-4}=\\dfrac1{b^4}$, součin je $\\dfrac{\\sqrt[3]a}{b^4}$.",
   "type": "mc",
   "opts": [
    "$\\frac{\\sqrt[4]b}{a^3}$",
@@ -7581,7 +7581,7 @@
    9
   ],
   "body": "Graf funkce $f(x)=2^{x-3}+1$ je oproti grafu funkce $y=2^x$ posunutý",
-  "sol": "",
+  "sol": "$x-3$ v exponentu posouvá graf o 3 doprava, $+1$ za mocninou o 1 nahoru.",
   "type": "mc",
   "opts": [
    "o 3 nahoru a o 1 doleva",
@@ -7947,7 +7947,7 @@
    30
   ],
   "body": "Rovnice kružnice se středem v bodě $[-1,2]$ a poloměrem $r=2$ je",
-  "sol": "",
+  "sol": "Středová rovnice $(x-m)^2+(y-n)^2=r^2$ pro $m=-1$, $n=2$, $r=2$: $(x+1)^2+(y-2)^2=4$.",
   "type": "mc",
   "opts": [
    "$(x-1)^2+(y+2)^2=2$",
@@ -8013,7 +8013,7 @@
    2
   ],
   "body": "Jak lze přepsat výraz $a^{-2}(b^3+1)^{1/3}$?",
-  "sol": "",
+  "sol": "$a^{-2}=\\dfrac1{a^2}$ a $(b^3+1)^{1/3}=\\sqrt[3]{b^3+1}$. Pozor: $\\sqrt[3]{b^3+1}\\ne b+1$, odmocninu součtu nelze rozdělit.",
   "type": "mc",
   "opts": [
    "$\\frac{\\sqrt[3]{b^3+1}}{a^2}$",
@@ -8081,7 +8081,7 @@
    9
   ],
   "body": "Graf funkce $f(x)=2^{x+1}+3$ je oproti grafu funkce $y=2^x$ posunutý",
-  "sol": "",
+  "sol": "$x+1$ v exponentu posouvá graf o 1 doleva, $+3$ za mocninou o 3 nahoru.",
   "type": "mc",
   "opts": [
    "o 1 nahoru a o 3 doleva",
@@ -8415,7 +8415,7 @@
    2
   ],
   "body": "Jak lze přepsat výraz $x^{\\frac13}(x+1)^{-2}$?",
-  "sol": "",
+  "sol": "$x^{\\frac13}=\\sqrt[3]x$ a $(x+1)^{-2}=\\dfrac1{(x+1)^2}$, součin je $\\dfrac{\\sqrt[3]x}{(x+1)^2}$. Záporný exponent znamená převrácenou hodnotu, ne znaménko minus.",
   "type": "mc",
   "opts": [
    "$-\\sqrt[3]x\\cdot(x+1)^2$",
@@ -8647,7 +8647,7 @@
    9
   ],
   "body": "Ze zadaných funkcí vyberte tu, jejíž graf vznikne z grafu funkce $y=3^x$ posunutím o 1 nahoru a o 2 doleva.",
-  "sol": "",
+  "sol": "Posunutí o 2 doleva: místo $x$ píšeme $x+2$. Posunutí o 1 nahoru: přičteme $1$. Vyjde $y=3^{x+2}+1$.",
   "type": "mc",
   "opts": [
    "$y=3^{x-2}+1$",
@@ -8680,7 +8680,7 @@
    12
   ],
   "body": "Jestliže $5^x=3$, pak",
-  "sol": "",
+  "sol": "Z definice logaritmu: $5^x=3\\Leftrightarrow x=\\log_53$.",
   "type": "mc",
   "opts": [
    "$x=\\log_35$",
@@ -8879,7 +8879,7 @@
    2
   ],
   "body": "Jak lze přepsat výraz $x^{-2}(x-1)^{\\frac13}$ ?",
-  "sol": "",
+  "sol": "$x^{-2}=\\dfrac1{x^2}$ a $(x-1)^{\\frac13}=\\sqrt[3]{x-1}$, součin je $\\dfrac{\\sqrt[3]{x-1}}{x^2}$.",
   "type": "mc",
   "opts": [
    "$\\frac{\\sqrt[3]{x-1}}{x^2}$",
@@ -9111,7 +9111,7 @@
    9
   ],
   "body": "Ze zadaných funkcí vyberte tu, jejíž graf vznikne z grafu funkce $y=2^x$ posunutím o 2 doprava a o 3 dolů.",
-  "sol": "",
+  "sol": "Posunutí o 2 doprava: místo $x$ píšeme $x-2$. Posunutí o 3 dolů: odečteme $3$. Vyjde $y=2^{x-2}-3$.",
   "type": "mc",
   "opts": [
    "$y=2^{x-2}-3$",
@@ -9144,7 +9144,7 @@
    12
   ],
   "body": "Jestliže $3^x=2$, pak",
-  "sol": "",
+  "sol": "Z definice logaritmu: $3^x=2\\Leftrightarrow x=\\log_32$.",
   "type": "mc",
   "opts": [
    "$x=\\log_23$",
@@ -10309,7 +10309,7 @@
    27
   ],
   "body": "Přímky $p\\colon x-2=0$ a $q\\colon y-2=0$ se protínají v bodě",
-  "sol": "",
+  "sol": "Na $p$ je $x=2$, na $q$ je $y=2$, průsečík je $[2,2]$.",
   "type": "mc",
   "opts": [
    "$[-2,-2]$",
@@ -14698,7 +14698,7 @@
    34
   ],
   "body": "Střed kružnice trojúhelníku opsané leží v průsečíku",
-  "sol": "",
+  "sol": "Střed kružnice opsané má stejnou vzdálenost od všech vrcholů. Body stejně vzdálené od dvou vrcholů leží na ose strany, střed je tedy průsečík os stran.",
   "type": "mc",
   "opts": [
    "os stran",
@@ -14918,7 +14918,7 @@
    11
   ],
   "body": "Řešením nerovnice $2^x>1$ jsou právě všechna $x\\in\\mathbf R$, pro která platí:",
-  "sol": "",
+  "sol": "$2^x>2^0$. Základ $2>1$, funkce je rostoucí, nerovnost se zachová: $x>0$. (Možnost c je $x>\\log_22=1$.)",
   "type": "mc",
   "opts": [
    "$x>2$",
@@ -15247,7 +15247,7 @@
    2
   ],
   "body": "Je-li $a>0;\\ b>0;\\ a\\neq b$, pak $\\left(a^{\\frac12}-b^{\\frac12}\\right)^{-1}=$",
-  "sol": "",
+  "sol": "$a^{\\frac12}=\\sqrt a$, $b^{\\frac12}=\\sqrt b$ a exponent $-1$ znamená převrácenou hodnotu celého rozdílu: $\\dfrac1{\\sqrt a-\\sqrt b}$ (jmenovatel není nula, protože $a\\neq b$).",
   "type": "mc",
   "opts": [
    "$\\dfrac1{\\sqrt a-\\sqrt b}$",
@@ -15355,7 +15355,7 @@
    9
   ],
   "body": "Křivka o rovnici $y=(x-2)(x+3)$ protíná osu x v bodech",
-  "sol": "",
+  "sol": "Na ose x je $y=0$: $(x-2)(x+3)=0$, tedy $x_1=2$ a $x_2=-3$.",
   "type": "mc",
   "opts": [
    "$x_1=-2;x_2=3$",
@@ -15570,7 +15570,7 @@
    16
   ],
   "body": "Komplexní číslo $\\cos\\pi+i\\cdot\\sin\\pi$ je rovno",
-  "sol": "",
+  "sol": "$\\cos\\pi=-1$ a $\\sin\\pi=0$, tedy $-1+i\\cdot0=-1$.",
   "type": "mc",
   "opts": [
    "$1$",
@@ -15606,7 +15606,7 @@
    11
   ],
   "body": "Je-li $\\left(\\dfrac32\\right)^x=1$, pak $x=$",
-  "sol": "",
+  "sol": "$1=\\left(\\dfrac32\\right)^0$ a exponenciální funkce je prostá, proto $x=0$.",
   "type": "mc",
   "opts": [
    "$1$",
@@ -15750,7 +15750,7 @@
    0
   ],
   "body": "$\\dfrac{xy}{x^2-y^2}\\cdot\\left(\\dfrac xy-\\dfrac yx\\right)=$",
-  "sol": "",
+  "sol": "$\\dfrac xy-\\dfrac yx=\\dfrac{x^2-y^2}{xy}$, součin je $\\dfrac{xy}{x^2-y^2}\\cdot\\dfrac{x^2-y^2}{xy}=1$.",
   "type": "mc",
   "opts": [
    "$\\dfrac{xy}{x-y}$",
@@ -16150,7 +16150,7 @@
    34
   ],
   "body": "Střed kružnice trojúhelníku vepsané leží v průsečíku",
-  "sol": "",
+  "sol": "Střed kružnice vepsané má stejnou vzdálenost od všech stran. Body uvnitř úhlu stejně vzdálené od jeho ramen leží na ose úhlu, střed je tedy průsečík os vnitřních úhlů.",
   "type": "mc",
   "opts": [
    "os stran",
@@ -16330,7 +16330,7 @@
    11
   ],
   "body": "Je-li $\\left(\\dfrac23\\right)^x=1$, pak $x=$",
-  "sol": "",
+  "sol": "$1=\\left(\\dfrac23\\right)^0$ a exponenciální funkce je prostá, proto $x=0$.",
   "type": "mc",
   "opts": [
    "$1$",
@@ -16838,7 +16838,7 @@
    34
   ],
   "body": "Čtyřúhelník, jehož úhlopříčky se půlí a jsou na sebe kolmé, je",
-  "sol": "",
+  "sol": "Úhlopříčky se půlí, je to rovnoběžník. Jsou-li navíc kolmé, jsou všechny strany stejně dlouhé, je to kosočtverec. (Obdélník obecně nemá kolmé úhlopříčky, u deltoidu se obecně nepůlí obě.)",
   "type": "mc",
   "opts": [
    "obdélník",
@@ -16874,7 +16874,7 @@
    14
   ],
   "body": "$(\\cos x-\\sin x)^2=$",
-  "sol": "",
+  "sol": "$\\cos^2x-2\\sin x\\cos x+\\sin^2x=1-2\\sin x\\cos x=1-\\sin2x$.",
   "type": "mc",
   "opts": [
    "$1-\\sin2x$",
@@ -16910,7 +16910,7 @@
    14
   ],
   "body": "$\\sin^2\\alpha-\\cos^2\\alpha=$",
-  "sol": "",
+  "sol": "$\\cos2\\alpha=\\cos^2\\alpha-\\sin^2\\alpha$, proto $\\sin^2\\alpha-\\cos^2\\alpha=-\\cos2\\alpha$.",
   "type": "mc",
   "opts": [
    "$1$",
@@ -17057,7 +17057,7 @@
    11
   ],
   "body": "Řešeními nerovnice $3^{x-2}\\le1$ jsou právě všechna $x\\in\\mathbf R$, pro která platí",
-  "sol": "",
+  "sol": "$3^{x-2}\\le3^0$. Základ $3>1$, nerovnost se zachová: $x-2\\le0$, tedy $x\\le2$.",
   "type": "mc",
   "opts": [
    "$x\\ge0$",
@@ -17095,7 +17095,7 @@
    20
   ],
   "body": "$n$-tý člen geometrické posloupnosti $a_1=4;q=3$ je",
-  "sol": "",
+  "sol": "$a_n=a_1\\cdot q^{n-1}=4\\cdot3^{n-1}$. Kontrola: $a_1=4\\cdot3^0=4$.",
   "type": "mc",
   "opts": [
    "$a_n=\\left(\\dfrac43\\right)^n$",
@@ -17602,7 +17602,7 @@
    22
   ],
   "body": "Kolika způsoby lze rozesadit 22 studentů na 22 míst v učebně?",
-  "sol": "",
+  "sol": "Jde o pořadí 22 různých studentů na 22 místech, tedy o permutace: $22\\cdot21\\cdots2\\cdot1=22!$.",
   "type": "mc",
   "opts": [
    "$2^{22}$",
@@ -17711,7 +17711,7 @@
    12
   ],
   "body": "Definičním oborem funkce $y=3\\log(x+2)$ je množina všech $x\\in\\mathbf R$, pro která platí",
-  "sol": "",
+  "sol": "Argument logaritmu musí být kladný: $x+2>0$, tedy $x>-2$.",
   "type": "mc",
   "opts": [
    "$x>0$",
@@ -17819,7 +17819,7 @@
    0
   ],
   "body": "$\\dfrac{a^2-b^2}{(a+b)^2}\\cdot\\dfrac{3a+3b}{4a-4b}=$",
-  "sol": "",
+  "sol": "$\\dfrac{(a-b)(a+b)}{(a+b)^2}\\cdot\\dfrac{3(a+b)}{4(a-b)}=\\dfrac34$.",
   "type": "mc",
   "opts": [
    "$\\dfrac{a+b}{a-b}$",
@@ -18252,7 +18252,7 @@
    14
   ],
   "body": "Pro všechny přípustné hodnoty platí $1+\\operatorname{cotg}^2\\alpha=$",
-  "sol": "",
+  "sol": "$1+\\dfrac{\\cos^2\\alpha}{\\sin^2\\alpha}=\\dfrac{\\sin^2\\alpha+\\cos^2\\alpha}{\\sin^2\\alpha}=\\dfrac1{\\sin^2\\alpha}$.",
   "type": "mc",
   "opts": [
    "$\\dfrac1{\\sin^2\\alpha}$",
@@ -18361,7 +18361,7 @@
    12
   ],
   "body": "Definičním oborem funkce $y=\\dfrac12\\log(3-x)$ je množina všech $x\\in\\mathbf R$, pro které platí:",
-  "sol": "",
+  "sol": "Argument logaritmu musí být kladný: $3-x>0$, tedy $x<3$. Koeficient $\\dfrac12$ definiční obor nemění.",
   "type": "mc",
   "opts": [
    "$x>0$",
@@ -18612,7 +18612,7 @@
    14
   ],
   "body": "Výraz $1-\\cos2x$ lze upravit na tvar",
-  "sol": "",
+  "sol": "$\\cos2x=1-2\\sin^2x$, proto $1-\\cos2x=2\\sin^2x$.",
   "type": "mc",
   "opts": [
    "$0$",
@@ -18829,7 +18829,7 @@
    32
   ],
   "body": "Rovnice $y=\\dfrac1{x-1}$ je rovnicí",
-  "sol": "",
+  "sol": "Je to lineární lomená funkce (graf $y=\\dfrac1x$ posunutý o 1 doprava), jejím grafem je hyperbola s asymptotami $x=1$ a $y=0$.",
   "type": "mc",
   "opts": [
    "elipsy",
@@ -18901,7 +18901,7 @@
    35
   ],
   "body": "Množina všech bodů v prostoru stejně vzdálených od dvou různých pevných bodů je",
-  "sol": "",
+  "sol": "V rovině je to osa úsečky, v prostoru rovina kolmá na spojnici obou bodů, která prochází jejím středem: rovina souměrnosti úsečky.",
   "type": "mc",
   "opts": [
    "osa souměrnosti",
@@ -19115,7 +19115,7 @@
    13
   ],
   "body": "Je-li $\\log_3x<1$, pak",
-  "sol": "",
+  "sol": "Podmínka: $x>0$. $\\log_3x<\\log_33$ a základ $3>1$, proto $x<3$. Dohromady $0<x<3$.",
   "type": "mc",
   "opts": [
    "$x<1$",
@@ -19329,7 +19329,7 @@
    14
   ],
   "body": "Výraz $1-\\sin2x$ lze upravit na tvar",
-  "sol": "",
+  "sol": "$1-\\sin2x=\\sin^2x+\\cos^2x-2\\sin x\\cos x=(\\sin x-\\cos x)^2$.",
   "type": "mc",
   "opts": [
    "$0$",
@@ -19402,7 +19402,7 @@
    2
   ],
   "body": "Je-li $x>0;\\ y>0$, pak $\\left(x^{\\frac12}+y^{\\frac12}\\right)^{-1}=$",
-  "sol": "",
+  "sol": "$x^{\\frac12}=\\sqrt x$, $y^{\\frac12}=\\sqrt y$ a exponent $-1$ znamená převrácenou hodnotu celého součtu: $\\dfrac1{\\sqrt x+\\sqrt y}$. Není to součet převrácených hodnot: pro $x=y=1$ vyjde $\\dfrac12$, ne $2$.",
   "type": "mc",
   "opts": [
    "$\\dfrac1{\\sqrt x+\\sqrt y}$",
@@ -19474,7 +19474,7 @@
    7
   ],
   "body": "Řešením nerovnice $|x-3|\\ge0$ jsou právě všechna $x$ taková, že",
-  "sol": "",
+  "sol": "Absolutní hodnota je vždy nezáporná, nerovnice $|x-3|\\ge0$ tedy platí pro každé $x\\in\\mathbf R$.",
   "type": "mc",
   "opts": [
    "$x>3$",
@@ -19579,7 +19579,7 @@
    34
   ],
   "body": "Kruh, čtverec a rovnostranný trojúhelník mají stejný obsah. Nejmenší obvod má:",
-  "sol": "",
+  "sol": "Pro obsah $S$ je obvod kruhu $2\\sqrt{\\pi S}\\approx3{,}54\\sqrt S$, čtverce $4\\sqrt S$, trojúhelníku $\\dfrac{6\\sqrt S}{\\sqrt[4]3}\\approx4{,}56\\sqrt S$. Nejmenší obvod má kruh.",
   "type": "mc",
   "opts": [
    "kruh",
@@ -19723,7 +19723,7 @@
    16
   ],
   "body": "Číslo komplexně sdružené k $z=3-4i$ je $\\overline z=$",
-  "sol": "",
+  "sol": "U komplexně sdruženého čísla se změní jen znaménko imaginární části: $\\overline{3-4i}=3+4i$.",
   "type": "mc",
   "opts": [
    "$-3-4i$",
@@ -19795,7 +19795,7 @@
    20
   ],
   "body": "$n$-tý člen geometrické posloupnosti $a_1=3;q=4$ je",
-  "sol": "",
+  "sol": "$a_n=a_1\\cdot q^{n-1}=3\\cdot4^{n-1}$. Kontrola: $a_1=3\\cdot4^0=3$.",
   "type": "mc",
   "opts": [
    "$a_n=\\left(\\dfrac43\\right)^n$",
@@ -19976,7 +19976,7 @@
    14
   ],
   "body": "Nejmenší perioda funkce $y=\\operatorname{cotg}2x$ je",
-  "sol": "",
+  "sol": "Funkce $\\operatorname{cotg}x$ má nejmenší periodu $\\pi$; pro $\\operatorname{cotg}2x$ je to $\\dfrac\\pi2$.",
   "type": "mc",
   "opts": [
    "$3\\pi$",
@@ -20120,7 +20120,7 @@
    7
   ],
   "body": "Řešením nerovnice $|x-3|\\le0$ jsou právě všechna $x$ taková, že",
-  "sol": "",
+  "sol": "Absolutní hodnota nemůže být záporná, takže musí platit $|x-3|=0$, tedy $x=3$.",
   "type": "mc",
   "opts": [
    "$x>3$",
@@ -20262,7 +20262,7 @@
    14
   ],
   "body": "Pro všechny přípustné hodnoty platí $1+\\operatorname{tg}^2\\alpha=$",
-  "sol": "",
+  "sol": "$1+\\dfrac{\\sin^2\\alpha}{\\cos^2\\alpha}=\\dfrac{\\cos^2\\alpha+\\sin^2\\alpha}{\\cos^2\\alpha}=\\dfrac1{\\cos^2\\alpha}$.",
   "type": "mc",
   "opts": [
    "$\\dfrac1{\\sin^2\\alpha}$",
@@ -20514,7 +20514,7 @@
    0
   ],
   "body": "$\\dfrac{a^2-b^2}{a^3-b^3}=$",
-  "sol": "",
+  "sol": "$\\dfrac{(a-b)(a+b)}{(a-b)(a^2+ab+b^2)}=\\dfrac{a+b}{a^2+ab+b^2}$.",
   "type": "mc",
   "opts": [
    "$\\dfrac1{a-b}$",
@@ -20622,7 +20622,7 @@
    14
   ],
   "body": "Nejmenší perioda funkce $y=\\operatorname{tg}2x$ je",
-  "sol": "",
+  "sol": "Funkce $\\operatorname{tg}x$ má nejmenší periodu $\\pi$; pro $\\operatorname{tg}2x$ je to $\\dfrac\\pi2$.",
   "type": "mc",
   "opts": [
    "$3\\pi$",
@@ -20766,7 +20766,7 @@
    7
   ],
   "body": "Nerovnice $\\sqrt{x^2}-1<0$ má řešení",
-  "sol": "",
+  "sol": "$\\sqrt{x^2}=|x|$, takže nerovnice říká $|x|<1$. Zápis $x<1$ nestačí: pro $x=-2$ je $\\sqrt4-1=1>0$.",
   "type": "mc",
   "opts": [
    "$|x|<1$",
@@ -20802,7 +20802,7 @@
    3
   ],
   "body": "Rovnice $(2x-10)\\left(x+\\dfrac12\\right)=0$ má kořeny:",
-  "sol": "",
+  "sol": "Součin je nula, když je nula aspoň jeden činitel: $2x-10=0\\Rightarrow x=5$, nebo $x+\\dfrac12=0\\Rightarrow x=-\\dfrac12$.",
   "type": "mc",
   "opts": [
    "$10;\\ 1$",
@@ -20838,7 +20838,7 @@
    32
   ],
   "body": "Rovnice $y^2-x^2-1=0$ je rovnicí",
-  "sol": "",
+  "sol": "Po úpravě $y^2-x^2=1$. Kvadratické členy mají opačná znaménka, je to hyperbola (s hlavní osou v ose y).",
   "type": "mc",
   "opts": [
    "hyperboly",
@@ -20910,7 +20910,7 @@
    35
   ],
   "body": "Rovina je jednoznačně určena",
-  "sol": "",
+  "sol": "Dvě různoběžky mají společný bod a leží právě v jedné rovině. Dvěma body, jednou přímkou nebo dvěma totožnými přímkami prochází nekonečně mnoho rovin, mimoběžky v jedné rovině neleží.",
   "type": "mc",
   "opts": [
    "dvěma různými body",
@@ -21121,7 +21121,7 @@
    0
   ],
   "body": "Při průchodu skleněnou deskou ztrácí světelný paprsek pětinu energie. Při průchodu pěti těmito deskami mu zůstane",
-  "sol": "",
+  "sol": "Za každou deskou zůstanou $\\dfrac45$ energie, za pěti deskami $\\left(\\dfrac45\\right)^5\\approx0{,}33$ původní energie.",
   "type": "mc",
   "opts": [
    "$\\dfrac12$ energie",
@@ -21229,7 +21229,7 @@
    7
   ],
   "body": "Řešeními nerovnice $|x^2-16|<0$ jsou právě všechna $x$, pro která je",
-  "sol": "",
+  "sol": "Absolutní hodnota je vždy nezáporná, ostrá nerovnice $|x^2-16|<0$ proto nemá řešení (ani pro $x=\\pm4$, kde je $0<0$ nepravda).",
   "type": "mc",
   "opts": [
    "$x>4$",
@@ -24159,7 +24159,7 @@
    35
   ],
   "body": "Určete délku tělesové úhlopříčky krychle o hraně $a$.",
-  "sol": "",
+  "sol": "Úhlopříčka stěny je $a\\sqrt2$, tělesová úhlopříčka $u=\\sqrt{(a\\sqrt2)^2+a^2}=\\sqrt{3a^2}=a\\sqrt3$.",
   "type": "mc",
   "opts": [
    "$a$",
@@ -24564,7 +24564,7 @@
    28
   ],
   "body": "Určete rovnici přímky $b$, která je rovnoběžná s přímkou $a:\\ 3x+4y=12$ a prochází bodem $A=[1;0]$.",
-  "sol": "",
+  "sol": "Rovnoběžka má stejný normálový vektor: $3x+4y+c=0$. Dosadíme $A=[1;0]$: $3+c=0$, $c=-3$.",
   "type": "mc",
   "opts": [
    "$3x-3=0$",

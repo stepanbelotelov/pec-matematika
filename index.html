@@ -270,7 +270,7 @@ footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-a
   if (window.fetch) fetch("assets/news.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).then(function (items) {
     if (!Array.isArray(items)) return;
     Object.keys(KEY).forEach(function (line) {
-      var ok = function (i) { return i && i.title && i.date; }, byDate = function (a, b) { return a.date < b.date ? 1 : -1; };
+      var ok = function (i) { return i && i.title && i.date; }, byDate = function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; };
       // сначала новость своей линии («Открыта тема 16»), иначе общая
       var it = items.filter(function (i) { return ok(i) && i.line === line; }).sort(byDate)[0] || items.filter(function (i) { return ok(i) && i.line === "all"; }).sort(byDate)[0];
       var box = document.getElementById("live-" + KEY[line]); if (!it || !box) return;
