@@ -1062,6 +1062,29 @@ body.has-dock { padding-bottom: 0 }
   .line-vse .topnav .to-home .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 }
 .bignum::before { content: attr(data-n) } /* крупный номер — украшение: номер темы текстом стоит рядом */
+
+/* ===== Масштаб страниц на телефоне и планшете: щипок, двойное касание, кнопки «− / +» ===== */
+.pages.zoomed { grid-template-columns: minmax(100%, max-content); justify-items: start; overscroll-behavior: contain }
+.pages.zoomed canvas { width: calc(var(--fit) * var(--z)); max-width: none; margin-inline: auto }
+.vzoom { display: none; flex: 0 0 0; position: relative; z-index: 2 }
+@media (max-width: 760px), (pointer: coarse) {
+  .pages { touch-action: pan-x pan-y } /* щипок и двойное касание обрабатывает просмотрщик: страница перерисовывается чётко */
+  .vzoom { display: block }
+}
+@media (min-width: 761px), (orientation: landscape) and (max-height: 500px) { .vzoom { order: -1; align-self: flex-end } } /* панель сбоку: кнопки в левом нижнем углу документа */
+.vz-box { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--paper); box-shadow: 0 8px 24px -10px rgba(0,0,0,.6); transition: opacity .18s, visibility .18s }
+.viewer.split .vz-box { bottom: 10px }
+.viewer.split .vz-box .pct { display: none } /* рядом с ответами места мало */
+.vz-box.off:not(:focus-within) { opacity: 0; visibility: hidden }
+.vz-box button { appearance: none; border: 0; background: transparent; color: var(--fg); width: 46px; height: 46px; font: 500 22px/1 var(--f-body); cursor: pointer; touch-action: manipulation }
+.vz-box button + button { border-left: 1px solid var(--line) }
+.vz-box .pct { width: 62px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums }
+.viewer.split .vz-box button { width: 40px; height: 40px }
+.vz-box button:disabled { color: var(--muted); opacity: .5; cursor: default }
+.vz-box button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: 999px }
+.line-cvut .vz-box, .line-cvut .vz-box button:focus-visible { border-radius: 0 }
+.line-cvut .vz-box { border-color: var(--line-hi) } .line-cvut .vz-box button { font-family: var(--f-mono) }
+@media (prefers-reduced-motion: reduce) { .vz-box { transition: none } }
 </style>
 
 </head><body><!--BODY-->
@@ -1123,6 +1146,7 @@ body.has-dock { padding-bottom: 0 }
   </div>
   <div class="vmain">
     <div class="pages" id="pages" tabindex="0" role="region" aria-label="Страницы документа — листаются стрелками, PageDown и пробелом"></div>
+    <div class="vzoom"><div class="vz-box" id="vz-box" role="group" aria-label="Масштаб страницы"><button type="button" id="vz-out" aria-label="Мельче">−</button><button type="button" class="pct" id="vz-pct">100%</button><button type="button" id="vz-in" aria-label="Крупнее">+</button></div></div>
     <aside class="vside" id="vside" hidden aria-label="Ответы к домашнему заданию">
       <div class="vside-h"><b>Ваши ответы</b><span>ДЗ остаётся открытым слева — листайте и отмечайте</span></div>
       <div class="vside-body" id="vsbody"></div>
@@ -3169,6 +3193,103 @@ function updatePageLabel() {
 }
 pagesEl.addEventListener("scroll", () => requestAnimationFrame(updatePageLabel), { passive: true });
 
+/* ---- масштаб страниц: щипок, двойное касание, «− / +» ---- */
+// Меняется только ширина страниц (CSS), прокрутка родная. Крупно перерисовываются лишь видимые страницы: все сразу не помещаются в память телефона.
+const Zoom = (() => {
+  const MAX = 4, STEPS = [1, 1.25, 1.5, 2, 2.5, 3, 4], AREA = 9e6; // AREA — предел точек на одну страницу
+  const box = $("vz-box"), bOut = $("vz-out"), bPct = $("vz-pct"), bIn = $("vz-in");
+  let z = 1, pages = [], timer = 0, busy = false, quiet = 0, lastTop = 0;
+  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+  const fit = () => { const s = getComputedStyle(pagesEl); return Math.min(pagesEl.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), 860); };
+  const usable = () => getComputedStyle(box.parentNode).display !== "none";
+  function paint() {
+    pagesEl.style.setProperty("--fit", fit() + "px"); pagesEl.style.setProperty("--z", z);
+    pagesEl.classList.toggle("zoomed", z > 1);
+    bPct.textContent = Math.round(z * 100) + "%"; bPct.setAttribute("aria-label", `Масштаб ${Math.round(z * 100)} процентов. Вернуть страницу целиком`);
+    bPct.disabled = bOut.disabled = z <= 1; bIn.disabled = z >= MAX;
+  }
+  // точка документа под (x, y) остаётся на месте
+  function set(nz, x, y) {
+    nz = Math.min(MAX, Math.max(1, nz)); if (Math.abs(nz - 1) < .04) nz = 1;
+    const r = pagesEl.getBoundingClientRect();
+    if (x == null) { x = r.left + pagesEl.clientWidth / 2; y = r.top + pagesEl.clientHeight / 2; }
+    let c = null, best = Infinity;
+    pagesEl.querySelectorAll("canvas").forEach((k) => { const q = k.getBoundingClientRect(), d = y < q.top ? q.top - y : y > q.bottom ? y - q.bottom : 0; if (d < best) { best = d; c = k; } });
+    const a = c && c.getBoundingClientRect(), fx = a ? (x - a.left) / a.width : 0, fy = a ? (y - a.top) / a.height : 0;
+    z = nz; quiet = Date.now() + 250; paint();
+    if (c) { const b = c.getBoundingClientRect(); pagesEl.scrollLeft += b.left + fx * b.width - x; pagesEl.scrollTop += b.top + fy * b.height - y; }
+    lastTop = pagesEl.scrollTop; later();
+  }
+  const step = (d) => { const n = d > 0 ? STEPS.find((s) => s > z + .02) : [...STEPS].reverse().find((s) => s < z - .02); set(n || (d > 0 ? MAX : 1)); };
+  // двойное касание: вдвое крупнее, строка начинается у края экрана (поля листа прячем); ещё раз — страница целиком
+  function tap2(x, y) {
+    if (z > 1) { set(1, x, y); return; }
+    set(2, x, y);
+    const c = pagesEl.querySelector("canvas"); if (!c) return;
+    const r = pagesEl.getBoundingClientRect(), a = c.getBoundingClientRect(), pad = a.width * .085;
+    pagesEl.scrollLeft += x < r.left + pagesEl.clientWidth / 2 ? a.left + pad - r.left : a.right - pad - (r.left + pagesEl.clientWidth);
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(sharpen, 160); }
+  async function sharpen() {
+    if (busy) { later(); return; }
+    busy = true; const token = renderToken;
+    try {
+      const r = pagesEl.getBoundingClientRect(), base = fit() * dpr(), jobs = [];
+      for (const p of pages) {
+        const c = p.canvas, q = c.getBoundingClientRect(); if (!q.width) continue;
+        const seen = q.bottom > r.top - 40 && q.top < r.bottom + 40;
+        const want = Math.floor(Math.min(q.width * dpr(), Math.sqrt(AREA * q.width / q.height)));
+        if (seen && c.width < want * .95) jobs.push([p, want]); else if (!seen && c.width > base * 1.3) jobs.unshift([p, base]); // сначала освободить память
+      }
+      for (const [p, w] of jobs) {
+        const vp = p.page.getViewport({ scale: w / p.page.getViewport({ scale: 1 }).width }), n = el("canvas");
+        n.width = Math.floor(vp.width); n.height = Math.floor(vp.height); n.dataset.p = p.canvas.dataset.p; n.setAttribute("aria-label", p.canvas.getAttribute("aria-label"));
+        await p.page.render({ canvasContext: n.getContext("2d"), viewport: vp }).promise;
+        if (token !== renderToken) return;
+        const old = p.canvas; old.replaceWith(n); p.canvas = n; old.width = old.height = 0;
+      }
+    } catch (e) { /* осталась прежняя, менее чёткая страница */ } finally { busy = false; }
+  }
+  // щипок
+  let pin = null, t0 = null, last = null;
+  const mid = (t) => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 });
+  pagesEl.addEventListener("touchstart", (e) => {
+    if (!usable()) return;
+    if (e.touches.length === 2) { const m = mid(e.touches); pin = { ...m, z }; t0 = last = null; }
+    else if (e.touches.length === 1) { const t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY, at: Date.now() }; } else pin = t0 = null;
+  }, { passive: true });
+  pagesEl.addEventListener("touchmove", (e) => {
+    if (pin && e.touches.length === 2) {
+      if (e.cancelable) e.preventDefault();
+      const m = mid(e.touches);
+      pagesEl.scrollLeft -= m.x - pin.x; pagesEl.scrollTop -= m.y - pin.y; pin.x = m.x; pin.y = m.y;
+      set(pin.z * m.d / pin.d, m.x, m.y);
+    } else if (t0 && Math.hypot(e.touches[0].clientX - t0.x, e.touches[0].clientY - t0.y) > 12) t0 = null;
+  }, { passive: false });
+  pagesEl.addEventListener("touchend", (e) => {
+    if (pin) { if (e.touches.length < 2) pin = null; return; }
+    if (!t0 || e.touches.length || Date.now() - t0.at > 300) { t0 = last = null; return; }
+    if (last && t0.at - last.at < 320 && Math.hypot(t0.x - last.x, t0.y - last.y) < 36) { if (e.cancelable) e.preventDefault(); last = null; tap2(t0.x, t0.y); }
+    else last = t0;
+    box.classList.remove("off"); t0 = null;
+  }, { passive: false });
+  pagesEl.addEventListener("touchcancel", () => { pin = t0 = last = null; });
+  pagesEl.addEventListener("gesturestart", (e) => { if (usable()) e.preventDefault(); }); // iPhone: не увеличивать весь экран вместо страницы
+  // кнопки не закрывают текст: при чтении вниз прячутся, при касании или прокрутке вверх возвращаются
+  pagesEl.addEventListener("scroll", () => {
+    later(); const top = pagesEl.scrollTop, d = top - lastTop;
+    if (Date.now() < quiet || pin) { lastTop = top; return; }
+    if (Math.abs(d) > 10) { box.classList.toggle("off", d > 0); lastTop = top; }
+  }, { passive: true });
+  bIn.addEventListener("click", () => step(1)); bOut.addEventListener("click", () => step(-1)); bPct.addEventListener("click", () => set(1));
+  if (window.ResizeObserver) new ResizeObserver(() => { if (pagesEl.clientWidth) { quiet = Date.now() + 250; paint(); later(); } }).observe(pagesEl);
+  return {
+    reset() { z = 1; pages = []; pagesEl.scrollLeft = 0; lastTop = 0; box.classList.remove("off"); paint(); },
+    add(page, canvas) { pages.push({ page, canvas }); },
+    tip() { try { if (!usable() || localStorage.getItem("pec-zoom-tip")) return; localStorage.setItem("pec-zoom-tip", "1"); } catch (e) { return; } toast("Мелко? Коснитесь страницы дважды или разведите пальцы."); },
+  };
+})();
+
 // первый визит сразу по ссылке на лекцию: офлайн-режим включается уже после загрузки файла — как только он готов, сохраняем открытое
 const offlineQueue = new Set();
 function keepOffline(path) {
@@ -3196,7 +3317,7 @@ async function openDoc(kind, n, side = false) {
   $("viewer").hidden = false;
   document.body.style.overflow = "hidden";
   pagesEl.focus({ preventScroll: true }); // Space / PageDown scroll the document instead of pressing ×
-  pagesEl.replaceChildren(); pagesEl.scrollTop = 0;
+  pagesEl.replaceChildren(); pagesEl.scrollTop = 0; Zoom.reset();
   const st = el("div", "status", "Загружаю…"); pagesEl.append(st);
   keepOffline(doc.path);
   const token = ++renderToken;
@@ -3222,7 +3343,9 @@ async function openDoc(kind, n, side = false) {
       c.dataset.p = i; c.setAttribute("aria-label", "Страница " + i);
       pagesEl.append(c);
       await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-      if (i === 1) updatePageLabel();
+      if (token !== renderToken) return;
+      Zoom.add(page, c);
+      if (i === 1) { updatePageLabel(); Zoom.tip(); }
       if (kind === "du" && keyPage === null) {
         try {
           const txt = (await page.getTextContent()).items.map((it) => it.str).join(" ");
