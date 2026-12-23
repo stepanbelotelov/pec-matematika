@@ -252,7 +252,7 @@ footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; display: gr
 .esol { font-size: 14px; line-height: 1.7; background: var(--bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto }
 @media (max-width: 560px) { .examcta { grid-template-columns: 1fr } }
 .sheet.wide { width: min(780px, 100%) }
-.etask { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; scroll-margin-top: 12px }
+.etask { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; scroll-margin-top: 12px; min-width: 0 }
 .etask .eh { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline }
 .etask .eh b { font-family: var(--f-display); font-size: 17px }
 .etask .eh span { font-size: 12px; color: var(--muted) }
@@ -260,6 +260,7 @@ footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; display: gr
 .eopts { display: grid; gap: 8px }
 .eopt { appearance: none; text-align: left; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: 400 15px/1.5 var(--f-body); cursor: pointer; min-height: 44px }
 .eopt .L { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; font: 700 14px/1 var(--f-display); background: var(--accent-bg); color: var(--accent) }
+.eopt > span:last-child { min-width: 0; overflow-x: auto; padding-bottom: 8px; margin-bottom: -8px } /* длинный вариант не растягивает карточку шире экрана */
 .eopt[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
 .eopt[aria-pressed="true"] .L { background: var(--accent); color: var(--paper) }
 .eopt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
@@ -456,7 +457,7 @@ mtable[rowlines^="solid"][columnlines^="solid"]:not([rowlines*="none"]):not([col
 .pb-res:focus { outline: none }
 .pb-res:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
 /* дроби в вариантах и решениях не обрезаются снизу */
-.pb-task .eopt > span:last-child, .pb-open-a, .pb-esol { padding-bottom: 6px; margin-bottom: -6px }
+.pb-task .eopt > span:last-child, .pb-open-a, .pb-esol { padding-bottom: 8px; margin-bottom: -8px }
 .line-cvut .pb-fold { border-radius: 0 }
 .line-cvut .pb-fold > summary { font-family: var(--f-mono); font-size: 13px }
 /* VŠE: модуль — обычная плитка сетки (не полоса во всю ширину), кнопка как у соседних плиток */
@@ -472,9 +473,9 @@ mtable[rowlines^="solid"][columnlines^="solid"]:not([rowlines*="none"]):not([col
 .pb-task math { font-family: "Noto Sans Math", math; }
 mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin: 0 0.04em; }
 .pb-task .m.pb-f { display: inline-block; padding: 0 6px; margin: 0 1px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); white-space: nowrap; line-height: 1.5; vertical-align: baseline; color: var(--fg) }
-.pb-task .pb-fgroup { display: grid; gap: 8px; justify-items: start; margin: 8px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); overflow-x: auto; color: var(--fg) }
+.pb-task .pb-fgroup { display: grid; gap: 8px; justify-items: start; margin: 8px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--fg) 4%, var(--paper)); overflow-x: auto; overflow-y: hidden; color: var(--fg) }
 .pb-task .pb-fgroup .m { display: inline; white-space: normal } /* длинная формула переносится в местах, которые расставляет typeset (после =, <, запятой) */
-.pb-task .m.pb-f { max-width: 100%; overflow-x: auto; vertical-align: middle }
+.pb-task .m.pb-f { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 2px; vertical-align: middle }
 .pb-task .pb-fgroup math { math-style: normal; font-size: 1.12em }
 .pb-task .pb-fgroup .pb-punct { margin-left: 1px }
 .pb-task .eopts.pb-short { grid-template-columns: repeat(var(--pbn, 4), minmax(0, 1fr)) }
@@ -529,7 +530,7 @@ mrow.kx-ol { border-top: 0.065em solid currentColor; padding-top: 0.08em; margin
 .pc-gate.off .pc-node { opacity: .55; cursor: default }
 .pc-fin .pc-node { background: var(--fg); color: var(--bg); cursor: default; box-shadow: none }
 /* дополнительная тема: «кольцо» вместо заливки (сильнее правил линий: 4 класса) */
-.pc-st.pc-done.pc-side .pc-node { background: var(--paper); color: var(--fg); border: 2px dashed var(--accent); box-shadow: none }
+.pc-st.pc-done.pc-extra .pc-node { background: var(--paper); color: var(--fg); border: 2px dashed var(--accent); box-shadow: none }
 .pc-side-note { font-style: italic }
 /* точки между станциями: идут по изгибу пути, пройденный отрезок окрашен */
 .pc-trail { position: relative; height: 58px; pointer-events: none }
@@ -1035,6 +1036,7 @@ body.has-dock { padding-bottom: 0 }
 }
 /* iPhone SE: от логотипа остаётся значок, чтобы «Тема недели →» не переносилась */
 @media (max-width: 340px) { .line-vse .logo { font-size: 0; gap: 0 } }
+.bignum::before { content: attr(data-n) } /* крупный номер — украшение: номер темы текстом стоит рядом */
 </style>
 
 </head><body><!--BODY-->
@@ -1188,15 +1190,16 @@ function mathPieces(tex) {
 }
 function typeset(root) {
   root.querySelectorAll(".m[data-tex]").forEach((s) => {
-    const tex = s.dataset.tex;
+    const tex = s.dataset.tex.replace(/(\\,)\^/g, "$1{}^"); // «5\,^\circ»: KaTeX не ставит степень без основания
     try {
       if (!window.katex) throw 0;
-      // банк задач: дроби полного размера (\displaystyle) и переносы длинных формул — иначе на телефоне мелко и уезжает вбок
-      if (s.closest(".pb-task")) {
+      // задачи (экзамен, срез, разминка, банк): длинные формулы переносятся — иначе на телефоне уезжают вбок; в банке ещё и дроби полного размера (\displaystyle)
+      if (s.closest(".etask")) {
+        const ds = s.closest(".pb-task") ? "\\displaystyle " : "";
         const parts = mathPieces(tex); s.textContent = "";
         parts.forEach((p, k) => {
           const sub = document.createElement("span"); sub.className = "mpart";
-          katex.render("\\displaystyle " + p.replace(/\u0001$/, ""), sub, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
+          katex.render(ds + p.replace(/\u0001$/, ""), sub, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
           s.append(sub); if (k < parts.length - 1) s.append(/\u0001$/.test(p) ? " " : "​");
         });
       } else katex.render(tex, s, { output: "mathml", throwOnError: false, macros: { ...KX_MACROS } });
@@ -1345,7 +1348,8 @@ const scoreLabel = (s) => (s.answered < s.total ? `${s.right}/${s.answered} · �
 // keyboard users can scroll wide formulas in task cards
 function kbScroll(root) {
   if (!root || !root.querySelectorAll) return;
-  root.querySelectorAll(".ebody, .esol, .card").forEach((e) => { if (e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0) { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Листается вбок"); } });
+  const boxes = [...root.querySelectorAll(".ebody, .esol, .card, .m, .pb-fgroup, .pb-open-a")].filter((e) => !e.closest("button") && /auto|scroll/.test(getComputedStyle(e).overflowX));
+  boxes.forEach((e) => { if (e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0) { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Листается вбок"); } });
 }
 // a link to a topic or file that is not on the site yet
 function missingTopic(n, kind, exists) {
@@ -2030,7 +2034,7 @@ function pbMathFix2(root) {
     if (PB_FN.test(mi.textContent) && p && p.tagName.toLowerCase() === "mn") { const sp = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mspace"); sp.setAttribute("width", "0.17em"); mi.before(sp); }
   });
 }
-function pbTypeset(root) { typeset(root); pbMathFix(root); pbMathFix2(root); }
+function pbTypeset(root) { typeset(root); pbMathFix(root); pbMathFix2(root); setTimeout(() => kbScroll(root), 300); } // ширина окончательна только после правок формул и шрифтов
 
 function pbCard(t, onChange) {
   const card = el("article", "etask pb-task"); card.id = "pb-" + t.id;
@@ -2367,7 +2371,7 @@ function renderWeek() {
   if (!w) { w = el("div"); w.id = "week"; host.prepend(w); }
   w.className = "wk " + (IS_CVUT ? "hud" : "tile");
   w.replaceChildren();
-  const big = el("div", "bignum", String(latest.n).padStart(2, "0")); big.setAttribute("aria-hidden", "true");
+  const big = el("div", "bignum"); big.dataset.n = String(latest.n).padStart(2, "0"); big.setAttribute("aria-hidden", "true");
   const body = el("div");
   const month = (MONTHS.find(([, a, b]) => latest.n >= a && latest.n <= b) || [""])[0];
   body.append(el("div", "lbl", `Тема ${latest.n} · ${month}`), el("h3", latest.name.length > 28 ? "long" : null, latest.name));
@@ -2608,7 +2612,7 @@ function pcToggle(n) {
 }
 function pcStation(n, k) {
   const st = pcState(n), t = byN(n), open = (pcOpen === null ? latest.n : pcOpen) === n;
-  const row = el("div", "pc-st pc-" + st + (isSide(n) ? " pc-side" : "") + pcSide(k)); row.id = "pc-" + n; row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
+  const row = el("div", "pc-st pc-" + st + (isSide(n) ? " pc-extra" : "") + pcSide(k)); row.id = "pc-" + n; row.style.setProperty("--x", Math.sin(k * 0.85).toFixed(3));
   if (st === "done" || st === "cur") row.dataset.r = "1";
   const name = t ? t.name : PLAN[n] || "Тема " + n;
   const s = t && t.quiz ? totals(t) : null;
@@ -3140,6 +3144,13 @@ function updatePageLabel() {
 }
 pagesEl.addEventListener("scroll", () => requestAnimationFrame(updatePageLabel), { passive: true });
 
+// первый визит сразу по ссылке на лекцию: офлайн-режим включается уже после загрузки файла — как только он готов, сохраняем открытое
+const offlineQueue = new Set();
+function keepOffline(path) {
+  const sw = navigator.serviceWorker; if (!sw || sw.controller) return; // дальше файлы сохраняет сам sw.js
+  if (!offlineQueue.size) sw.addEventListener("controllerchange", () => { offlineQueue.forEach((u) => fetch(u).catch(() => {})); offlineQueue.clear(); }, { once: true });
+  offlineQueue.add(path);
+}
 async function openDoc(kind, n, side = false) {
   const t = byN(n);
   if (t && t[kind] && !$("viewer").hidden && current && current.kind === kind && current.n === n) { setSide(side); return; }
@@ -3162,6 +3173,7 @@ async function openDoc(kind, n, side = false) {
   pagesEl.focus({ preventScroll: true }); // Space / PageDown scroll the document instead of pressing ×
   pagesEl.replaceChildren(); pagesEl.scrollTop = 0;
   const st = el("div", "status", "Загружаю…"); pagesEl.append(st);
+  keepOffline(doc.path);
   const token = ++renderToken;
   if (!window.pdfjsLib) { try { await loadPdfJs(); } catch (e) {} if (token !== renderToken) return; }
   const lib = window.pdfjsLib || window["pdfjs-dist/build/pdf"];

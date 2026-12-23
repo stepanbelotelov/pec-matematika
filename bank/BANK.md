@@ -453,7 +453,7 @@ Jak lze přepsat výraz $a^{1/3}b^{-4}$?
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $\frac{\sqrt[3]a}{b^4}$
+**e** — $\frac{\sqrt[3]a}{b^4}$. $a^{1/3}=\sqrt[3]a$ a $b^{-4}=\dfrac1{b^4}$, součin je $\dfrac{\sqrt[3]a}{b^4}$.
 
 </details>
 
@@ -471,7 +471,7 @@ Jak lze přepsat výraz $a^{-2}(b^3+1)^{1/3}$?
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $\frac{\sqrt[3]{b^3+1}}{a^2}$
+**a** — $\frac{\sqrt[3]{b^3+1}}{a^2}$. $a^{-2}=\dfrac1{a^2}$ a $(b^3+1)^{1/3}=\sqrt[3]{b^3+1}$. Pozor: $\sqrt[3]{b^3+1}\ne b+1$, odmocninu součtu nelze rozdělit.
 
 </details>
 
@@ -489,7 +489,7 @@ Jak lze přepsat výraz $x^{\frac13}(x+1)^{-2}$?
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $\frac{\sqrt[3]x}{(x+1)^2}$
+**d** — $\frac{\sqrt[3]x}{(x+1)^2}$. $x^{\frac13}=\sqrt[3]x$ a $(x+1)^{-2}=\dfrac1{(x+1)^2}$, součin je $\dfrac{\sqrt[3]x}{(x+1)^2}$. Záporný exponent znamená převrácenou hodnotu, ne znaménko minus.
 
 </details>
 
@@ -507,7 +507,7 @@ Jak lze přepsat výraz $x^{-2}(x-1)^{\frac13}$ ?
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $\frac{\sqrt[3]{x-1}}{x^2}$
+**a** — $\frac{\sqrt[3]{x-1}}{x^2}$. $x^{-2}=\dfrac1{x^2}$ a $(x-1)^{\frac13}=\sqrt[3]{x-1}$, součin je $\dfrac{\sqrt[3]{x-1}}{x^2}$.
 
 </details>
 
@@ -719,7 +719,7 @@ Je-li $x>0;\ y>0$, pak $\left(x^{\frac12}+y^{\frac12}\right)^{-1}=$
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $\dfrac1{\sqrt x+\sqrt y}$
+**a** — $\dfrac1{\sqrt x+\sqrt y}$. $x^{\frac12}=\sqrt x$, $y^{\frac12}=\sqrt y$ a exponent $-1$ znamená převrácenou hodnotu celého součtu: $\dfrac1{\sqrt x+\sqrt y}$. Není to součet převrácených hodnot: pro $x=y=1$ vyjde $\dfrac12$, ne $2$.
 
 </details>
 
@@ -799,7 +799,7 @@ Je-li $a>0;\ b>0;\ a\neq b$, pak $\left(a^{\frac12}-b^{\frac12}\right)^{-1}=$
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $\dfrac1{\sqrt a-\sqrt b}$
+**a** — $\dfrac1{\sqrt a-\sqrt b}$. $a^{\frac12}=\sqrt a$, $b^{\frac12}=\sqrt b$ a exponent $-1$ znamená převrácenou hodnotu celého rozdílu: $\dfrac1{\sqrt a-\sqrt b}$ (jmenovatel není nula, protože $a\neq b$).
 
 </details>
 
@@ -1974,7 +1974,7 @@ Rovnice $(2x-10)\left(x+\dfrac12\right)=0$ má kořeny:
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $5;\ -\dfrac12$
+**e** — $5;\ -\dfrac12$. Součin je nula, když je nula aspoň jeden činitel: $2x-10=0\Rightarrow x=5$, nebo $x+\dfrac12=0\Rightarrow x=-\dfrac12$.
 
 </details>
 
@@ -3472,7 +3472,7 @@ Nerovnice $|2x-6|+|x-2|>0$ má řešení
 
 <details><summary>Ответ и решение</summary>
 
-**b** — $x\in\mathbf R$
+**b** — $x\in\mathbf R$. Absolutní hodnota je vždy nezáporná, nerovnice $|x-3|\ge0$ tedy platí pro každé $x\in\mathbf R$.
 
 </details>
 
@@ -3492,7 +3492,7 @@ Nerovnice $|2x-6|+|x-2|>0$ má řešení
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $x=3$
+**e** — $x=3$. Absolutní hodnota nemůže být záporná, takže musí platit $|x-3|=0$, tedy $x=3$.
 
 </details>
 
@@ -3512,7 +3512,7 @@ Nerovnice $\sqrt{x^2}-1<0$ má řešení
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $|x|<1$
+**a** — $|x|<1$. $\sqrt{x^2}=|x|$, takže nerovnice říká $|x|<1$. Zápis $x<1$ nestačí: pro $x=-2$ je $\sqrt4-1=1>0$.
 
 </details>
 
@@ -3532,7 +3532,7 @@ Nerovnice $\sqrt{x^2}-1<0$ má řešení
 
 <details><summary>Ответ и решение</summary>
 
-**e** — nerovnice nemá řešení
+**e** — nerovnice nemá řešení. Absolutní hodnota je vždy nezáporná, ostrá nerovnice $|x^2-16|<0$ proto nemá řešení (ani pro $x=\pm4$, kde je $0<0$ nepravda).
 
 </details>
 
@@ -4384,7 +4384,7 @@ Křivka o rovnici $y=(x-2)(x+3)$ protíná osu x v bodech
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $x_1=2;x_2=-3$
+**d** — $x_1=2;x_2=-3$. Na ose x je $y=0$: $(x-2)(x+3)=0$, tedy $x_1=2$ a $x_2=-3$.
 
 </details>
 
@@ -4404,7 +4404,7 @@ Rovnice $y=\dfrac1{x-1}$ je rovnicí
 
 <details><summary>Ответ и решение</summary>
 
-**e** — hyperboly
+**e** — hyperboly. Je to lineární lomená funkce (graf $y=\dfrac1x$ posunutý o 1 doprava), jejím grafem je hyperbola s asymptotami $x=1$ a $y=0$.
 
 </details>
 
@@ -4819,7 +4819,7 @@ Graf funkce $f(x)=2^{x-3}+1$ je oproti grafu funkce $y=2^x$ posunutý
 
 <details><summary>Ответ и решение</summary>
 
-**e** — o 3 doprava a o 1 nahoru
+**e** — o 3 doprava a o 1 nahoru. $x-3$ v exponentu posouvá graf o 3 doprava, $+1$ za mocninou o 1 nahoru.
 
 </details>
 
@@ -4837,7 +4837,7 @@ Graf funkce $f(x)=2^{x+1}+3$ je oproti grafu funkce $y=2^x$ posunutý
 
 <details><summary>Ответ и решение</summary>
 
-**c** — o 1 doleva a o 3 nahoru
+**c** — o 1 doleva a o 3 nahoru. $x+1$ v exponentu posouvá graf o 1 doleva, $+3$ za mocninou o 3 nahoru.
 
 </details>
 
@@ -4855,7 +4855,7 @@ Ze zadaných funkcí vyberte tu, jejíž graf vznikne z grafu funkce $y=3^x$ pos
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $y=3^{x+2}+1$
+**c** — $y=3^{x+2}+1$. Posunutí o 2 doleva: místo $x$ píšeme $x+2$. Posunutí o 1 nahoru: přičteme $1$. Vyjde $y=3^{x+2}+1$.
 
 </details>
 
@@ -4873,7 +4873,7 @@ Ze zadaných funkcí vyberte tu, jejíž graf vznikne z grafu funkce $y=2^x$ pos
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $y=2^{x-2}-3$
+**a** — $y=2^{x-2}-3$. Posunutí o 2 doprava: místo $x$ píšeme $x-2$. Posunutí o 3 dolů: odečteme $3$. Vyjde $y=2^{x-2}-3$.
 
 </details>
 
@@ -5189,7 +5189,7 @@ Je-li $\left(\dfrac32\right)^x=1$, pak $x=$
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $0$
+**c** — $0$. $1=\left(\dfrac32\right)^0$ a exponenciální funkce je prostá, proto $x=0$.
 
 </details>
 
@@ -5209,7 +5209,7 @@ Je-li $\left(\dfrac23\right)^x=1$, pak $x=$
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $0$
+**c** — $0$. $1=\left(\dfrac23\right)^0$ a exponenciální funkce je prostá, proto $x=0$.
 
 </details>
 
@@ -5269,7 +5269,7 @@ Je-li $\dfrac{5^x}{2^x}=\dfrac8{125}$, pak
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $x>0$
+**d** — $x>0$. $2^x>2^0$. Základ $2>1$, funkce je rostoucí, nerovnost se zachová: $x>0$. (Možnost c je $x>\log_22=1$.)
 
 </details>
 
@@ -5289,7 +5289,7 @@ Je-li $\dfrac{5^x}{2^x}=\dfrac8{125}$, pak
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $x\le2$
+**c** — $x\le2$. $3^{x-2}\le3^0$. Základ $3>1$, nerovnost se zachová: $x-2\le0$, tedy $x\le2$.
 
 </details>
 
@@ -5329,7 +5329,7 @@ Při průchodu skleněnou deskou ztrácí světelný paprsek pětinu energie. P�
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $\left(\dfrac45\right)^5$ energie
+**d** — $\left(\dfrac45\right)^5$ energie. Za každou deskou zůstanou $\dfrac45$ energie, za pěti deskami $\left(\dfrac45\right)^5\approx0{,}33$ původní energie.
 
 </details>
 
@@ -5785,7 +5785,7 @@ Jestliže $5^x=3$, pak
 
 <details><summary>Ответ и решение</summary>
 
-**b** — $x=\log_53$
+**b** — $x=\log_53$. Z definice logaritmu: $5^x=3\Leftrightarrow x=\log_53$.
 
 </details>
 
@@ -5803,7 +5803,7 @@ Jestliže $3^x=2$, pak
 
 <details><summary>Ответ и решение</summary>
 
-**b** — $x=\log_32$
+**b** — $x=\log_32$. Z definice logaritmu: $3^x=2\Leftrightarrow x=\log_32$.
 
 </details>
 
@@ -5899,7 +5899,7 @@ Definičním oborem funkce $y=\dfrac12\log(3-x)$ je množina všech $x\in\mathbf
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $x<3$
+**e** — $x<3$. Argument logaritmu musí být kladný: $3-x>0$, tedy $x<3$. Koeficient $\dfrac12$ definiční obor nemění.
 
 </details>
 
@@ -5959,7 +5959,7 @@ Definičním oborem funkce $y=3\log(x+2)$ je množina všech $x\in\mathbf R$, pr
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $x>-2$
+**e** — $x>-2$. Argument logaritmu musí být kladný: $x+2>0$, tedy $x>-2$.
 
 </details>
 
@@ -6445,7 +6445,7 @@ Je-li $\log_3x<1$, pak
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $0<x<3$
+**e** — $0<x<3$. Podmínka: $x>0$. $\log_3x<\log_33$ a základ $3>1$, proto $x<3$. Dohromady $0<x<3$.
 
 </details>
 
@@ -6668,7 +6668,7 @@ $(\cos x-\sin x)^2=$
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $1-\sin2x$
+**a** — $1-\sin2x$. $\cos^2x-2\sin x\cos x+\sin^2x=1-2\sin x\cos x=1-\sin2x$.
 
 </details>
 
@@ -6768,7 +6768,7 @@ $\sin^2\alpha-\cos^2\alpha=$
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $-\cos2\alpha$
+**d** — $-\cos2\alpha$. $\cos2\alpha=\cos^2\alpha-\sin^2\alpha$, proto $\sin^2\alpha-\cos^2\alpha=-\cos2\alpha$.
 
 </details>
 
@@ -6788,7 +6788,7 @@ Pro všechny přípustné hodnoty platí $1+\operatorname{cotg}^2\alpha=$
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $\dfrac1{\sin^2\alpha}$
+**a** — $\dfrac1{\sin^2\alpha}$. $1+\dfrac{\cos^2\alpha}{\sin^2\alpha}=\dfrac{\sin^2\alpha+\cos^2\alpha}{\sin^2\alpha}=\dfrac1{\sin^2\alpha}$.
 
 </details>
 
@@ -6808,7 +6808,7 @@ Pro všechny přípustné hodnoty platí $1+\operatorname{tg}^2\alpha=$
 
 <details><summary>Ответ и решение</summary>
 
-**b** — $\dfrac1{\cos^2\alpha}$
+**b** — $\dfrac1{\cos^2\alpha}$. $1+\dfrac{\sin^2\alpha}{\cos^2\alpha}=\dfrac{\cos^2\alpha+\sin^2\alpha}{\cos^2\alpha}=\dfrac1{\cos^2\alpha}$.
 
 </details>
 
@@ -6828,7 +6828,7 @@ Výraz $1-\cos2x$ lze upravit na tvar
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $2\sin^2x$
+**e** — $2\sin^2x$. $\cos2x=1-2\sin^2x$, proto $1-\cos2x=2\sin^2x$.
 
 </details>
 
@@ -6848,7 +6848,7 @@ Výraz $1-\sin2x$ lze upravit na tvar
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $(\sin x-\cos x)^2$
+**e** — $(\sin x-\cos x)^2$. $1-\sin2x=\sin^2x+\cos^2x-2\sin x\cos x=(\sin x-\cos x)^2$.
 
 </details>
 
@@ -6868,7 +6868,7 @@ Nejmenší perioda funkce $y=\operatorname{cotg}2x$ je
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $\dfrac\pi2$
+**d** — $\dfrac\pi2$. Funkce $\operatorname{cotg}x$ má nejmenší periodu $\pi$; pro $\operatorname{cotg}2x$ je to $\dfrac\pi2$.
 
 </details>
 
@@ -6888,7 +6888,7 @@ Nejmenší perioda funkce $y=\operatorname{tg}2x$ je
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $\dfrac\pi2$
+**d** — $\dfrac\pi2$. Funkce $\operatorname{tg}x$ má nejmenší periodu $\pi$; pro $\operatorname{tg}2x$ je to $\dfrac\pi2$.
 
 </details>
 
@@ -8034,7 +8034,7 @@ $i^{2014}=$
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $3+4i$
+**c** — $3+4i$. U komplexně sdruženého čísla se změní jen znaménko imaginární části: $\overline{3-4i}=3+4i$.
 
 </details>
 
@@ -8188,7 +8188,7 @@ Komplexní číslo $\cos\pi+i\cdot\sin\pi$ je rovno
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $-1$
+**c** — $-1$. $\cos\pi=-1$ a $\sin\pi=0$, tedy $-1+i\cdot0=-1$.
 
 </details>
 
@@ -8847,7 +8847,7 @@ $n$-tý člen geometrické posloupnosti $a_1=4;q=3$ je
 
 <details><summary>Ответ и решение</summary>
 
-**b** — $a_n=4\cdot3^{n-1}$
+**b** — $a_n=4\cdot3^{n-1}$. $a_n=a_1\cdot q^{n-1}=4\cdot3^{n-1}$. Kontrola: $a_1=4\cdot3^0=4$.
 
 </details>
 
@@ -8887,7 +8887,7 @@ $n$-tý člen geometrické posloupnosti $a_1=3;q=4$ je
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $a_n=3\cdot4^{n-1}$
+**c** — $a_n=3\cdot4^{n-1}$. $a_n=a_1\cdot q^{n-1}=3\cdot4^{n-1}$. Kontrola: $a_1=3\cdot4^0=3$.
 
 </details>
 
@@ -9220,7 +9220,7 @@ Kolika způsoby lze rozesadit 22 studentů na 22 míst v učebně?
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $22!$
+**d** — $22!$. Jde o pořadí 22 různých studentů na 22 místech, tedy o permutace: $22\cdot21\cdots2\cdot1=22!$.
 
 </details>
 
@@ -9802,7 +9802,7 @@ Určete rovnici přímky $b$, která je rovnoběžná s přímkou $a:\ 3x+4y=12$
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $3x+4y-3=0$
+**d** — $3x+4y-3=0$. Rovnoběžka má stejný normálový vektor: $3x+4y+c=0$. Dosadíme $A=[1;0]$: $3+c=0$, $c=-3$.
 
 </details>
 
@@ -10478,7 +10478,7 @@ Přímky $p\colon x-2=0$ a $q\colon y-2=0$ se protínají v bodě
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $[2,2]$
+**c** — $[2,2]$. Na $p$ je $x=2$, na $q$ je $y=2$, průsečík je $[2,2]$.
 
 </details>
 
@@ -10641,7 +10641,7 @@ Rovnice kružnice se středem v bodě $[2,-3]$ a poloměrem $r=3$ je
 
 <details><summary>Ответ и решение</summary>
 
-**a** — $(x-2)^2+(y+3)^2=9$
+**a** — $(x-2)^2+(y+3)^2=9$. Středová rovnice $(x-m)^2+(y-n)^2=r^2$ pro $m=2$, $n=-3$, $r=3$: $(x-2)^2+(y+3)^2=9$.
 
 </details>
 
@@ -10659,7 +10659,7 @@ Rovnice kružnice se středem v bodě $[-1,2]$ a poloměrem $r=2$ je
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $(x+1)^2+(y-2)^2=4$
+**d** — $(x+1)^2+(y-2)^2=4$. Středová rovnice $(x-m)^2+(y-n)^2=r^2$ pro $m=-1$, $n=2$, $r=2$: $(x+1)^2+(y-2)^2=4$.
 
 </details>
 
@@ -11044,7 +11044,7 @@ Rovnice $y^2-x^2-1=0$ je rovnicí
 
 <details><summary>Ответ и решение</summary>
 
-**a** — hyperboly
+**a** — hyperboly. Po úpravě $y^2-x^2=1$. Kvadratické členy mají opačná znaménka, je to hyperbola (s hlavní osou v ose y).
 
 </details>
 
@@ -11472,7 +11472,7 @@ Střed kružnice trojúhelníku opsané leží v průsečíku
 
 <details><summary>Ответ и решение</summary>
 
-**a** — os stran
+**a** — os stran. Střed kružnice opsané má stejnou vzdálenost od všech vrcholů. Body stejně vzdálené od dvou vrcholů leží na ose strany, střed je tedy průsečík os stran.
 
 </details>
 
@@ -11492,7 +11492,7 @@ Střed kružnice trojúhelníku vepsané leží v průsečíku
 
 <details><summary>Ответ и решение</summary>
 
-**c** — os vnitřních úhlů
+**c** — os vnitřních úhlů. Střed kružnice vepsané má stejnou vzdálenost od všech stran. Body uvnitř úhlu stejně vzdálené od jeho ramen leží na ose úhlu, střed je tedy průsečík os vnitřních úhlů.
 
 </details>
 
@@ -11512,7 +11512,7 @@ Střed kružnice trojúhelníku vepsané leží v průsečíku
 
 <details><summary>Ответ и решение</summary>
 
-**b** — kosočtverec
+**b** — kosočtverec. Úhlopříčky se půlí, je to rovnoběžník. Jsou-li navíc kolmé, jsou všechny strany stejně dlouhé, je to kosočtverec. (Obdélník obecně nemá kolmé úhlopříčky, u deltoidu se obecně nepůlí obě.)
 
 </details>
 
@@ -11570,7 +11570,7 @@ Kruh, čtverec a rovnostranný trojúhelník mají stejný obsah. Nejmenší obv
 
 <details><summary>Ответ и решение</summary>
 
-**a** — kruh
+**a** — kruh. Pro obsah $S$ je obvod kruhu $2\sqrt{\pi S}\approx3{,}54\sqrt S$, čtverce $4\sqrt S$, trojúhelníku $\dfrac{6\sqrt S}{\sqrt[4]3}\approx4{,}56\sqrt S$. Nejmenší obvod má kruh.
 
 </details>
 
@@ -11901,7 +11901,7 @@ Určete délku tělesové úhlopříčky krychle o hraně $a$.
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $a\sqrt3$
+**d** — $a\sqrt3$. Úhlopříčka stěny je $a\sqrt2$, tělesová úhlopříčka $u=\sqrt{(a\sqrt2)^2+a^2}=\sqrt{3a^2}=a\sqrt3$.
 
 </details>
 
@@ -12043,7 +12043,7 @@ Množina všech bodů v prostoru stejně vzdálených od dvou různých pevných
 
 <details><summary>Ответ и решение</summary>
 
-**b** — rovina souměrnosti
+**b** — rovina souměrnosti. V rovině je to osa úsečky, v prostoru rovina kolmá na spojnici obou bodů, která prochází jejím středem: rovina souměrnosti úsečky.
 
 </details>
 
@@ -12063,7 +12063,7 @@ Rovina je jednoznačně určena
 
 <details><summary>Ответ и решение</summary>
 
-**e** — dvěma různoběžkami
+**e** — dvěma různoběžkami. Dvě různoběžky mají společný bod a leží právě v jedné rovině. Dvěma body, jednou přímkou nebo dvěma totožnými přímkami prochází nekonečně mnoho rovin, mimoběžky v jedné rovině neleží.
 
 </details>
 
@@ -13305,7 +13305,7 @@ $\dfrac{xy}{x^2-y^2}\cdot\left(\dfrac xy-\dfrac yx\right)=$
 
 <details><summary>Ответ и решение</summary>
 
-**c** — $1$
+**c** — $1$. $\dfrac xy-\dfrac yx=\dfrac{x^2-y^2}{xy}$, součin je $\dfrac{xy}{x^2-y^2}\cdot\dfrac{x^2-y^2}{xy}=1$.
 
 </details>
 
@@ -13365,7 +13365,7 @@ $\dfrac{a^2-b^2}{(a+b)^2}\cdot\dfrac{3a+3b}{4a-4b}=$
 
 <details><summary>Ответ и решение</summary>
 
-**e** — $\dfrac34$
+**e** — $\dfrac34$. $\dfrac{(a-b)(a+b)}{(a+b)^2}\cdot\dfrac{3(a+b)}{4(a-b)}=\dfrac34$.
 
 </details>
 
@@ -13405,7 +13405,7 @@ $\dfrac{a^2-b^2}{a^3-b^3}=$
 
 <details><summary>Ответ и решение</summary>
 
-**d** — $\dfrac{a+b}{a^2+ab+b^2}$
+**d** — $\dfrac{a+b}{a^2+ab+b^2}$. $\dfrac{(a-b)(a+b)}{(a-b)(a^2+ab+b^2)}=\dfrac{a+b}{a^2+ab+b^2}$.
 
 </details>
 
