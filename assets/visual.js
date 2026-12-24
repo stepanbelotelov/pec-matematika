@@ -79,6 +79,8 @@
   css.textContent =
     ".kx{display:grid;gap:16px}" +
     ".kx-tabs{display:flex;gap:6px;flex-wrap:wrap}" +
+    ".kx-tabs .chip[aria-pressed='true']{background:var(--accent);border-color:var(--accent);color:var(--paper)}" +
+    ".line-vse .kx-tabs .chip[aria-pressed='true']{background:var(--btn);border-color:var(--btn);color:var(--btn-fg)}" +
     ".kx-q{font-size:18px;line-height:1.45;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.kx-q .katex{font-size:1.15em}" +
     ".kx-stage{position:relative;display:grid;justify-items:center}" +
     ".kx-svg{width:min(100%,360px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;border-radius:12px;outline:none}" +

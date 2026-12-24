@@ -60,6 +60,8 @@
   css.textContent =
     ".gx{display:grid;gap:16px}" +
     ".gx-tabs{display:flex;gap:6px;flex-wrap:wrap}" +
+    ".gx-tabs .chip[aria-pressed='true']{background:var(--accent);border-color:var(--accent);color:var(--paper)}" +
+    ".line-vse .gx-tabs .chip[aria-pressed='true']{background:var(--btn);border-color:var(--btn);color:var(--btn-fg)}" +
     ".gx-q{font-size:18px;line-height:1.45;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}" +
     ".gx-stage{display:grid;justify-items:center}" +
     ".gx-svg{width:min(100%,380px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;border-radius:12px;outline:none;background:var(--paper)}" +
