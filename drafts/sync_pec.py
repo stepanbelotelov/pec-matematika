@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Переносит темы 1–2 и 13–18 (лекции, ДЗ, скрипты проверки) в папку курса PEC на вашем компьютере.
+"""Переносит темы 1–2 и 13–19 (лекции, ДЗ, скрипты проверки) в папку курса PEC на вашем компьютере.
 
 Запуск из распакованного архива:
     python3 sync_pec.py /путь/к/PEC            # только показывает, что будет сделано
     python3 sync_pec.py /путь/к/PEC --apply    # делает
 
 Что делает (по правилам CLAUDE_CODE.md):
-  1. Ваши старые папки 01_…, 02_… и 13_…–18_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
+  1. Ваши старые папки 01_…, 02_… и 13_…–19_… НЕ удаляются: целиком переносятся в PEC/_archiv/<папка>_<дата>.
   2. Копирует новые папки 01_Mnozina_Podmnozina/ и 02_Mocnina_Odmocnina/ (темы 1 и 2 заново, обе линии), 13_…, 14_…, 15_Goniometricke_rovnice_a_nerovnice/, 16_Komplexni_cisla/
      17_Goniometricky_tvar_komplexniho_cisla/ (открыта как дополнительная тема — нужна для FEL;
-     заготовка _pro_lekci_17/ с тождеством Эйлера уже вставлена в лекцию 17 ČVUT) и 18_Posloupnosti/.
+     заготовка _pro_lekci_17/ с тождеством Эйлера уже вставлена в лекцию 17 ČVUT) , 18_Posloupnosti/ и 19_Aritmeticka_posloupnost/.
   3. Кладёт стиль новых лекций как _Styl/pec2.sty — ваш _Styl/pec.sty не трогается.
-  4. _Web/gen.py: "upto" → 18 для обеих линий (старая версия — в _archiv/): на сайте открыты темы до 18.
+  4. _Web/gen.py: "upto" → 19 для обеих линий (старая версия — в _archiv/): на сайте открыты темы до 19.
      Тема 19 и следующие открываются только по команде преподавателя (тогда "upto" → 19).
   5. Kurz_CVUT.tex и Kurz_VSE.tex не трогает (книги собираются с вашим pec.sty, а новые лекции — с pec2.sty).
   6. README.md: запись в журнал.
@@ -25,7 +25,7 @@ TOPICS = ["01_Mnozina_Podmnozina",              # 1 — написана зан�
           "13_Logaritmicke_rovnice_a_nerovnice", "14_Goniometricke_funkce",
           "15_Goniometricke_rovnice_a_nerovnice", "16_Komplexni_cisla",
           "17_Goniometricky_tvar_komplexniho_cisla",   # 17 — открыта как дополнительная (для FEL)
-          "18_Posloupnosti"]
+          "18_Posloupnosti", "19_Aritmeticka_posloupnost"]
 LECTURES_UNUSED = {"CVUT": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_CVUT",
                      "14_Goniometricke_funkce/Lekce_14_Goniometricke_funkce_CVUT"],
             "VSE": ["13_Logaritmicke_rovnice_a_nerovnice/Lekce_13_Logaritmicke_rovnice_a_nerovnice_VSE",
@@ -42,10 +42,12 @@ JOURNAL = (f"\n- {TODAY} — Темы 13 «Logaritmické rovnice a nerovnice» �
            "check_17.py), в лекцию 17 ČVUT вставлен výhled «e^{iπ}+1=0». Тема 17 открыта (PR #43) и затем помечена на сайте "
            "как дополнительная: из 935 реальных задач технических вузов на неё 1–2, явно её требует только FEL. "
            "Написана и открыта тема 18 «Posloupnosti» (лекции ČVUT и VŠE, ДЗ обеих линий; новая цепочка P1–P7; "
-           "check_18.py), в gen.py upto = 18. "
+           "check_18.py). "
+           "Написана и открыта тема 19 «Aritmetická posloupnost» (лекции ČVUT и VŠE, ДЗ обеих линий; цепочка P8–P12; "
+           "check_19.py), в gen.py upto = 19. "
            "Тема 1 «Množina. Podmnožina» написана заново в вёрстке v2 (лекции ČVUT и VŠE, ДЗ обеих линий; цепочка M1–M8; "
            "check_01.py) и открыта на сайте для обеих линий. Тема 2 «Mocnina. Odmocnina» написана заново в вёрстке v2 (лекции ČVUT и VŠE, ДЗ обеих линий; цепочка E1–E10; check_02.py) и открыта на сайте для обеих линий — теперь она входит и в программу VŠE. "
-           "Старые версии папок 01, 02 и 13–18 — в `_archiv/`.\n")
+           "Старые версии папок 01, 02 и 13–19 — в `_archiv/`.\n")
 
 def main():
     if len(sys.argv) < 2:
@@ -86,19 +88,19 @@ def main():
     if apply:
         os.makedirs(os.path.dirname(sty), exist_ok=True); shutil.copy2(os.path.join(HERE, "_Styl", "pec2.sty"), sty)
 
-    # 4. gen.py: upto -> 18
+    # 4. gen.py: upto -> 19
     gen = os.path.join(pec, "_Web", "gen.py"); s = open(gen, encoding="utf-8").read()
-    s2 = re.sub(r'("(?:VSE|CVUT)":\s*\{\s*"upto":\s*)\d+', lambda m: m.group(1) + "18", s)
+    s2 = re.sub(r'("(?:VSE|CVUT)":\s*\{\s*"upto":\s*)\d+', lambda m: m.group(1) + "19", s)
     if s2 != s:
-        archive(gen); plan.append('gen.py: "upto" → 18 для VSE и CVUT')
+        archive(gen); plan.append('gen.py: "upto" → 19 для VSE и CVUT')
         if apply: open(gen, "w", encoding="utf-8").write(s2)
     else:
-        plan.append('gen.py: "upto" уже 18 (или формат LINES другой — проверьте вручную)')
+        plan.append('gen.py: "upto" уже 19 (или формат LINES другой — проверьте вручную)')
 
     # 5. Kurz_*.tex — НЕ меняем: книги грузят ваш _Styl/pec.sty, а новые лекции написаны для pec2.sty
     #    (имена команд частично совпадают, поэтому подключить оба стиля в одной книге нельзя).
     plan.append("Kurz_CVUT.tex / Kurz_VSE.tex не меняются: новые лекции собраны со стилем pec2.sty. "
-                "Чтобы добавить их в книгу, нужно сначала перевести лекции на ваш pec.sty (или собрать книгу 13–18 отдельно).")
+                "Чтобы добавить их в книгу, нужно сначала перевести лекции на ваш pec.sty (или собрать книгу 13–19 отдельно).")
 
     # 6. README
     rd = os.path.join(pec, "README.md")
