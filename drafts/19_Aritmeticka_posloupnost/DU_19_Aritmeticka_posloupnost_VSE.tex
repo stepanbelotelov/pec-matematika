@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{19}
+\pecnovyvzhled
+\newcommand\Pv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}P#1}}
+\let\needspace\Needspace
+
+\begin{document}
+
+\pecduzahlavi{Aritmetická posloupnost}{diference a $n$-tý člen, vložená čísla, průměr sousedů, soustava pro $a_1$ a $d$, součet a počet členů, slovní úlohy}
+\gdef\pecnazev{Aritmetická posloupnost}
+
+\begin{tabbox}{JAK PRACOVAT S ÚKOLEM}
+\renewcommand\arraystretch{1.25}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textbf{Часть A} & Базовые задачи в формате теста — обязательно (A15–A16 — повторение лекции 18) & ≈ 45 мин\\
+\textbf{Часть B} & Задачи посложнее {\sffamily★} — рекомендуется & ≈ 20 мин\\
+\textbf{Часть C} & Интересные задачи «для удовольствия» — по желанию & сколько захочется\\
+\textbf{Часть D} & Задачи вступительных тестов и в их формате — обязательно & ≈ 25 мин\\
+\end{tabularx}
+\begin{itemize}
+\item Решайте без калькулятора. Сначала выпишите, что дано: $a_1$, $d$, $n$, $a_n$, $s_n$, — и что ищем.
+\item Считайте \emph{шаги}, а не числа: от $a_1$ до $a_n$ их $n-1$. На этом построена половина неверных вариантов.
+\item В решениях указаны формулы карты выводов: \Pv1–\Pv7 (лекция 18), \Pv8–\Pv{11} (лекция 19).
+\item Не получается за 5 минут — отметьте «?» и идите дальше; разберём на занятии.
+\item «Jiná odpověď» — тоже вариант: выбирайте его, только если проверили все остальные.
+\item Части A–C — vlastní úlohy. В части D: D1–D3 — дословно из тестов PEF ČZU, MÚVS ČVUT и VUT FSI, D4–D6 — vlastní úlohy в формате теста VŠE.
+\end{itemize}
+\end{tabbox}
+
+\cast{A}{Základ (povinné)}{≈ 45 min}
+
+\begin{uloha}{Úloha A1: Dvanáctý člen}
+V aritmetické posloupnosti je $a_1=-3$ a $d=4$. Pak $a_{12}=$
+\opts{$45$}{$41$}{$37$}{$48$}{$44$}
+\end{uloha}
+
+\begin{uloha}{Úloha A2: Diference ze vzorce}
+Aritmetická posloupnost $a_n=9-4n$ má diferenci
+\opts{$9$}{$4$}{$5$}{$-4$}{$-9$}
+\end{uloha}
+
+\begin{uloha}{Úloha A3: Zpět k prvnímu členu}
+V aritmetické posloupnosti je $a_4=2$ a $a_9=-8$. Pak $a_1=$
+\opts{$8$}{$10$}{$6$}{$-2$}{$4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A4: Kolikátý člen}
+Kolikátým členem posloupnosti $5,\ 11,\ 17,\ \dots$ je číslo $125$?
+\opts{$20$}{$19$}{$21$}{$22$}{není členem}
+\end{uloha}
+
+\begin{uloha}{Úloha A5: Průměr}
+V aritmetické posloupnosti je $a_6+a_{10}=-12$. Pak $a_8=$
+\opts{$-12$}{$6$}{$-3$}{$-24$}{$-6$}
+\end{uloha}
+
+\begin{uloha}{Úloha A6: Součet vložených čísel}
+Mezi čísla $2$ a $17$ jsou vložena čtyři čísla tak, že všech šest čísel tvoří aritmetickou posloupnost. Součet vložených čísel je
+\opts{$57$}{$38$}{$30$}{$36$}{$40$}
+\end{uloha}
+
+\begin{uloha}{Úloha A7: Tři členy s neznámou}
+Čísla $2x,\ 3x+1,\ x+8$ jsou v tomto pořadí po sobě jdoucí členy aritmetické posloupnosti právě pro $x=$
+\opts{$1$}{$3$}{$7$}{$2$}{$4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A8: Součet}
+V aritmetické posloupnosti je $a_1=4$ a $d=2$. Pak $s_{25}=$
+\opts{$700$}{$725$}{$1400$}{$675$}{$650$}
+\end{uloha}
+
+\begin{uloha}{Úloha A9: Nejdřív počet}
+$6+10+14+\dots+66=$
+\opts{$540$}{$612$}{$576$}{$1152$}{$560$}
+\end{uloha}
+
+\begin{uloha}{Úloha A10: Poslední člen ze součtu}
+V aritmetické posloupnosti je $a_1=9$ a $s_6=84$. Pak $a_6=$
+\opts{$2$}{$14$}{$28$}{$21$}{$19$}
+\end{uloha}
+
+\begin{uloha}{Úloha A11: Součet dán vzorcem}
+Pro součet prvních $n$ členů posloupnosti platí $s_n=n^2-6n$. Její druhý člen je
+\opts{$-8$}{$-3$}{$2$}{$-5$}{$-4$}
+\end{uloha}
+
+\begin{uloha}{Úloha A12: Kolik členů?}
+Kolik prvních členů posloupnosti $8,\ 11,\ 14,\ \dots$ má součet $215$?
+\opts{$9$}{$11$}{$12$}{$10$}{$14$}
+\end{uloha}
+
+\begin{uloha}{Úloha A13: První kladný člen}
+První kladný člen posloupnosti $-47,\ {-43},\ {-39},\ \dots$ je
+\opts{$a_{13}$}{$a_{12}$}{$a_{14}$}{$a_{11}$}{$a_{47}$}
+\end{uloha}
+
+\begin{uloha}{Úloha A14: Běžecký plán}
+Martin uběhne první týden $4$ km a každý další týden o $1{,}5$ km více než v předchozím. Kolik kilometrů uběhne celkem za devět týdnů?
+\opts{$16$}{$96{,}75$}{$90$}{$180$}{$84$}
+\end{uloha}
+
+\begin{uloha}{Úloha A15: Opakování lekce 18}
+Pro posloupnost $a_n=n^2-3n$ je $a_{n+1}-a_n=$
+\opts{$1$}{$2n-3$}{$2n+4$}{$2n-4$}{$2n-2$}
+\end{uloha}
+
+\begin{uloha}{Úloha A16: Opakování lekce 18}
+Je dáno $a_1=2$ a $a_{n+1}=2a_n-1$. Pak $a_5=$
+\opts{$9$}{$17$}{$33$}{$16$}{$15$}
+\end{uloha}
+
+\cast{B}{Náročnější úlohy ★ (doporučené)}{≈ 20 min}
+
+\begin{uloha}{Úloha B1: Dvě podmínky}
+V aritmetické posloupnosti platí $a_2+a_7=31$ a $a_3+a_4=25$. Pak $s_{10}=$
+\opts{$155$}{$170$}{$370$}{$185$}{$200$}
+\end{uloha}
+
+\begin{uloha}{Úloha B2: Součet a součin}
+Tři po sobě jdoucí členy aritmetické posloupnosti mají součet $18$ a součin $162$. Nejmenší z nich je
+\opts{$3$}{$2$}{$4$}{$6$}{$1$}
+\end{uloha}
+
+\begin{uloha}{Úloha B3: Úhly čtyřúhelníku}
+Velikosti vnitřních úhlů konvexního čtyřúhelníku tvoří aritmetickou posloupnost, nejmenší úhel má $60^\circ$. Největší úhel má
+\opts{$90^\circ$}{$110^\circ$}{$100^\circ$}{$150^\circ$}{$120^\circ$}
+\end{uloha}
+
+\begin{uloha}{Úloha B4: Dvě nabídky práce}
+Firma A nabízí nástupní plat $30\,000$ Kč a každý měsíc zvýšení o $500$ Kč. Firma B nabízí stálý plat $33\,000$ Kč měsíčně. Po kolika nejméně měsících bude \emph{celkový} výdělek ve firmě A vyšší než ve firmě B?
+\opts{$7$}{$8$}{$13$}{$14$}{$12$}
+\end{uloha}
+
+\cast{C}{Zajímavé úlohy (pro radost)}{}
+
+\begin{zajimava}{C1}{Pravoúhlý trojúhelník}
+Délky stran pravoúhlého trojúhelníku tvoří aritmetickou posloupnost. Označte je $x-d,\ x,\ x+d$ a dokažte, že strany jsou vždy v poměru $3:4:5$. Který takový trojúhelník má obvod $60$?
+\end{zajimava}
+
+\begin{zajimava}{C2}{Kalendářní trik}
+V měsíčním kalendáři (týdny v řádcích) zakroužkujte čtverec $3\times3$ dní. Kamarád řekne jen součet všech devíti čísel a vy hned víte, které je uprostřed. Jak? Vysvětlete. Může být součet $100$? Které datum je uprostřed, je-li součet $108$?
+\end{zajimava}
+
+\begin{zajimava}{C3}{Součty po sobě jdoucích čísel}
+$9=4+5=2+3+4$. Zapište třemi způsoby číslo $15$ jako součet několika (aspoň dvou) po sobě jdoucích přirozených čísel. Zapište číslo $2026$ jako součet čtyř po sobě jdoucích čísel. Proč to s číslem $16$ nejde pro žádný počet sčítanců?
+\end{zajimava}
+
+\cast{D}{Úlohy z přijímacích testů a ve stejném formátu}{≈ 25 min}
+
+\begin{tabbox}[pecpurple]{★ CO JE DŮLEŽITÉ VĚDĚT O TĚCHTO ÚLOHÁCH}
+\begin{itemize}
+\item D1–D3 — дословно из тестов; варианты сохранены. D2 — тот же тип, что první úloha в образцовом тесте VŠE (лекция, úloha 11).
+\item D4–D6 — vlastní úlohy в формате VŠE. Прочитайте вопрос дважды: сумма, член или среднее?
+\end{itemize}
+\end{tabbox}
+
+\begin{uloha}{Úloha D1 --- ČZU v Praze, PEF, přijímací řízení 2017/2018, Matematika 1 (úloha 1)}
+Kolik členů aritmetické posloupnosti, kde $a_1=3$, $d=2$, je nutné minimálně sečíst, aby jejich součet byl alespoň 120:
+\begin{tvrzeni}[a]
+\item $12$
+\item $11$
+\item $10$
+\item $8$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D2 --- MÚVS ČVUT, vzorový test k přijímacím zkouškám z matematiky, AR 2025/2026 (úloha 5)}
+Mezi kořeny kvadratické rovnice $x^2-x-2=0$ vložte dvě čísla tak, aby spolu s těmito kořeny vznikly první čtyři členy aritmetické posloupnosti. Součet vložených čísel je
+\begin{tvrzeni}[a]
+\item $0$
+\item $1$
+\item $-1$
+\item $2$
+\item žádná z odpovědí a), b), c), d) není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D3 --- VUT FSI, přijímací test MATEMATIKA 2014, zadání č. 2 (úloha 14, 1 bod)}
+Aritmetická posloupnost, která má $a_1=3;d=\dfrac12$; má jedenáctý člen roven
+\begin{multicols}{3}
+\begin{tvrzeni}[a]
+\item $a_{11}=\dfrac{17}2$
+\item $a_{11}=19$
+\item $a_{11}=17$
+\item $a_{11}=8$
+\item $a_{11}=9$
+\end{tvrzeni}
+\end{multicols}
+\end{uloha}
+
+\begin{uloha}{Úloha D4 --- ve stylu testu VŠE (vlastní úloha)}
+Mezi kořeny kvadratické rovnice $x^2-10x+9=0$ vložte tři čísla tak, aby spolu s kořeny tvořila pět po sobě jdoucích členů aritmetické posloupnosti. Součet vložených čísel je
+\begin{tvrzeni}[a]
+\item $10$
+\item $5$
+\item $20$
+\item $15$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D5 --- ve stylu testu VŠE (vlastní úloha)}
+V aritmetické posloupnosti platí $a_2+a_6=18$ a $a_4+a_5=20$. Součet prvních dvanácti členů je
+\begin{tvrzeni}[a]
+\item $192$
+\item $180$
+\item $156$
+\item $336$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha D6 --- ve stylu testu VŠE (vlastní úloha)}
+Firma vyrobila v lednu $400$ kusů výrobku a každý další měsíc vyrobila o $30$ kusů více než v předchozím. Jaká byla průměrná měsíční výroba za celý rok?
+\begin{tvrzeni}[a]
+\item $730$ kusů
+\item $580$ kusů
+\item $565$ kusů
+\item $550$ kusů
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: ČZU v Praze, PEF — přijímací řízení 2017/2018, Matematika 1, úloha 1; ČVUT v Praze, MÚVS — vzorový test AR 2025/2026, úloha 5; VUT v Brně, FSI — přijímací test MATEMATIKA 2014, zadání č. 2 (tatáž úloha i v roce 2017, zadání č. 4). Úlohy A–C a D4–D6 jsou vlastní.}
+
+{\small\textit{Příště: téma 20 „Geometrická posloupnost“.}\par}
+
+\newpage
+\section*{Ответы и решения}
+\small\setlist{nosep,topsep=0pt}\enlargethispage{2\baselineskip}
+
+\nadpis{Часть A}
+\begin{itemize}
+\item \textbf{A1~--- B}. $-3+11\cdot4$ (\Pv9). A — 12 шагов вместо 11.
+\item \textbf{A2~--- D}. Коэффициент при $n$ (\Pv9). Члены $5, 1, -3, \dots$ убывают.
+\item \textbf{A3~--- A}. $d=\frac{-8-2}{9-4}=-2$, $a_1=a_4-3d=2+6$. B — четыре шага вместо трёх.
+\item \textbf{A4~--- C}. $5+6(n-1)=125$, $n-1=20$. A — это число шагов.
+\item \textbf{A5~--- E}. $2a_8=-12$ (\Pv{10}).
+\item \textbf{A6~--- B}. $d=\frac{15}5=3$: $5+8+11+14=38$. Быстрее: $4\cdot\frac{2+17}2$. A — вместе с числами 2 и 17.
+\item \textbf{A7~--- D}. $2(3x+1)=2x+x+8$ (\Pv{10}): $3x=6$. Числа $4, 7, 10$.
+\item \textbf{A8~--- A}. $a_{25}=4+24\cdot2=52$, $s_{25}=\frac{25}2(4+52)$ (\Pv{11}). B — 25 шагов, D — 23.
+\item \textbf{A9~--- C}. $6+4(n-1)=66$, $n=16$; $\frac{16}2\cdot72$. A — 15 слагаемых, B — 17.
+\item \textbf{A10~--- E}. $\frac62(9+a_6)=84$, $9+a_6=28$. C — забыли вычесть $a_1$, A — это $d$.
+\item \textbf{A11~--- B}. $s_2-s_1=-8-(-5)$ (\Pv5). A — это $s_2$, D — это $a_1$.
+\item \textbf{A12~--- D}. $\frac n2\bigl(16+3(n-1)\bigr)=215$: $3n^2+13n-430=0$, $D=73^2$, $n=10$.
+\item \textbf{A13~--- A}. $a_n=4n-51>0$ $\Leftrightarrow$ $n>12{,}75$; $a_{13}=1$.
+\item \textbf{A14~--- C}. $a_9=4+8\cdot1{,}5=16$, $s_9=\frac92(4+16)$. A — это только девятая неделя, B — 9 шагов вместо 8.
+\item \textbf{A15~--- E}. $(n+1)^2-3(n+1)-(n^2-3n)=2n+1-3$. Разность зависит от $n$ — последовательность не арифметическая.
+\item \textbf{A16~--- B}. $2, 3, 5, 9, 17$. A — это $a_4$.
+\end{itemize}
+
+\nadpis{Часть B}
+\begin{itemize}
+\item \textbf{B1~--- D}. $2a_1+7d=31$, $2a_1+5d=25$: $d=3$, $a_1=5$; $s_{10}=50+45\cdot3$ (\Pv{11}).
+\item \textbf{B2~--- A}. Средний член $6$; $6(36-d^2)=162$, $d^2=9$: числа $3, 6, 9$.
+\item \textbf{B3~--- E}. $s_4=360^\circ=\frac42(60^\circ+a_4)$, $a_4=120^\circ$ (углы $60^\circ, 80^\circ, 100^\circ, 120^\circ$).
+\item \textbf{B4~--- D}. $30\,000n+250n(n-1)>33\,000n$ $\Leftrightarrow$ $250(n-1)>3000$ $\Leftrightarrow$ $n>13$. При $n=13$ суммы равны. B — месяц, в котором выше сама \emph{зарплата} (член, а не сумма).
+\end{itemize}
+
+\nadpis{Часть C}
+\begin{itemize}
+\item \textbf{C1}. $(x-d)^2+x^2=(x+d)^2$ $\Rightarrow$ $x^2=4xd$ $\Rightarrow$ $x=4d$: стороны $3d, 4d, 5d$. Периметр $12d=60$: $15, 20, 25$.
+\item \textbf{C2}. По строке шаг $1$, по столбцу шаг $7$; числа, симметричные относительно центра $c$, дают в сумме $2c$ (\Pv{10}). Четыре пары и центр: $9c$. Сумма $100$ невозможна (не делится на $9$); $108:9=12$ — двенадцатое число.
+\item \textbf{C3}. $15=7+8=4+5+6=1+2+3+4+5$. $2026=505+506+507+508$ (пары по $1013$). Сумма $n$ чисел, начиная с $a$: $\frac{n(2a+n-1)}2=16$, то есть $n(2a+n-1)=32$. Множители разной чётности (их сумма $2a+2n-1$ нечётна), а у $32$ единственный нечётный делитель — $1$; но $n\ge2$ и $2a+n-1\ge3$. Так же для любой степени двойки.
+\end{itemize}
+
+\nadpis{Часть D}
+\begin{itemize}
+\item \textbf{D1~--- c)}. $s_n=\frac n2\bigl(6+2(n-1)\bigr)=n(n+2)\ge120$; $n=10$ даёт ровно $120$, $n=9$ — только $99$.
+\item \textbf{D2~--- b)}. По \Pv{10} сумма вставленных чисел равна сумме корней, а она по формулам Виета $1$ (лекция 3). Проверка: $-1, 0, 1, 2$.
+\item \textbf{D3~--- d)}. $3+10\cdot\frac12$. a) — 11 шагов.
+\item \textbf{D4~--- d)}. Корни $1$ и $9$, $d=\frac84=2$: $3+5+7$. Или $3\cdot\frac{1+9}2$. a) — сумма корней: она верна только для двух вставленных чисел.
+\item \textbf{D5~--- e)}. $a_4=9$, $a_5=11$, $d=2$, $a_1=3$; $a_{12}=25$, $s_{12}=6(3+25)=168$ — среди a)–d) его нет. b) — 12 шагов вместо 11, d) — забыли разделить на 2.
+\item \textbf{D6~--- c)}. $a_{12}=400+11\cdot30=730$; среднее первого и последнего $\frac{400+730}2$ (\Pv{11}). a) — это декабрь, b) — 12 шагов, d) — 10 шагов.
+\end{itemize}
+
+\end{document}

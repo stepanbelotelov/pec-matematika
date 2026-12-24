@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+\usepackage{../_Styl/pec2}
+\pecnastav{VSE}{19}
+\pecnovyvzhled
+% Карта выводов продолжает тему 18 (P1–P7): здесь P8–P11 (P12 есть только в линии ČVUT). Тема 20 начнётся с P13
+\newcommand\Pv[1]{\leavevmode{\sffamily\bfseries\footnotesize\color{pecteal}P#1}}
+\newcommand\rovnaP[1]{\mathrel{\overset{\text{\tiny\sffamily\bfseries\color{pecteal}P#1}}{=}}}
+% перенос только когда рамка действительно не помещается (без больших пустот)
+\let\needspace\Needspace
+
+\begin{document}
+
+\peczahlavi{Aritmetická posloupnost}{LEDEN}{Постоянная разность $d$; формула $n$-го члена и переход от члена к члену; «вставить числа»; среднее соседей и симметричные пары; сумма первых $n$ членов; сколько слагаемых; словесные задачи «в 12-м месяце» и «за 12 месяцев». Формулы P8–P11 выводим из P1–P7 лекции 18}
+\gdef\pecnazev{Aritmetická posloupnost}% короткое имя для колонтитула
+
+\begin{ucitel}[PRO UČITELE: ČASOVÝ PLÁN (90 MINUT)]
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{\qquad}lX@{}}
+5 мин & Na úvod: номера Олимпиад & 3 мин & Matematická pauza (магический квадрат) \\
+4 мин & Opakování: лекция 18 & 17 мин & Blok III: сумма \Pv{11}, примеры 6–7 \\
+18 мин & Blok I: \Pv8, \Pv9, примеры 1–3 & 7 мин & Blok IV: словесные задачи, пример 8 \\
+15 мин & Blok II: \Pv{10}, система, примеры 4–5 & 21 мин & Najdi chybu, úlohy 1–13, Shrnutí \\
+\end{tabularx}
+\smallskip
+Главная идея: вся последовательность — это \textbf{два числа, $a_1$ и $d$}. Тема прямо есть в образцовом тесте VŠE: первая задача варианта FMV (она же у FFÚ, FPH и FIS) — вставить два числа между корнями квадратного уравнения; студенты видели её в лекции 3, теперь решают формулой (úloha 11). Главные ошибки: $n$ шагов вместо $n-1$; при вставке $k$ чисел делят на $k$, а не на $k+1$; путают «в 12-м месяце» ($a_{12}$) и «за 12 месяцев» ($s_{12}$). На занятии обязательно úlohy 6, 10–13; остальные можно отдать домой.
+\end{ucitel}
+
+\begin{tabbox}{NA ÚVOD: KOLIKÁTÁ OLYMPIÁDA?}
+\begin{minipage}[t]{0.55\linewidth}
+Первые современные летние Олимпийские игры прошли в 1896 году, дальше — каждые 4 года. Отменённые из-за войн игры 1916, 1940 и 1944 годов свой номер сохранили.\\[2pt]
+\textbf{Вопрос к группе} (сначала угадайте): какой номер у игр 2028 года в Лос-Анджелесе?\\
+\textbf{A)} $33$\qquad \textbf{B)} $132$\qquad \textbf{C)} $34$\qquad \textbf{D)} $35$
+
+\smallskip
+\textbf{Разбор.} От 1896 до 2028 — $132$ года, это $132:4=33$ \emph{шага}. Но у первых игр номер 1 ещё до первого шага, поэтому номер — $33+1=34$. Ответ \textbf{C}. Проверка: Париж 2024 — XXXIII игры. \ok
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{4pt}
+\begin{tikzpicture}[xscale=1.02, font=\scriptsize]
+\draw[pecgrey!70] (0.6, 0) -- (3.5, 0); \draw[pecgrey!70, dashed] (3.5, 0) -- (4.4, 0); \draw[pecgrey!70] (4.4, 0) -- (6.3, 0);
+\foreach \x/\r/\n in {1/1896/1, 2/1900/2, 3/1904/3, 5/2024/33, 6/2028/34} {
+  \fill[pecteal] (\x, 0) circle (2.6pt); \node[below=3pt] at (\x, 0) {\r}; \node[below=13pt, pecteal, font=\scriptsize\bfseries] at (\x, 0) {$n=\n$}; }
+\foreach \x in {1, 2, 5} \draw[pecamber!85!black, -{Stealth[length=4pt]}] (\x+0.06, 0.14) to[bend left=55] node[above] {$+4$} (\x+0.94, 0.14);
+\node at (3.95, 0.35) {$\dots$};
+\end{tikzpicture}\\[2pt]
+{\raggedright\scriptsize\color{pecgrey}34 точки, но только 33 промежутка между ними\par}
+\end{minipage}
+
+\medskip
+\textbf{Вывод.} Годы игр $1896, 1900, 1904, \dots$ — последовательность с постоянным шагом. От первого члена до $n$-го — $n-1$ шагов, а не $n$. На этом «минус один» держится вся сегодняшняя лекция.
+\end{tabbox}
+
+\begin{tabbox}[pecpurple]{PROČ TO POTŘEBUJETE U ZKOUŠKY}
+\begin{enumerate}
+\item \textbf{VŠE} (образцовые тесты FMV, FFÚ, FPH, FIS, příklad 1): вставить два числа между корнями уравнения. Úloha 11 и домашнее задание.
+\item \textbf{PEF ČZU}: по двум условиям найти член; сколько членов сложить, чтобы сумма была не меньше 120. Úloha 12 и домашнее задание.
+\item \textbf{VŠCHT}: $a_3+a_4=16$, $a_5+a_6=24$ — найти $a_1$. Úloha 13.
+\item Накопления, платежи с постоянным ростом, производство «каждый месяц на 30 штук больше» — это арифметическая последовательность и её сумма.
+\end{enumerate}
+\end{tabbox}
+
+\begin{tabbox}{OPAKOVÁNÍ: POSLOUPNOSTI, LEKCE 18 (4 минуты, без тетради и конспекта)}
+a) $a_n=5n-3$: \ $a_1$ a rozdíl $a_{n+1}-a_n$.\qquad b) $1+2+3+\dots+20$.\qquad c) $s_n=n^2$: \ $a_5$.\qquad d) Kolik lichých čísel je od $1$ do $39$?
+\end{tabbox}
+
+{\small\textbf{Как работать с листом.} \textcolor{pecblue}{Objevná úloha} — решаем до теории. \textcolor{pecgreen}{Řešený příklad} — читаем и отвечаем на вопрос \textcolor{pecblue}{Почему?} \textcolor{pecblue}{Teď ty} — задача-близнец сразу после примера, ответы в конце. \textcolor{pecred}{Najdi chybu} — ищем ошибку в чужом решении. \textbf{Úlohy} — формат теста. Карта выводов продолжается: \Pv8–\Pv{11}. Úlohy 1–10 — vlastní úlohy, 11–13 — из вступительных тестов.\par}
+
+\section{Blok I: Diference a \texorpdfstring{$n$}{n}-tý člen}
+
+\begin{objevna}{A}{Co mají společného?}
+U které posloupnosti je rozdíl sousedních členů stále stejný? U těch, kde je, určete další člen a dvacátý člen.\\
+a) $5,\ 9,\ 13,\ 17,\ \dots$\qquad b) $2,\ 4,\ 8,\ 16,\ \dots$\qquad c) $10,\ 7,\ 4,\ 1,\ \dots$\qquad d) $1,\ 4,\ 9,\ 16,\ \dots$
+\end{objevna}
+
+\begin{vzorec}{P8}{definice; monotonie z P3}
+Posloupnost $(a_n)$ je \textbf{aritmetická}, existuje-li číslo $d$ tak, že pro každé $n\in\mathbb N$ platí \ $a_{n+1}=a_n+d$.\\
+Číslo $d=a_{n+1}-a_n$ se nazývá \textbf{diference}.\\
+$d>0$: rostoucí; \quad $d<0$: klesající; \quad $d=0$: konstantní.
+\end{vzorec}
+\begin{dukaz}
+Монотонность сразу следует из \Pv3: знак $a_{n+1}-a_n$ — это знак числа $d$, и он один и тот же для всех $n$.
+\end{dukaz}
+
+\begin{priklad}{1}{je posloupnost aritmetická?}
+Считаем $a_{n+1}-a_n$ и смотрим, осталось ли в ответе $n$.\\
+a) $a_n=4n-7$: \ $a_{n+1}-a_n=\bigl[4(n+1)-7\bigr]-(4n-7)=4$ \ — \textbf{ano}, $d=4$.\\
+b) $b_n=n^2$: \ $b_{n+1}-b_n=2n+1$ \ — зависит от $n$: \textbf{ne}.\\
+c) $c_n=\dfrac{5-2n}3$: \ $c_{n+1}-c_n=\dfrac{5-2(n+1)-(5-2n)}3=-\dfrac23$ \ — \textbf{ano}, $d=-\frac23$: просто коэффициент при $n$.
+\proc{почему в b) мало посчитать $b_2-b_1=3$? А чтобы доказать «ne», сколько разностей достаточно?}
+\end{priklad}
+
+\begin{tedty}{1}
+Rozhodněte, zda je posloupnost aritmetická, a určete $d$: \ a) $a_n=3-5n$;\quad b) $a_n=\dfrac n{n+1}$;\quad c) $a_n=\frac{4n+1}2$.
+\end{tedty}
+
+\begin{minipage}[t]{0.62\linewidth}
+\begin{vzorec}{P9}{z P8; graf — P1}
+$a_n=a_1+(n-1)d$\\[2pt]
+Obecně pro libovolná $r, s\in\mathbb N$: \quad $a_r=a_s+(r-s)d$\\[2pt]
+Tedy \ $d=\dfrac{a_r-a_s}{r-s}$ \ $(r\ne s)$. \quad Tvar $a_n=dn+(a_1-d)$: body grafu leží na přímce se směrnicí $d$.
+\end{vzorec}
+\begin{dukaz}
+От $a_1$ до $a_n$ — ровно $n-1$ шагов, каждый прибавляет $d$ (олимпиады!). Для второй формулы вычтем: $a_r-a_s=\bigl[a_1+(r-1)d\bigr]-\bigl[a_1+(s-1)d\bigr]=(r-s)d$.
+\end{dukaz}
+Верно и обратное: если $a_n=\alpha n+\beta$, то $a_{n+1}-a_n=\alpha$. Значит, арифметическая последовательность — это \textbf{линейная функция на $\mathbb N$}, а $d$ — коэффициент при $n$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{2pt}
+\begin{tikzpicture}[xscale=0.72, yscale=0.25, font=\scriptsize]
+\draw[pecgrey!70, ->] (-0.3, 0) -- (6.1, 0) node[below] {$n$};
+\draw[pecgrey!70, ->] (0, -1) -- (0, 12.6) node[left] {$a_n$};
+\draw[pecgrey, dashed] (0.4, 0.8) -- (5.7, 11.4);
+\foreach \n in {1, ..., 5} { \draw[pecgrey!70] (\n, 0.3) -- (\n, -0.3) node[below] {$\n$}; }
+\foreach \n in {1, ..., 4} { \draw[pecamber!85!black] (\n, 2*\n) -- (\n+1, 2*\n) -- (\n+1, 2*\n+2); }
+\node[pecamber!85!black, right] at (5, 9) {$d$}; \node[pecamber!85!black, below] at (4.5, 8.1) {$1$};
+\foreach \n in {1, ..., 5} \fill[pecteal] (\n, 2*\n) circle (3pt);
+\node[pecteal, left] at (1, 2.7) {$a_1$}; \node[pecteal, left] at (4.95, 10.6) {$a_5$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}Одинаковые «ступеньки»: шаг вправо на 1, вверх на $d$. От $a_1$ до $a_5$ — четыре ступеньки\par}
+\end{minipage}
+
+\begin{priklad}{2}{člen, diference, pořadí}
+a) $a_1=5$, $d=3$: \ $a_{20}\rovnaP9 5+19\cdot3=62$.\\
+b) $a_3=4$, $a_8=24$: \ $d=\dfrac{a_8-a_3}{8-3}=\dfrac{20}5=4$, \ $a_1=a_3-2d=-4$, \ tedy $a_n=-4+4(n-1)=4n-8$.\\
+c) Kolikátý člen posloupnosti $7,\ 11,\ 15,\ \dots$ je roven $99$? \ $7+4(n-1)=99$ $\Rightarrow$ $n-1=23$ $\Rightarrow$ $n=24$.\\
+\hspace*{1.1em}A číslo $200$? \ $4(n-1)=193$ — $n$ není přirozené, $200$ \textbf{není členem}.
+\proc{в b) делим на $5$. Между $a_3$ и $a_8$ стоят четыре члена — почему не на $4$?}
+\end{priklad}
+
+\begin{tedty}{2}
+a) $a_1=12$, $d=-5$: \ $a_{15}$.\quad b) $a_3=-1$, $a_{10}=20$: \ $d$ a $a_1$.\quad c) Kolikátý člen posloupnosti $10,\ 17,\ 24,\ \dots$ je roven $346$?
+\end{tedty}
+
+\begin{priklad}{3}{vložit čísla}
+Mezi čísla $5$ a $29$ vložte pět čísel tak, aby vzniklo sedm po sobě jdoucích členů aritmetické posloupnosti.\\
+Всего $5+2=7$ чисел: $a_1=5$, $a_7=29$. \ $d\rovnaP9\dfrac{29-5}{7-1}=\dfrac{24}6=4$. \ Vložená čísla: $9,\ 13,\ 17,\ 21,\ 25$. \ Проверка: $25+4=29$. \ok\\
+Вообще: если вставляем $k$ чисел между $u$ и $v$, то шагов $k+1$ и $d=\dfrac{v-u}{k+1}$.
+\proc{вставляем 5 чисел, а делим на 6. Где это уже было сегодня?}
+\end{priklad}
+
+\begin{tedty}{3}
+Mezi čísla $-6$ a $9$ vložte čtyři čísla tak, aby vzniklo šest po sobě jdoucích členů aritmetické posloupnosti.
+\end{tedty}
+
+\begin{tabbox}[pecred]{POZOR: TŘI PASTI}
+\begin{itemize}[label={\color{pecred}\textbullet}]
+\item \textbf{Шагов на один меньше.} $a_{20}=a_1+19d$, а не $a_1+20d$. Быстрая проверка формулы: при $n=1$ должно получиться $a_1$.
+\item \textbf{Вставить $k$ чисел} — это $k+1$ шагов. Числа $u$ и $v$ тоже члены последовательности.
+\item \textbf{$d$ может быть отрицательным и дробным.} $d=a_{n+1}-a_n$: из \emph{следующего} вычитаем \emph{предыдущий}, не «из большего меньший».
+\end{itemize}
+\end{tabbox}
+
+\section{Blok II: Průměr sousedů a dvě neznámé}
+
+\begin{objevna}{B}{Součty z obou konců}
+Je dána aritmetická posloupnost $3,\ 7,\ 11,\ 15,\ 19,\ 23,\ 27$. Porovnejte $a_1+a_7$, $a_2+a_6$, $a_3+a_5$ a $2a_4$. Čím to je? Platí to i pro $a_1+a_5$ a $a_2+a_6$?
+\end{objevna}
+
+Если сдвинуться от середины на шаг влево и на шаг вправо, одно число уменьшится на $d$, другое увеличится на $d$ — сумма не изменится.
+
+\begin{vzorec}{P10}{z P9}
+Je-li $p+q=r+s$, pak \ $a_p+a_q=a_r+a_s$. \quad Zvlášť: \ $a_{n-k}+a_{n+k}=2a_n$, \ např. $a_3+a_5=2a_4$.\\
+Čísla $x, y, z$ jsou (v tomto pořadí) po sobě jdoucí členy aritmetické posloupnosti $\Leftrightarrow$ \ $y=\dfrac{x+z}2$ \ — prostřední člen je \textbf{aritmetický průměr} sousedů.
+\end{vzorec}
+\begin{dukaz}
+$a_p+a_q\rovnaP9 2a_1+(p+q-2)d$ — зависит только от суммы номеров $p+q$. Второе: $y-x=z-y$ $\Leftrightarrow$ $2y=x+z$. Отсюда и название «арифметическая»: каждый член — среднее арифметическое соседей.
+\end{dukaz}
+
+\begin{priklad}{4}{symetrické dvojice}
+a) $a_4+a_{10}=30$: \ $4+10=2\cdot7$, proto $2a_7=30$, \ $a_7=15$. Больше ничего знать не нужно.\\
+b) $a_3+a_5=20$, $a_4+a_8=32$: \ $a_4=10$, \ $a_6=16$, \ $d=\frac{16-10}2=3$, \ $a_1=a_4-3d=1$.\\
+c) Pro které $x$ jsou čísla $x,\ 2x+1,\ 5x-2$ po sobě jdoucí členy aritmetické posloupnosti? \ $2(2x+1)\rovnaP{10}x+(5x-2)$ $\Rightarrow$ $4x+2=6x-2$ $\Rightarrow$ $x=2$. \ Проверка: $2,\ 5,\ 8$. \ok
+\proc{можно ли так же найти $a_7$ из условия $a_4+a_9=30$? Чего не хватает?}
+\end{priklad}
+
+\begin{tedty}{4}
+a) $a_5+a_{13}=40$: \ $a_9$.\quad b) Pro které $x$ jsou $2x-1,\ x+5,\ 3x-4$ po sobě jdoucí členy aritmetické posloupnosti?\quad c) $a_2+a_4=14$, $a_5+a_9=38$: \ $d$ a $a_1$.
+\end{tedty}
+
+\begin{metoda}
+\textbf{Univerzální postup.} Aritmetická posloupnost má jen \textbf{dvě neznámé: $a_1$ a $d$}. Každý člen v zadání přepíšeme podle \Pv9 a řešíme soustavu dvou rovnic (lekce 3).
+\end{metoda}
+
+\begin{priklad}{5}{soustava pro $a_1$ a $d$}
+$a_3+a_6=23$, $a_5-a_2=9$. \ Druhá rovnice: $3d=9$, $d=3$. \ První: $(a_1+2d)+(a_1+5d)=2a_1+7d=23$ $\Rightarrow$ $2a_1=2$, $a_1=1$.\\
+Проверка: $a_3+a_6=7+16=23$. \ok
+\proc{номера $3+6=9$ — нечётная сумма. Почему \Pv{10} здесь не даёт средний член?}
+\end{priklad}
+
+\begin{tedty}{5}
+a) $a_2+a_5=19$, $a_7-a_3=12$: \ $a_1$ a $d$.\quad b) $a_1+a_4=-1$, $a_2+a_6=8$: \ $a_1$ a $d$.
+\end{tedty}
+
+\begin{tabbox}[pecgreen]{MATEMATICKÁ PAUZA: MAGICKÝ ČTVEREC}
+\begin{minipage}[t]{0.76\linewidth}
+В магическом квадрате суммы во всех строках, столбцах и на обеих диагоналях одинаковы. Справа — древний китайский квадрат Ло Шу из чисел $1$–$9$: сумма везде $15$, в центре — среднее число $5$.\\
+\textbf{Вопросы классу} (вдвоём, 3 минуты): 1) Почему сумма именно $15$? Подсказка: сложите все девять чисел. 2) Замените в квадрате $1$ на $2$, $2$ на $5$, $3$ на $8$, … — то есть $k$ на $k$-й член последовательности $2, 5, 8, \dots, 26$. Останется ли квадрат магическим? Какая теперь сумма и что в центре? 3) На гравюре Дюрера «Меланхолия» (1514) — квадрат $4\times4$ из чисел $1$–$16$. Какая в нём сумма строки?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.2\linewidth}\vspace{4pt}\centering
+\begin{tikzpicture}[scale=0.72]
+\foreach \v [count=\i from 0] in {4, 9, 2, 3, 5, 7, 8, 1, 6} {
+  \pgfmathtruncatemacro\x{mod(\i, 3)} \pgfmathtruncatemacro\y{2-int(\i/3)}
+  \draw[pecgreen, fill=white] (\x, \y) rectangle (\x+1, \y+1); \node at (\x+0.5, \y+0.5) {$\v$}; }
+\end{tikzpicture}
+\end{minipage}
+\end{tabbox}
+
+\section{Blok III: Součet prvních \texorpdfstring{$n$}{n} členů}
+
+\begin{objevna}{C}{Všechny sirky dohromady}
+V lekci 18 jsme na řadu z $n$ čtverců potřebovali $a_n=3n+1$ sirek. Postavíme všechny řady od $n=1$ do $n=10$: \ $4+7+10+\dots+31$ sirek. Sečtěte je Gaussovým trikem — součet dvakrát pod sebou, jednou odpředu a jednou odzadu. Proč ho smíme použít?
+\end{objevna}
+
+\begin{minipage}[t]{0.62\linewidth}
+\begin{vzorec}{P11}{Gaussův trik a P10; druhý tvar z P9}
+$s_n=\dfrac n2\,(a_1+a_n)$\\[4pt]
+$s_n=\dfrac n2\,\bigl(2a_1+(n-1)d\bigr)=na_1+\dfrac{n(n-1)}2\,d$\par\vspace{4pt}
+\end{vzorec}
+\begin{dukaz}
+Пишем сумму дважды: $a_1+a_2+\dots+a_n$ и $a_n+a_{n-1}+\dots+a_1$. В $k$-м столбце стоят $a_k$ и $a_{n+1-k}$, сумма номеров всегда $n+1$, поэтому по \Pv{10} каждый столбец равен $a_1+a_n$. Столбцов $n$: $2s_n=n(a_1+a_n)$. Подставив $a_n=a_1+(n-1)d$, получаем вторую формулу.
+\end{dukaz}
+Словами: \textbf{сумма $=$ среднее первого и последнего $\times$ число слагаемых}. При нечётном $n$ среднее — это средний член: $s_7=7a_4$, \ $s_5=5a_3$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{4pt}
+\begin{tikzpicture}[xscale=0.62, yscale=0.24, font=\scriptsize]
+\foreach \i in {1, ..., 5} { \pgfmathtruncatemacro\h{2*\i+1}
+  \draw[pecteal, fill=pecteal!35] (\i, 0) rectangle (\i+1, \h);
+  \draw[pecamber!85!black, fill=pecamber!18] (\i, \h) rectangle (\i+1, 14);
+  \pgfmathtruncatemacro\g{14-\h}
+  \node at (\i+0.5, \h/2) {$\h$}; \node[pecamber!85!black] at (\i+0.5, {(14+\h)/2}) {$\g$}; }
+\draw[pecgrey, <->] (1, -1) -- (6, -1) node[midway, below] {$n=5$};
+\draw[pecgrey, <->] (6.4, 0) -- (6.4, 14) node[midway, right] {$a_1{+}a_5$};
+\end{tikzpicture}\\[-2pt]
+{\raggedright\scriptsize\color{pecgrey}$3+5+7+9+11$ и та же сумма «вверх ногами» — прямоугольник $5\times14$: \ $s_5=\frac{5\cdot14}2=35$\par}
+\end{minipage}
+
+\begin{priklad}{6}{součet a počet členů}
+a) $a_1=3$, $d=4$: \ $a_{20}=3+19\cdot4=79$, \ $s_{20}\rovnaP{11}\dfrac{20}2(3+79)=820$.\\
+b) Součet všech trojciferných násobků sedmi: \ $105, 112, \dots, 994$. \ Počet: $105+7(n-1)=994$ $\Rightarrow$ $n=128$. \ $s=\dfrac{128}2(105+994)=64\cdot1099=70\,336$.\\
+c) $a_1=5$, $d=4$, $s_n=230$. Kolik je členů? \ $\dfrac n2\bigl(10+4(n-1)\bigr)=n(2n+3)=230$ $\Rightarrow$ $2n^2+3n-230=0$, \ $D=43^2$, \ $n=10$ (druhý kořen $-\frac{23}2$ nevyhovuje).
+\proc{в b) почему сначала ищем число слагаемых, а в c) отбрасываем второй корень?}
+\end{priklad}
+
+\begin{tedty}{6}
+a) $a_1=-4$, $d=3$: \ $s_{16}$.\quad b) Součet všech dvojciferných lichých čísel.\quad c) $3+8+13+\dots+98$.
+\end{tedty}
+
+\begin{priklad}{7}{ze součtu zpět k $a_1$ a $d$}
+$a_4=11$, $s_6=54$. \ Rychle: $s_6=\frac62(a_1+a_6)\rovnaP{10}3(a_3+a_4)=54$ $\Rightarrow$ $a_3+a_4=18$, \ $a_3=7$, \ $d=4$, \ $a_1=11-3\cdot4=-1$.\\
+Univerzálně: \ $a_1+3d=11$, \ $6a_1+15d=54$; z první $a_1=11-3d$, dosadíme: $66-3d=54$, $d=4$, $a_1=-1$. \ Проверка: $-1+3+7+11+15+19=54$. \ok
+\proc{почему $a_1+a_6$ можно заменить на $a_3+a_4$, но нельзя на $a_3+a_5$?}
+\end{priklad}
+
+\begin{tedty}{7}
+$a_5=13$, $s_8=92$. Určete $a_1$ a $d$.
+\end{tedty}
+
+\section{Blok IV: Slovní úlohy — člen, nebo součet?}
+
+\begin{metoda}
+\textbf{Dvě otázky, dva vzorce.} «Kolik \emph{ve 12. měsíci}, v poslední řadě, za dvanáctý metr?» — \textbf{člen} $a_{12}$ (\Pv9). «Kolik \emph{za 12 měsíců}, celkem, dohromady?» — \textbf{součet} $s_{12}$ (\Pv{11}). Nejdřív si napište $a_1$, $d$ a co znamená $n$.
+\end{metoda}
+
+\begin{priklad}{8}{spoření}
+Eva uložila první měsíc $500$ Kč a každý další měsíc o $50$ Kč více než v předchozím. \ $a_1=500$, $d=50$.\\
+a) Ve 12. měsíci uloží $a_{12}=500+11\cdot50=1050$ Kč.\qquad b) Za celý rok uloží $s_{12}=\frac{12}2(500+1050)=9300$ Kč.\\
+c) Za kolik měsíců bude mít aspoň $20\,000$ Kč? \ $\frac n2\bigl(1000+50(n-1)\bigr)\ge20\,000$ $\Leftrightarrow$ $n(n+19)\ge800$. \ $n=20$: $780$; \ $n=21$: $840$ — \textbf{za 21 měsíců}.
+\proc{почему в c) неравенство можно решить подбором, а не через дискриминант?}
+\end{priklad}
+
+\begin{tedty}{8}
+Vykopání studny: první metr stojí $800$ Kč, každý další o $150$ Kč více než předchozí. \ a) Kolik stojí dvanáctý metr?\quad b) Kolik stojí celá studna hluboká $12$ m?\quad c) Jak hlubokou studnu (v celých metrech) pořídíme za $10\,000$ Kč?
+\end{tedty}
+
+\begin{tabbox}[pecred]{NAJDI CHYBU: TŘI ŘEŠENÍ STUDENTŮ}
+\textbf{Petr:} «Mezi čísla $3$ a $23$ vkládám čtyři čísla, proto $d=\dfrac{23-3}4=5$.»\\
+\textbf{Jana:} «$a_1=2$, $d=5$, takže $a_{10}=2+10\cdot5=52$.»\\
+\textbf{Marek:} «$4+7+10+\dots+100$: počet členů je $\dfrac{100-4}3=32$, součet $\dfrac{32}2(4+100)=1664$.»\\[2pt]
+Найдите ошибку в каждом решении и укажите формулу (\Pv{…}), которая её исправляет.
+\end{tabbox}
+
+\needspace{13\baselineskip}
+\begin{tabbox}[pecpurple]{★ TAKTIKA U ZKOUŠKY}
+\begin{enumerate}
+\item «Вставить $k$ чисел»: $d=\dfrac{v-u}{k+1}$. Сумма вставленных чисел равна $k\cdot\dfrac{u+v}2$ — даже $d$ не нужно (почему?).
+\item Сумма двух членов в условии? Сложите номера: если сумма чётная, сразу получаете средний член (\Pv{10}).
+\item Иначе всё через $a_1$ и $d$ — две неизвестные, два уравнения. Этот путь работает всегда.
+\item Словесная задача: сначала решите, что спрашивают — член или сумму. Оба числа обычно есть среди вариантов.
+\item «Jiná odpověď» или «žádná z odpovědí» выбирайте только после проверки: подставьте $a_1$ и $d$ в условие.
+\end{enumerate}
+\end{tabbox}
+
+\section{Úlohy}
+
+\begin{uloha}{Úloha 1: Dvacátý člen\vlastni}
+V aritmetické posloupnosti je $a_1=7$ a $d=-2$. Pak $a_{20}=$
+\opts{$-33$}{$-31$}{$45$}{$-38$}{$-29$}
+\end{uloha}
+
+\begin{uloha}{Úloha 2: První člen\vlastni}
+V aritmetické posloupnosti je $a_5=9$ a $a_{11}=27$. Pak $a_1=$
+\opts{$-6$}{$3$}{$0$}{$-3$}{$6$}
+\end{uloha}
+
+\begin{uloha}{Úloha 3: Diference ze vzorce\vlastni}
+Aritmetická posloupnost je dána vzorcem $a_n=\dfrac{7-4n}5$. Její diference je
+\opts{$\frac75$}{$-4$}{$\frac35$}{$-\frac45$}{$\frac45$}
+\end{uloha}
+
+\begin{uloha}{Úloha 4: Součet dvou členů\vlastni}
+V aritmetické posloupnosti je $a_3+a_{11}=34$. Pak $a_7$
+\opts{je $17$}{je $34$}{je $14$}{je $8{,}5$}{nelze určit}
+\end{uloha}
+
+\begin{uloha}{Úloha 5: Tři členy s neznámou\vlastni}
+Čísla $x-1,\ 2x+1,\ 4x-3$ jsou v tomto pořadí po sobě jdoucí členy aritmetické posloupnosti. Její diference je
+\opts{$6$}{$13$}{$5$}{$2$}{$8$}
+\end{uloha}
+
+\begin{uloha}{Úloha 6: Vložená čísla\vlastni}
+Mezi čísla $4$ a $40$ je vloženo osm čísel tak, že všech deset čísel tvoří aritmetickou posloupnost. Největší vložené číslo je
+\opts{$35{,}5$}{$32$}{$36$}{$37$}{$31$}
+\end{uloha}
+
+\begin{uloha}{Úloha 7: Součet třiceti členů\vlastni}
+V aritmetické posloupnosti je $a_1=2$ a $d=3$. Pak $s_{30}=$
+\opts{$2730$}{$1410$}{$1305$}{$1365$}{$1335$}
+\end{uloha}
+
+\begin{uloha}{Úloha 8: Kolik členů?\vlastni}
+Kolik prvních členů aritmetické posloupnosti $6,\ 10,\ 14,\ \dots$ má součet $240$?
+\opts{$10$}{$12$}{$11$}{$9$}{$15$}
+\end{uloha}
+
+\begin{uloha}{Úloha 9: Dvě podmínky\vlastni}
+V aritmetické posloupnosti platí $a_2+a_6=20$ a $a_3+a_8=29$. Pak $a_{10}=$
+\opts{$31$}{$27$}{$25$}{$28$}{$30$}
+\end{uloha}
+
+\begin{uloha}{Úloha 10: Splátky\vlastni}
+Podnikatel splácí půjčku: první splátka je $2000$ Kč a každá další je o $200$ Kč vyšší než předchozí. Kolik korun splatí prvními dvanácti splátkami?
+\opts{$26\,400$}{$50\,400$}{$37\,200$}{$4200$}{$38\,400$}
+\end{uloha}
+
+\nadpis{Úlohy z přijímacích testů}
+{\small Условия — дословно из вступительных тестов; варианты сохранены. Úlohu 11 вы видели в лекции 3 — теперь решите её за полминуты по \Pv{10}.\par}
+
+\begin{uloha}{Úloha 11 --- VŠE, vzorový test pro přijímací zkoušky z matematiky -- FMV (příklad 1, 60 bodů)}
+Mezi kořeny kvadratické rovnice $x^2-7x-8=0$ vložte dvě čísla tak, aby spolu s těmito kořeny vznikly první čtyři členy aritmetické posloupnosti. Součet vložených čísel je
+\begin{tvrzeni}[a]
+\item $1$
+\item $5$
+\item $7$
+\item $3$
+\item jiná odpověď
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 12 --- PEF ČZU, vzorové příklady k přijímací zkoušce (příklad 4)}
+Pro aritmetickou posloupnost platí $a_5-a_1=12$, $a_3=7$. Člen $a_{12}$ je roven číslu:
+\begin{tvrzeni}[a]
+\item $34$
+\item $31$
+\item $27$
+\item $19$
+\item žádná z uvedených odpovědí není správná
+\end{tvrzeni}
+\end{uloha}
+
+\begin{uloha}{Úloha 13 --- VŠCHT, přijímací zkouška Matematika, ukázka vzorového testu (úloha 3)}
+V aritmetické posloupnosti je součet třetího a čtvrtého členu roven 16 a součet pátého a šestého členu je roven 24. První člen je roven
+\begin{tvrzeni}[a]
+\item $2$
+\item $3$
+\item $4$
+\item $6$
+\end{tvrzeni}
+\end{uloha}
+
+\zdroj{Zdroje: VŠE v Praze — vzorový test pro přijímací zkoušky z matematiky, FMV, příklad 1 (tatáž úloha i ve vzorových testech FFÚ a FPH a FIS); ČZU v Praze, PEF — vzorové příklady k přijímací zkoušce, příklad 4; VŠCHT Praha — ukázka vzorového testu z matematiky, úloha 3.}
+
+\section{Shrnutí}
+
+\begin{tabbox}[pecblue]{SHRNUTÍ NA JEDNÉ KARTĚ}
+\begin{minipage}[t]{0.48\linewidth}
+Aritmetická: $a_{n+1}=a_n+d$ pro každé $n$\\
+$a_n=a_1+(n-1)d$\\
+$a_r=a_s+(r-s)d$\\
+$a_n=\alpha n+\beta$ $\Rightarrow$ $d=\alpha$\\
+Vložit $k$ čísel mezi $u$ a $v$: $d=\frac{v-u}{k+1}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+$a_{n-1}+a_{n+1}=2a_n$ (průměr sousedů)\\
+$p+q=r+s$ $\Rightarrow$ $a_p+a_q=a_r+a_s$\\
+$s_n=\frac n2(a_1+a_n)$\\
+$s_n=na_1+\frac{n(n-1)}2d$\\
+«Ve 12. měsíci»: $a_{12}$; «za 12 měsíců»: $s_{12}$
+\end{minipage}
+\end{tabbox}
+
+\needspace{14\baselineskip}
+\begin{tabbox}[pecgreen]{ZKONTROLUJ SE: UMÍM…}
+Отметьте, что получается уверенно. Если пункт не отмечен — повторите пример и решите задачу ещё раз.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\zaskrtni & узнавать арифметическую последовательность и находить $d$, $a_n$, номер члена (\Pv8, \Pv9) & примеры 1–2 $\to$ úlohy 1–3\\
+\zaskrtni & вставлять числа между двумя данными (\Pv9) & пример 3 $\to$ úlohy 6, 11\\
+\zaskrtni & пользоваться средним соседей и системой для $a_1$, $d$ (\Pv{10}) & примеры 4–5 $\to$ úlohy 4, 5, 9, 12, 13\\
+\zaskrtni & считать сумму и число слагаемых (\Pv{11}) & примеры 6–7 $\to$ úlohy 7, 8\\
+\zaskrtni & отличать «в 12-м месяце» от «за 12 месяцев» (Blok IV) & пример 8 $\to$ úloha 10\\
+\end{tabularx}
+\end{tabbox}
+
+{\small\textit{Domácí úkol k tématu 19 dostanete na samostatném listu. Příště: téma 20 „Geometrická posloupnost“.}\par}
+
+\section{Slovníček}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\itshape\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textup{\textbf{Česky}} & \textbf{По-русски} & \textup{\textbf{Česky}} & \textbf{По-русски}\\
+\midrule
+aritmetická posloupnost & арифметическая прогрессия & součet prvních $n$ členů & сумма первых $n$ членов \\
+diference & разность (прогрессии) & počet členů & число членов \\
+po sobě jdoucí členy & последовательные члены & vložit čísla mezi… & вставить числа между… \\
+sousední členy & соседние члены & v tomto pořadí & в этом порядке \\
+aritmetický průměr & среднее арифметическое & o $50$ více než… & на 50 больше, чем… \\
+prostřední člen & средний член & splátka & платёж (по кредиту) \\
+\bottomrule
+\end{tabularx}}
+
+\needspace{14\baselineskip}
+\section*{Klíč pro samokontrolu}
+{\small Ответы только к заданиям для самопроверки. Ответы к úlohám 1–13 разбираем на занятии.\par\smallskip
+\renewcommand\arraystretch{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Opakování & a) $a_1=2$, rozdíl $5$; b) $210$; c) $s_5-s_4=25-16=9$; d) $2n-1=39$, $n=20$.\\
+Objevné A–C & A) a) $d=4$: další $21$, $a_{20}=81$; c) $d=-3$: další $-2$, $a_{20}=-47$; b), d) rozdíl není stálý. \ B) všechny jsou $30$ — součet pořadí je vždy $8$; $a_1+a_5=22$, ale $a_2+a_6=30$: $1+5\ne2+6$. \ C) $10$ sloupců po $35$: $2s=350$, $s=175$; smíme, protože rozdíl je stálý, a proto mají všechny sloupce stejný součet.\\
+Teď ty 1–3 & 1) a) ano, $d=-5$; b) ne: $\frac12, \frac23, \frac34$ — rozdíly $\frac16$ a $\frac1{12}$; c) ano, $a_n=2n+\frac12$, $d=2$. \ 2) a) $-58$; b) $d=3$, $a_1=-7$; c) $n=49$. \ 3) $d=3$: $-3, 0, 3, 6$.\\
+Teď ty 4–5 & 4) a) $20$; b) $x=5$ (čísla $9, 10, 11$); c) $a_3=7$, $a_7=19$, $d=3$, $a_1=1$. \ 5) a) $d=3$, $a_1=2$; b) $2a_1+3d=-1$, $a_4=4$: $d=3$, $a_1=-5$.\\
+Mat. pauza & 1) $1+\dots+9=45$, tři řádky: $45:3=15$. 2) Ano; součet všech $\frac92(2+26)=126$, řádek $42$, uprostřed $14$. 3) $\frac{16\cdot17}2:4=34$.\\
+Teď ty 6–7 & 6) a) $a_{16}=41$, $s_{16}=296$; b) $45$ čísel od $11$ do $99$: $2475$; c) $n=20$, $1010$. \ 7) $4(a_4+a_5)=92$, $a_4=10$, $d=3$, $a_1=1$.\\
+Teď ty 8 & a) $2450$ Kč; b) $19\,500$ Kč; c) $7$ m ($s_7=8750$, $s_8=10\,600$).\\
+Najdi chybu & Petr: 4 vložená čísla — 5 kroků, $d=\frac{20}5=4$ (\Pv9). Jana: $a_{10}=2+9\cdot5=47$ (\Pv9). Marek: 32 — число шагов, členů je $33$, $s=\frac{33}2\cdot104=1716$ (\Pv9, \Pv{11}).\\
+\bottomrule
+\end{tabularx}}
+
+\begin{ucitel}[PRO UČITELE: KLÍČ K ÚLOHÁM 1–13]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X >{\bfseries}l X@{}}
+1 B & $7-19\cdot2$; A — 20 шагов & 8 A & $n(2n+4)=240$\\
+2 D & $6d=18$, $a_1=9-4\cdot3$ & 9 D & $a_4=10$; $2a_1+9d=29$: $d=3$, $a_1=1$\\
+3 D & коэффициент при $n$ & 10 C & $a_{12}=4200$; $6(2000+4200)$; D — это $a_{12}$\\
+4 A & $3+11=2\cdot7$ & 11 c & kořeny $-1$, $8$; $2\cdot\frac{-1+8}2=7$\\
+5 E & $x=6$: $5, 13, 21$ & 12 a & $4d=12$, $a_{12}=a_3+9d=34$\\
+6 C & $d=\frac{36}9=4$; A — делили на 8 & 13 b & $4d=8$, $2a_1+5d=16$\\
+7 D & $a_{30}=89$; $15\cdot91$; B — 30 шагов & & \\
+\end{tabularx}
+\smallskip
+Все ответы проверены расчётом (точно, sympy): \texttt{check\_19.py}.
+\end{ucitel}
+
+\end{document}
