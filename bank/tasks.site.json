@@ -17947,6 +17947,60 @@
  "18": [
   {
    "q": "P1",
+   "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 1 (úloha 14, 1 bod)",
+   "body": "Součet všech lichých čísel od 1 do 99 je",
+   "opts": [
+    "<span class=\"m\" data-tex=\"1250\"></span>",
+    "<span class=\"m\" data-tex=\"3200\"></span>",
+    "<span class=\"m\" data-tex=\"5050\"></span>",
+    "<span class=\"m\" data-tex=\"2500\"></span>",
+    "<span class=\"m\" data-tex=\"1800\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "d",
+   "sol": "<span class=\"m\" data-tex=\"50\"></span> členů, <span class=\"m\" data-tex=\"\\frac{50(1+99)}2=2500\"></span>.",
+   "id": "vut-fsi-2014-z1-14",
+   "uni": "VUT",
+   "fac": "FSI",
+   "level": 1,
+   "topics": [
+    18,
+    19
+   ],
+   "needs_original": false,
+   "also_in": [
+    "FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 7 (úloha 14, 1 b)"
+   ]
+  },
+  {
+   "q": "P2",
+   "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 14, 1 bod)",
+   "body": "Součet všech sudých čísel od 2 do 100 je",
+   "opts": [
+    "<span class=\"m\" data-tex=\"1250\"></span>",
+    "<span class=\"m\" data-tex=\"2550\"></span>",
+    "<span class=\"m\" data-tex=\"5050\"></span>",
+    "<span class=\"m\" data-tex=\"2500\"></span>",
+    "<span class=\"m\" data-tex=\"1800\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "b",
+   "sol": "<span class=\"m\" data-tex=\"\\frac{50(2+100)}2\"></span>.",
+   "id": "vut-fsi-2014-z9-14",
+   "uni": "VUT",
+   "fac": "FSI",
+   "level": 1,
+   "topics": [
+    18,
+    19
+   ],
+   "needs_original": false,
+   "also_in": [
+    "FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 14, 1 b)"
+   ]
+  },
+  {
+   "q": "P3",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 33)",
    "body": "Posloupnost reálných čísel <span class=\"m\" data-tex=\"(a_n)\"></span> je klesající, právě když pro všechna <span class=\"m\" data-tex=\"n\\in\\mathbb N\"></span> platí:",
    "opts": [
@@ -17968,7 +18022,7 @@
    "needs_original": false
   },
   {
-   "q": "P2",
+   "q": "P4",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 68)",
    "body": "Určete prvních pět členů a <span class=\"m\" data-tex=\"a_{10}\"></span> posloupnosti <span class=\"m\" data-tex=\"a_n=\\dfrac{(-1)^nn}{n+1}\"></span>.",
    "answer": "<span class=\"m\" data-tex=\"-\\frac12,\\frac23,-\\frac34,\\frac45,-\\frac56\"></span>; <span class=\"m\" data-tex=\"a_{10}=\\frac{10}{11}\"></span>",
@@ -17983,7 +18037,7 @@
    "needs_original": false
   },
   {
-   "q": "P3",
+   "q": "P5",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 108)",
    "body": "Člen <span class=\"m\" data-tex=\"a_4\"></span> posloupnosti dané rekurentně <span class=\"m\" data-tex=\"a_{n+1}=2a_n+3\"></span>, <span class=\"m\" data-tex=\"a_1=-1\"></span>, je",
    "opts": [
@@ -18006,7 +18060,214 @@
    "needs_original": false
   },
   {
-   "q": "P4",
+   "q": "P6",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 110)",
+   "body": "Je dána posloupnost <span class=\"m\" data-tex=\"a_n=n^2+5n\"></span>. Pak <span class=\"m\" data-tex=\"a_{2n}\"></span> je rovno",
+   "opts": [
+    "<span class=\"m\" data-tex=\"4n^2+20n\"></span>",
+    "<span class=\"m\" data-tex=\"2n^2+5n\"></span>",
+    "<span class=\"m\" data-tex=\"2n^2+10n\"></span>",
+    "<span class=\"m\" data-tex=\"4n^2+5n\"></span>",
+    "<span class=\"m\" data-tex=\"4n^2+10n\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "e",
+   "sol": "Za každé <span class=\"m\" data-tex=\"n\"></span> dosadíme <span class=\"m\" data-tex=\"2n\"></span>: <span class=\"m\" data-tex=\"(2n)^2+5\\cdot2n=4n^2+10n\"></span>.",
+   "id": "vl-obec-110",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P7",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 111)",
+   "body": "Pro posloupnost <span class=\"m\" data-tex=\"a_n=3n^2+n\"></span> je rozdíl <span class=\"m\" data-tex=\"a_{n+1}-a_n\"></span> roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"6n+4\"></span>",
+    "<span class=\"m\" data-tex=\"6n+3\"></span>",
+    "<span class=\"m\" data-tex=\"3n^2+7n+4\"></span>",
+    "<span class=\"m\" data-tex=\"6n+1\"></span>",
+    "<span class=\"m\" data-tex=\"1\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "a",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+1}=3(n+1)^2+(n+1)=3n^2+7n+4\"></span>, po odečtení <span class=\"m\" data-tex=\"a_n\"></span> zbude <span class=\"m\" data-tex=\"6n+4\"></span>.",
+   "id": "vl-obec-111",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P8",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 112)",
+   "body": "Posloupnost je dána vztahy <span class=\"m\" data-tex=\"a_1=20\"></span>, <span class=\"m\" data-tex=\"a_{n+1}=\\dfrac{a_n}2+2\"></span>. Člen <span class=\"m\" data-tex=\"a_5\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"6\"></span>",
+    "<span class=\"m\" data-tex=\"4\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac92\"></span>",
+    "<span class=\"m\" data-tex=\"5\"></span>",
+    "<span class=\"m\" data-tex=\"8\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "d",
+   "sol": "<span class=\"m\" data-tex=\"20,\\ 12,\\ 8,\\ 6,\\ 5\"></span>.",
+   "id": "vl-obec-112",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P9",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 113)",
+   "body": "Je dána posloupnost <span class=\"m\" data-tex=\"a_n=(-1)^{n+1}\\cdot n^2\"></span>. Součet <span class=\"m\" data-tex=\"a_1+a_2+a_3+a_4\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"30\"></span>",
+    "<span class=\"m\" data-tex=\"-6\"></span>",
+    "<span class=\"m\" data-tex=\"-10\"></span>",
+    "<span class=\"m\" data-tex=\"10\"></span>",
+    "<span class=\"m\" data-tex=\"-30\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "c",
+   "sol": "<span class=\"m\" data-tex=\"1-4+9-16=-10\"></span>.",
+   "id": "vl-obec-113",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P10",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 114)",
+   "body": "Která z posloupností je omezená shora, ale není omezená zdola?",
+   "opts": [
+    "<span class=\"m\" data-tex=\"a_n=\\dfrac n{n+9}\"></span>",
+    "<span class=\"m\" data-tex=\"a_n=9-2n\"></span>",
+    "<span class=\"m\" data-tex=\"a_n=n^2-9\"></span>",
+    "<span class=\"m\" data-tex=\"a_n=(-1)^n\\cdot n\"></span>",
+    "<span class=\"m\" data-tex=\"a_n=\\dfrac9n\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "b",
+   "sol": "<span class=\"m\" data-tex=\"9-2n\\le7\"></span> a hodnoty klesají pod každou mez. <span class=\"m\" data-tex=\"n^2-9\"></span> a <span class=\"m\" data-tex=\"(-1)^n n\"></span> nejsou omezené shora, <span class=\"m\" data-tex=\"\\frac9n\"></span> a <span class=\"m\" data-tex=\"\\frac n{n+9}\"></span> jsou omezené z obou stran.",
+   "id": "vl-obec-114",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P11",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 115)",
+   "body": "Posloupnost <span class=\"m\" data-tex=\"a_n=4+(-1)^n\"></span>",
+   "opts": [
+    "je konstantní",
+    "je omezená a není monotónní",
+    "je rostoucí a omezená",
+    "je klesající a omezená",
+    "není omezená"
+   ],
+   "letters": "abcde",
+   "key": "b",
+   "sol": "Členy jsou střídavě <span class=\"m\" data-tex=\"3,5,3,5,\\dots\"></span>: <span class=\"m\" data-tex=\"3\\le a_n\\le5\"></span>, ale posloupnost neroste ani neklesá.",
+   "id": "vl-obec-115",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P12",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 116)",
+   "body": "Součet <span class=\"m\" data-tex=\"5+10+15+\\dots+100\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"2100\"></span>",
+    "<span class=\"m\" data-tex=\"1025\"></span>",
+    "<span class=\"m\" data-tex=\"1050\"></span>",
+    "<span class=\"m\" data-tex=\"1155\"></span>",
+    "<span class=\"m\" data-tex=\"1000\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "c",
+   "sol": "<span class=\"m\" data-tex=\"5(1+2+\\dots+20)=5\\cdot\\frac{20\\cdot21}2=1050\"></span>.",
+   "id": "vl-obec-116",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P13",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 117)",
+   "body": "Kolik sčítanců má součet <span class=\"m\" data-tex=\"7+11+15+\\dots+127\"></span>?",
+   "opts": [
+    "<span class=\"m\" data-tex=\"32\"></span>",
+    "<span class=\"m\" data-tex=\"30\"></span>",
+    "<span class=\"m\" data-tex=\"120\"></span>",
+    "<span class=\"m\" data-tex=\"31\"></span>",
+    "<span class=\"m\" data-tex=\"29\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "d",
+   "sol": "<span class=\"m\" data-tex=\"n\"></span>-tý sčítanec je <span class=\"m\" data-tex=\"4n+3\"></span>; z <span class=\"m\" data-tex=\"4n+3=127\"></span> plyne <span class=\"m\" data-tex=\"n=31\"></span>.",
+   "id": "vl-obec-117",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P14",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 118)",
+   "body": "Posloupnost <span class=\"m\" data-tex=\"a_n=(p-3)n+5\"></span> je klesající, právě když",
+   "opts": [
+    "<span class=\"m\" data-tex=\"p\\le3\"></span>",
+    "<span class=\"m\" data-tex=\"p&gt;3\"></span>",
+    "<span class=\"m\" data-tex=\"p&lt;-2\"></span>",
+    "<span class=\"m\" data-tex=\"p&lt;0\"></span>",
+    "<span class=\"m\" data-tex=\"p&lt;3\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "e",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+1}-a_n=p-3&lt;0\"></span>. Pro <span class=\"m\" data-tex=\"p=3\"></span> je posloupnost konstantní.",
+   "id": "vl-obec-118",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P15",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 154)",
    "body": "Posloupnost <span class=\"m\" data-tex=\"\\left(\\dfrac{n+3}n\\right)_{n=1}^\\infty\"></span>:",
    "opts": [
@@ -18028,7 +18289,61 @@
    "needs_original": false
   },
   {
-   "q": "P5",
+   "q": "P16",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 169)",
+   "body": "Je dána posloupnost <span class=\"m\" data-tex=\"a_n=\\dfrac{2n-1}{n+3}\"></span>. Vyjádřete <span class=\"m\" data-tex=\"a_{n+1}\"></span> a určete <span class=\"m\" data-tex=\"a_9\"></span>.",
+   "answer": "<span class=\"m\" data-tex=\"a_{n+1}=\\dfrac{2n+1}{n+4}\"></span>, <span class=\"m\" data-tex=\"a_9=\\dfrac{17}{12}\"></span>",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+1}=\\frac{2(n+1)-1}{(n+1)+3}=\\frac{2n+1}{n+4}\"></span>; <span class=\"m\" data-tex=\"a_9=\\frac{2\\cdot9-1}{9+3}=\\frac{17}{12}\"></span>.",
+   "id": "vl-cvut-169",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P17",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 170)",
+   "body": "Kolik členů posloupnosti <span class=\"m\" data-tex=\"a_n=|n-6|\"></span> je menších než <span class=\"m\" data-tex=\"3\"></span>?",
+   "opts": [
+    "<span class=\"m\" data-tex=\"6\"></span>",
+    "<span class=\"m\" data-tex=\"2\"></span>",
+    "<span class=\"m\" data-tex=\"8\"></span>",
+    "<span class=\"m\" data-tex=\"5\"></span>",
+    "<span class=\"m\" data-tex=\"3\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "d",
+   "sol": "<span class=\"m\" data-tex=\"|n-6|&lt;3\"></span> znamená <span class=\"m\" data-tex=\"3&lt;n&lt;9\"></span>, tedy <span class=\"m\" data-tex=\"n=4,5,6,7,8\"></span>.",
+   "id": "vl-cvut-170",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18,
+    5
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P18",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 171)",
+   "body": "Určete prvních pět členů posloupnosti <span class=\"m\" data-tex=\"a_1=1\"></span>, <span class=\"m\" data-tex=\"a_2=3\"></span>, <span class=\"m\" data-tex=\"a_{n+2}=2a_{n+1}-a_n\"></span> a najděte vzorec pro <span class=\"m\" data-tex=\"n\"></span>-tý člen.",
+   "answer": "<span class=\"m\" data-tex=\"1,3,5,7,9\"></span>; <span class=\"m\" data-tex=\"a_n=2n-1\"></span>",
+   "sol": "Vzorec ověříme dosazením: <span class=\"m\" data-tex=\"2(2n+1)-(2n-1)=2n+3=a_{n+2}\"></span>.",
+   "id": "vl-cvut-171",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 1,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P19",
    "src": "FEL ČVUT, vzorový přijímací test VZOR01 (příklad 7, 1 bod)",
    "body": "Jsou dány dvě rekurentní posloupnosti <span class=\"m\" data-tex=\"(a_n)_{n=1}^{\\infty}\"></span> a <span class=\"m\" data-tex=\"(b_n)_{n=1}^{\\infty}\"></span> následujícími vztahy: <span class=\"m\" data-tex=\"a_1=3\"></span>, <span class=\"m\" data-tex=\"b_1=0\"></span> a pro <span class=\"m\" data-tex=\"n\\geqq2\"></span> platí <span class=\"m\" data-tex=\"a_n=2\\cdot a_{n-1}\"></span>, <span class=\"m\" data-tex=\"b_n=b_{n-1}+a_n\"></span>. Určete <span class=\"m\" data-tex=\"b_{11}\"></span>.",
    "opts": [
@@ -18052,7 +18367,34 @@
    "needs_original": false
   },
   {
-   "q": "P6",
+   "q": "P20",
+   "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 8 (úloha 15, 1 bod)",
+   "body": "36 rour stejného průměru bude uloženo na sebe. Kolik kusů nejméně musí mít zakládající řada?",
+   "opts": [
+    "<span class=\"m\" data-tex=\"10\"></span>",
+    "<span class=\"m\" data-tex=\"9\"></span>",
+    "<span class=\"m\" data-tex=\"8\"></span>",
+    "<span class=\"m\" data-tex=\"7\"></span>",
+    "<span class=\"m\" data-tex=\"6\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "c",
+   "sol": "Řady po <span class=\"m\" data-tex=\"n,n-1,\\dots,1\"></span>: <span class=\"m\" data-tex=\"\\frac{n(n+1)}2=36\"></span>.",
+   "id": "vut-fsi-2014-z8-15",
+   "uni": "VUT",
+   "fac": "FSI",
+   "level": 2,
+   "topics": [
+    18,
+    19
+   ],
+   "needs_original": false,
+   "also_in": [
+    "FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 15, 1 b)"
+   ]
+  },
+  {
+   "q": "P21",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 69)",
    "body": "Posloupnost <span class=\"m\" data-tex=\"\\left(n^2-n+2\\right)_{n=1}^\\infty\"></span> je zadána rekurentně jako:",
    "opts": [
@@ -18074,7 +18416,7 @@
    "needs_original": false
   },
   {
-   "q": "P7",
+   "q": "P22",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 72)",
    "body": "Určete člen <span class=\"m\" data-tex=\"a_5\"></span> posloupnosti dané rekurentně <span class=\"m\" data-tex=\"a_1=1\"></span>, <span class=\"m\" data-tex=\"a_2=2\"></span>, <span class=\"m\" data-tex=\"a_{n+2}=a_{n+1}+2a_n\"></span>.",
    "answer": "<span class=\"m\" data-tex=\"a_5=16\"></span>",
@@ -18089,7 +18431,279 @@
    "needs_original": false
   },
   {
-   "q": "P8",
+   "q": "P23",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 119)",
+   "body": "Pro součet prvních <span class=\"m\" data-tex=\"n\"></span> členů posloupnosti platí <span class=\"m\" data-tex=\"s_n=n^2-4n+6\"></span>. Které tvrzení je pravdivé?",
+   "opts": [
+    "<span class=\"m\" data-tex=\"a_1=3\"></span> a <span class=\"m\" data-tex=\"a_n=2n-5\"></span> pro <span class=\"m\" data-tex=\"n\\ge2\"></span>",
+    "<span class=\"m\" data-tex=\"a_1=3\"></span> a <span class=\"m\" data-tex=\"a_n=2n-3\"></span> pro <span class=\"m\" data-tex=\"n\\ge2\"></span>",
+    "<span class=\"m\" data-tex=\"a_n=2n-3\"></span> pro všechna <span class=\"m\" data-tex=\"n\\in\\mathbb N\"></span>",
+    "<span class=\"m\" data-tex=\"a_n=2n-5\"></span> pro všechna <span class=\"m\" data-tex=\"n\\in\\mathbb N\"></span>",
+    "<span class=\"m\" data-tex=\"a_1=6\"></span> a <span class=\"m\" data-tex=\"a_n=2n-4\"></span> pro <span class=\"m\" data-tex=\"n\\ge2\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "a",
+   "sol": "<span class=\"m\" data-tex=\"a_1=s_1=3\"></span>. Pro <span class=\"m\" data-tex=\"n\\ge2\"></span> je <span class=\"m\" data-tex=\"a_n=s_n-s_{n-1}=2n-5\"></span>; pro <span class=\"m\" data-tex=\"n=1\"></span> by vzorec dal <span class=\"m\" data-tex=\"-3\"></span>, což není <span class=\"m\" data-tex=\"a_1\"></span>.",
+   "id": "vl-obec-119",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P24",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 120)",
+   "body": "Nejmenší člen posloupnosti <span class=\"m\" data-tex=\"a_n=n^2-11n+20\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"10\"></span>",
+    "nejmenší člen neexistuje",
+    "<span class=\"m\" data-tex=\"-10\"></span>",
+    "<span class=\"m\" data-tex=\"-8\"></span>",
+    "<span class=\"m\" data-tex=\"-\\dfrac{41}4\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "c",
+   "sol": "Vrchol paraboly je v <span class=\"m\" data-tex=\"5{,}5\"></span>, což není přirozené číslo. Nejblíže jsou <span class=\"m\" data-tex=\"n=5\"></span> a <span class=\"m\" data-tex=\"n=6\"></span>: <span class=\"m\" data-tex=\"a_5=a_6=-10\"></span>.",
+   "id": "vl-obec-120",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18,
+    9
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P25",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 121)",
+   "body": "Posloupnost je dána vztahy <span class=\"m\" data-tex=\"a_1=2\"></span>, <span class=\"m\" data-tex=\"a_{n+1}=1-\\dfrac1{a_n}\"></span>. Člen <span class=\"m\" data-tex=\"a_{100}\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"-\\dfrac12\"></span>",
+    "<span class=\"m\" data-tex=\"2\"></span>",
+    "<span class=\"m\" data-tex=\"-1\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac12\"></span>",
+    "<span class=\"m\" data-tex=\"1\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "b",
+   "sol": "<span class=\"m\" data-tex=\"2,\\frac12,-1,2,\\dots\"></span>: členy se opakují po třech a <span class=\"m\" data-tex=\"100=3\\cdot33+1\"></span>, proto <span class=\"m\" data-tex=\"a_{100}=a_1=2\"></span>.",
+   "id": "vl-obec-121",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P26",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 122)",
+   "body": "Součet <span class=\"m\" data-tex=\"\\dfrac1{1\\cdot2}+\\dfrac1{2\\cdot3}+\\dots+\\dfrac1{6\\cdot7}\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"\\dfrac78\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac56\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac17\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac67\"></span>",
+    "<span class=\"m\" data-tex=\"1\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "d",
+   "sol": "<span class=\"m\" data-tex=\"\\frac1{k(k+1)}=\\frac1k-\\frac1{k+1}\"></span>, vše kromě krajních členů se zruší: <span class=\"m\" data-tex=\"1-\\frac17=\\frac67\"></span>.",
+   "id": "vl-obec-122",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P27",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 123)",
+   "body": "Kolik členů posloupnosti <span class=\"m\" data-tex=\"a_n=\\dfrac{2n+15}n\"></span> jsou přirozená čísla?",
+   "opts": [
+    "nekonečně mnoho",
+    "<span class=\"m\" data-tex=\"3\"></span>",
+    "<span class=\"m\" data-tex=\"2\"></span>",
+    "<span class=\"m\" data-tex=\"5\"></span>",
+    "<span class=\"m\" data-tex=\"4\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "e",
+   "sol": "<span class=\"m\" data-tex=\"a_n=2+\\frac{15}n\"></span> je přirozené, právě když <span class=\"m\" data-tex=\"n\"></span> dělí <span class=\"m\" data-tex=\"15\"></span>: <span class=\"m\" data-tex=\"n=1,3,5,15\"></span>.",
+   "id": "vl-obec-123",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P28",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 124)",
+   "body": "V posloupnosti platí <span class=\"m\" data-tex=\"a_{n+2}=a_{n+1}+a_n\"></span> pro každé <span class=\"m\" data-tex=\"n\\in\\mathbb N\"></span>. Dále <span class=\"m\" data-tex=\"a_5=19\"></span> a <span class=\"m\" data-tex=\"a_7=50\"></span>. První člen <span class=\"m\" data-tex=\"a_1\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"2\"></span>",
+    "<span class=\"m\" data-tex=\"5\"></span>",
+    "<span class=\"m\" data-tex=\"3\"></span>",
+    "<span class=\"m\" data-tex=\"1\"></span>",
+    "<span class=\"m\" data-tex=\"7\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "a",
+   "sol": "Počítáme pozpátku: <span class=\"m\" data-tex=\"a_6=50-19=31\"></span>, <span class=\"m\" data-tex=\"a_4=12\"></span>, <span class=\"m\" data-tex=\"a_3=7\"></span>, <span class=\"m\" data-tex=\"a_2=5\"></span>, <span class=\"m\" data-tex=\"a_1=2\"></span>.",
+   "id": "vl-obec-124",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P29",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 172)",
+   "body": "Posloupnost <span class=\"m\" data-tex=\"a_n=\\dfrac n{3^n}\"></span>",
+   "opts": [
+    "je rostoucí a omezená",
+    "není monotónní ani omezená",
+    "je klesající a omezená",
+    "je klesající a není omezená zdola",
+    "není monotónní, klesá až od <span class=\"m\" data-tex=\"n=2\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "c",
+   "sol": "Členy jsou kladné a <span class=\"m\" data-tex=\"\\frac{a_{n+1}}{a_n}=\\frac{n+1}{3n}&lt;1\"></span> pro každé <span class=\"m\" data-tex=\"n\"></span>, proto klesá a <span class=\"m\" data-tex=\"0&lt;a_n\\le a_1=\\frac13\"></span>.",
+   "id": "vl-cvut-172",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P30",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 173)",
+   "body": "Kolik členů posloupnosti <span class=\"m\" data-tex=\"a_n=\\dfrac{n-12}{2n-7}\"></span> je záporných?",
+   "opts": [
+    "<span class=\"m\" data-tex=\"7\"></span>",
+    "<span class=\"m\" data-tex=\"8\"></span>",
+    "<span class=\"m\" data-tex=\"11\"></span>",
+    "<span class=\"m\" data-tex=\"9\"></span>",
+    "<span class=\"m\" data-tex=\"3\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "b",
+   "sol": "<span class=\"m\" data-tex=\"\\frac{n-12}{2n-7}&lt;0\"></span> pro <span class=\"m\" data-tex=\"n\\in\\left(\\frac72;12\\right)\"></span>, tedy <span class=\"m\" data-tex=\"n=4,5,\\dots,11\"></span>.",
+   "id": "vl-cvut-173",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18,
+    6
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P31",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 174)",
+   "body": "Největší člen posloupnosti <span class=\"m\" data-tex=\"a_n=\\dfrac n{n^2+9}\"></span> je roven",
+   "opts": [
+    "největší člen neexistuje",
+    "<span class=\"m\" data-tex=\"\\dfrac1{10}\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac2{13}\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac4{25}\"></span>",
+    "<span class=\"m\" data-tex=\"\\dfrac16\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "e",
+   "sol": "<span class=\"m\" data-tex=\"\\frac n{n^2+9}\\le\\frac16\"></span>, právě když <span class=\"m\" data-tex=\"(n-3)^2\\ge0\"></span>; rovnost nastává pro <span class=\"m\" data-tex=\"n=3\"></span>.",
+   "id": "vl-cvut-174",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P32",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 175)",
+   "body": "Posloupnost je dána vztahy <span class=\"m\" data-tex=\"a_1=1\"></span>, <span class=\"m\" data-tex=\"a_{n+1}=\\sqrt{a_n^2+3}\"></span>. Člen <span class=\"m\" data-tex=\"a_{34}\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"10\"></span>",
+    "<span class=\"m\" data-tex=\"100\"></span>",
+    "<span class=\"m\" data-tex=\"1+33\\sqrt3\"></span>",
+    "<span class=\"m\" data-tex=\"\\sqrt{102}\"></span>",
+    "<span class=\"m\" data-tex=\"\\sqrt{103}\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "a",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+1}^2=a_n^2+3\"></span>, proto <span class=\"m\" data-tex=\"a_n^2=1+3(n-1)=3n-2\"></span> a <span class=\"m\" data-tex=\"a_{34}=\\sqrt{100}=10\"></span>.",
+   "id": "vl-cvut-175",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18,
+    2
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P33",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 176)",
+   "body": "Určete součet všech dvojciferných přirozených čísel, která po dělení devíti dávají zbytek <span class=\"m\" data-tex=\"1\"></span>.",
+   "answer": "<span class=\"m\" data-tex=\"505\"></span>",
+   "sol": "Čísla <span class=\"m\" data-tex=\"10,19,28,\\dots,91\"></span>, je jich deset. Dvojice od krajů mají součet <span class=\"m\" data-tex=\"101\"></span>: <span class=\"m\" data-tex=\"5\\cdot101=505\"></span>.",
+   "id": "vl-cvut-176",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P34",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 177)",
+   "body": "Posloupnost <span class=\"m\" data-tex=\"a_n=\\dfrac{cn+1}{n+2}\"></span> je rostoucí, právě když",
+   "opts": [
+    "<span class=\"m\" data-tex=\"c&lt;\\dfrac12\"></span>",
+    "<span class=\"m\" data-tex=\"c\\ge\\dfrac12\"></span>",
+    "<span class=\"m\" data-tex=\"c&gt;0\"></span>",
+    "<span class=\"m\" data-tex=\"c&gt;2\"></span>",
+    "<span class=\"m\" data-tex=\"c&gt;\\dfrac12\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "e",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+1}-a_n=\\frac{2c-1}{(n+2)(n+3)}\"></span>, jmenovatel je kladný, proto <span class=\"m\" data-tex=\"2c-1&gt;0\"></span>.",
+   "id": "vl-cvut-177",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 2,
+   "topics": [
+    18,
+    4
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P35",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 23)",
    "body": "V posloupnosti s prvními členy <span class=\"m\" data-tex=\"a_1=1\"></span>, <span class=\"m\" data-tex=\"a_2=2\"></span> platí pro každé <span class=\"m\" data-tex=\"k\\in\\mathbb N\"></span>: <span class=\"m\" data-tex=\"a_{2k-1}\"></span>, <span class=\"m\" data-tex=\"a_{2k}\"></span>, <span class=\"m\" data-tex=\"a_{2k+1}\"></span> jsou po sobě jdoucí členy geometrické posloupnosti a <span class=\"m\" data-tex=\"a_{2k}\"></span>, <span class=\"m\" data-tex=\"a_{2k+1}\"></span>, <span class=\"m\" data-tex=\"a_{2k+2}\"></span> po sobě jdoucí členy aritmetické posloupnosti. Čemu je rovno <span class=\"m\" data-tex=\"a_7\"></span>?",
    "opts": [
@@ -18110,6 +18724,100 @@
     18,
     19,
     20
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P36",
+   "src": "Vlastní úloha ve stylu přijímacích testů (č. 125)",
+   "body": "Posloupnost <span class=\"m\" data-tex=\"a_n=n^2+pn\"></span> je rostoucí, právě když",
+   "opts": [
+    "<span class=\"m\" data-tex=\"p&gt;-3\"></span>",
+    "<span class=\"m\" data-tex=\"p\\ge-1\"></span>",
+    "<span class=\"m\" data-tex=\"p\\ge0\"></span>",
+    "<span class=\"m\" data-tex=\"p&lt;-3\"></span>",
+    "<span class=\"m\" data-tex=\"p&gt;-2\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "a",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+1}-a_n=2n+1+p&gt;0\"></span> má platit pro každé <span class=\"m\" data-tex=\"n\\in\\mathbb N\"></span>. Nejmenší hodnota je pro <span class=\"m\" data-tex=\"n=1\"></span>: <span class=\"m\" data-tex=\"3+p&gt;0\"></span>.",
+   "id": "vl-obec-125",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 3,
+   "topics": [
+    18,
+    4
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P37",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 178)",
+   "body": "Posloupnosti jsou dány vztahy <span class=\"m\" data-tex=\"a_1=b_1=1\"></span>, <span class=\"m\" data-tex=\"a_{n+1}=a_n+b_n\"></span>, <span class=\"m\" data-tex=\"b_{n+1}=a_n-b_n\"></span>. Člen <span class=\"m\" data-tex=\"a_{20}\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"2^{19}\"></span>",
+    "<span class=\"m\" data-tex=\"2^{10}\"></span>",
+    "<span class=\"m\" data-tex=\"2^{9}\"></span>",
+    "<span class=\"m\" data-tex=\"0\"></span>",
+    "<span class=\"m\" data-tex=\"2^{20}\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "b",
+   "sol": "<span class=\"m\" data-tex=\"a_{n+2}=a_{n+1}+b_{n+1}=(a_n+b_n)+(a_n-b_n)=2a_n\"></span>. Protože <span class=\"m\" data-tex=\"a_2=2\"></span>, je <span class=\"m\" data-tex=\"a_{20}=2\\cdot2^9=2^{10}\"></span>.",
+   "id": "vl-cvut-178",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 3,
+   "topics": [
+    18
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P38",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 179)",
+   "body": "Součet <span class=\"m\" data-tex=\"\\dfrac1{\\sqrt1+\\sqrt2}+\\dfrac1{\\sqrt2+\\sqrt3}+\\dots+\\dfrac1{\\sqrt{99}+\\sqrt{100}}\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"\\sqrt{99}-1\"></span>",
+    "<span class=\"m\" data-tex=\"\\sqrt{101}-1\"></span>",
+    "<span class=\"m\" data-tex=\"9\"></span>",
+    "<span class=\"m\" data-tex=\"10\"></span>",
+    "<span class=\"m\" data-tex=\"\\sqrt{99}\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "c",
+   "sol": "Usměrníme: <span class=\"m\" data-tex=\"\\frac1{\\sqrt k+\\sqrt{k+1}}=\\sqrt{k+1}-\\sqrt k\"></span>. Vše kromě krajních členů se zruší: <span class=\"m\" data-tex=\"\\sqrt{100}-\\sqrt1=9\"></span>.",
+   "id": "vl-cvut-179",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 3,
+   "topics": [
+    18,
+    2
+   ],
+   "needs_original": false
+  },
+  {
+   "q": "P39",
+   "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 180)",
+   "body": "Pro každé <span class=\"m\" data-tex=\"n\\in\\mathbb N\"></span> platí <span class=\"m\" data-tex=\"s_n=2a_n-3\"></span>, kde <span class=\"m\" data-tex=\"s_n\"></span> je součet prvních <span class=\"m\" data-tex=\"n\"></span> členů posloupnosti. Člen <span class=\"m\" data-tex=\"a_6\"></span> je roven",
+   "opts": [
+    "<span class=\"m\" data-tex=\"96\"></span>",
+    "<span class=\"m\" data-tex=\"48\"></span>",
+    "<span class=\"m\" data-tex=\"93\"></span>",
+    "<span class=\"m\" data-tex=\"189\"></span>",
+    "<span class=\"m\" data-tex=\"192\"></span>"
+   ],
+   "letters": "abcde",
+   "key": "a",
+   "sol": "Pro <span class=\"m\" data-tex=\"n=1\"></span>: <span class=\"m\" data-tex=\"a_1=2a_1-3\"></span>, <span class=\"m\" data-tex=\"a_1=3\"></span>. Dále <span class=\"m\" data-tex=\"a_n=s_n-s_{n-1}=2a_n-2a_{n-1}\"></span>, tedy <span class=\"m\" data-tex=\"a_n=2a_{n-1}\"></span>: <span class=\"m\" data-tex=\"3,6,12,24,48,96\"></span>.",
+   "id": "vl-cvut-180",
+   "uni": "Vlastní",
+   "fac": "Vlastní",
+   "level": 3,
+   "topics": [
+    18
    ],
    "needs_original": false
   }
@@ -18394,32 +19102,6 @@
   },
   {
    "q": "P14",
-   "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 1 (úloha 14, 1 bod)",
-   "body": "Součet všech lichých čísel od 1 do 99 je",
-   "opts": [
-    "<span class=\"m\" data-tex=\"1250\"></span>",
-    "<span class=\"m\" data-tex=\"3200\"></span>",
-    "<span class=\"m\" data-tex=\"5050\"></span>",
-    "<span class=\"m\" data-tex=\"2500\"></span>",
-    "<span class=\"m\" data-tex=\"1800\"></span>"
-   ],
-   "letters": "abcde",
-   "key": "d",
-   "sol": "<span class=\"m\" data-tex=\"50\"></span> členů, <span class=\"m\" data-tex=\"\\frac{50(1+99)}2=2500\"></span>.",
-   "id": "vut-fsi-2014-z1-14",
-   "uni": "VUT",
-   "fac": "FSI",
-   "level": 1,
-   "topics": [
-    19
-   ],
-   "needs_original": false,
-   "also_in": [
-    "FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 7 (úloha 14, 1 b)"
-   ]
-  },
-  {
-   "q": "P15",
    "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 2 (úloha 14, 1 bod)",
    "body": "Aritmetická posloupnost, která má <span class=\"m\" data-tex=\"a_1=3;d=\\dfrac12\"></span>; má jedenáctý člen roven",
    "opts": [
@@ -18445,7 +19127,7 @@
    ]
   },
   {
-   "q": "P16",
+   "q": "P15",
    "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 3 (úloha 14, 1 bod)",
    "body": "Mezi čísla 15 a 27 je vloženo pět čísel tak, že těchto sedm čísel tvoří aritmetickou posloupnost. Prvním vloženým číslem je",
    "opts": [
@@ -18471,33 +19153,7 @@
    ]
   },
   {
-   "q": "P17",
-   "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 14, 1 bod)",
-   "body": "Součet všech sudých čísel od 2 do 100 je",
-   "opts": [
-    "<span class=\"m\" data-tex=\"1250\"></span>",
-    "<span class=\"m\" data-tex=\"2550\"></span>",
-    "<span class=\"m\" data-tex=\"5050\"></span>",
-    "<span class=\"m\" data-tex=\"2500\"></span>",
-    "<span class=\"m\" data-tex=\"1800\"></span>"
-   ],
-   "letters": "abcde",
-   "key": "b",
-   "sol": "<span class=\"m\" data-tex=\"\\frac{50(2+100)}2\"></span>.",
-   "id": "vut-fsi-2014-z9-14",
-   "uni": "VUT",
-   "fac": "FSI",
-   "level": 1,
-   "topics": [
-    19
-   ],
-   "needs_original": false,
-   "also_in": [
-    "FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 14, 1 b)"
-   ]
-  },
-  {
-   "q": "P18",
+   "q": "P16",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 81)",
    "body": "V aritmetické posloupnosti je součet třetího a devátého členu 22 a diference je 3. Dvanáctý člen je:",
    "opts": [
@@ -18519,7 +19175,7 @@
    "needs_original": false
   },
   {
-   "q": "P19",
+   "q": "P17",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 88)",
    "body": "Jana spořila: první týden uložila 45 Kč a každý další týden o stejnou částku více než v předchozím. V 61. týdnu uložila 765 Kč. Kolik uložila ve třetím týdnu?",
    "opts": [
@@ -18541,7 +19197,7 @@
    "needs_original": false
   },
   {
-   "q": "P20",
+   "q": "P18",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 93)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"a_3=7\"></span> a <span class=\"m\" data-tex=\"a_7=-5\"></span>. Člen <span class=\"m\" data-tex=\"a_1\"></span> je",
    "opts": [
@@ -18564,7 +19220,7 @@
    "needs_original": false
   },
   {
-   "q": "P21",
+   "q": "P19",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 98)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"a_5=17\"></span> a <span class=\"m\" data-tex=\"a_{12}=38\"></span>. Součet <span class=\"m\" data-tex=\"a_1+a_{16}\"></span> je:",
    "opts": [
@@ -18587,7 +19243,7 @@
    "needs_original": false
   },
   {
-   "q": "P22",
+   "q": "P20",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 151)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"a_4=11\"></span> a <span class=\"m\" data-tex=\"a_9=26\"></span>. Určete <span class=\"m\" data-tex=\"a_1\"></span>, <span class=\"m\" data-tex=\"d\"></span> a <span class=\"m\" data-tex=\"s_{10}\"></span>.",
    "answer": "<span class=\"m\" data-tex=\"a_1=2\"></span>, <span class=\"m\" data-tex=\"d=3\"></span>, <span class=\"m\" data-tex=\"s_{10}=155\"></span>",
@@ -18602,7 +19258,7 @@
    "needs_original": false
   },
   {
-   "q": "P23",
+   "q": "P21",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 167)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"a_1=5\"></span> a diference <span class=\"m\" data-tex=\"d=-3\"></span>. Členy <span class=\"m\" data-tex=\"a_7\"></span> a <span class=\"m\" data-tex=\"a_{11}\"></span> jsou",
    "opts": [
@@ -18625,7 +19281,7 @@
    "needs_original": false
   },
   {
-   "q": "P24",
+   "q": "P22",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 176)",
    "body": "Součet <span class=\"m\" data-tex=\"2+7+12+17+\\dots+492+497\"></span>, jehož sčítance tvoří aritmetickou posloupnost s diferencí 5, je roven:",
    "opts": [
@@ -18647,7 +19303,7 @@
    "needs_original": false
   },
   {
-   "q": "P25",
+   "q": "P23",
    "src": "VŠCHT, ukázka vzorového testu z matematiky (bakalářské studium) (úloha 3, 1 bod)",
    "body": "V aritmetické posloupnosti je součet třetího a čtvrtého členu roven 16 a součet pátého a šestého členu je roven 24. První člen je roven",
    "opts": [
@@ -18669,7 +19325,7 @@
    "needs_original": false
   },
   {
-   "q": "P26",
+   "q": "P24",
    "src": "FEKT VUT, přijímací test MATEMATIKA 2024, verze FEKT 02 (úloha 12, 5 bodů)",
    "body": "Jestliže pro aritmetickou posloupnost s prvním členem <span class=\"m\" data-tex=\"a_1\"></span> a diferencí <span class=\"m\" data-tex=\"d\"></span> platí <span class=\"m\" data-tex=\"a_5/a_1=6\"></span>, čemu je rovno <span class=\"m\" data-tex=\"d/a_1\"></span>?",
    "opts": [
@@ -18692,7 +19348,7 @@
    "needs_original": false
   },
   {
-   "q": "P27",
+   "q": "P25",
    "src": "FIT ČVUT, vzorová přijímací zkouška pro rok 2025 (příklad 3, 7 bodů)",
    "body": "Mezi kořeny kvadratické rovnice <span class=\"m\" data-tex=\"x^2-30x+81=0\"></span> vložte čtyři čísla tak, aby spolu s vypočtenými kořeny tvořili šest po sobě jdoucích členů aritmetické posloupnosti. Rozhodněte, které tvrzení je pravdivé.",
    "opts": [
@@ -18719,7 +19375,7 @@
    ]
   },
   {
-   "q": "P28",
+   "q": "P26",
    "src": "FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ–4 (příklad 8, 2 body)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"a_2=-5\"></span> a součet <span class=\"m\" data-tex=\"s_6=15\"></span>. Určete <span class=\"m\" data-tex=\"a_1\"></span> a diferenci <span class=\"m\" data-tex=\"d\"></span>.",
    "answer": "<span class=\"m\" data-tex=\"a_1=-10,\\ d=5\"></span>",
@@ -18734,7 +19390,7 @@
    "needs_original": false
   },
   {
-   "q": "P29",
+   "q": "P27",
    "src": "FS ČVUT, přijímací zkouška z matematiky 2026, verze CZ–6 (příklad 8, 2 body)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"s_5=20\"></span> a <span class=\"m\" data-tex=\"a_6-a_4=5\"></span>. Určete <span class=\"m\" data-tex=\"a_1\"></span> a diferenci <span class=\"m\" data-tex=\"d\"></span>.",
    "answer": "<span class=\"m\" data-tex=\"a_1=-1,\\ d=2.5\"></span>",
@@ -18749,7 +19405,7 @@
    "needs_original": false
   },
   {
-   "q": "P30",
+   "q": "P28",
    "src": "MÚVS ČVUT, vzorový test z matematiky AR 2025/26, Ekonomika a management (úloha 5, 1 bod)",
    "body": "Mezi kořeny kvadratické rovnice <span class=\"m\" data-tex=\"x^2-x-2=0\"></span> vložte dvě čísla tak, aby spolu s těmito kořeny vznikly první čtyři členy aritmetické posloupnosti. Součet vložených čísel je",
    "opts": [
@@ -18773,7 +19429,7 @@
    "needs_original": false
   },
   {
-   "q": "P31",
+   "q": "P29",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 2)",
    "body": "V aritmetické posloupnosti je <span class=\"m\" data-tex=\"a_1=3\"></span> a <span class=\"m\" data-tex=\"d=5\"></span>. Kolik nejméně členů musíme sečíst, aby byl součet větší než 300?",
    "answer": "<span class=\"m\" data-tex=\"11\"></span>",
@@ -18788,7 +19444,7 @@
    "needs_original": false
   },
   {
-   "q": "P32",
+   "q": "P30",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 19)",
    "body": "Součet všech trojciferných přirozených čísel dělitelných deseti je roven součinu:",
    "opts": [
@@ -18811,7 +19467,7 @@
    "needs_original": false
   },
   {
-   "q": "P33",
+   "q": "P31",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 39)",
    "body": "Aritmetická posloupnost <span class=\"m\" data-tex=\"(a_n)\"></span> má diferenci 4 a <span class=\"m\" data-tex=\"a_3=5\"></span>, aritmetická posloupnost <span class=\"m\" data-tex=\"(b_n)\"></span> má diferenci 2 a <span class=\"m\" data-tex=\"b_5=40\"></span>. Pro které nejmenší <span class=\"m\" data-tex=\"k\"></span> platí <span class=\"m\" data-tex=\"a_k&gt;b_k\"></span>?",
    "opts": [
@@ -18833,7 +19489,7 @@
    "needs_original": false
   },
   {
-   "q": "P34",
+   "q": "P32",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 59)",
    "body": "Mezi čísla 5 a 33 vložte šest čísel tak, aby spolu s danými čísly tvořila aritmetickou posloupnost.",
    "answer": "<span class=\"m\" data-tex=\"9, 13, 17, 21, 25, 29\"></span>",
@@ -18848,7 +19504,7 @@
    "needs_original": false
   },
   {
-   "q": "P35",
+   "q": "P33",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 83)",
    "body": "Kolik prvních členů aritmetické posloupnosti <span class=\"m\" data-tex=\"3, 7, 11, \\dots\"></span> je třeba sečíst, aby součet byl 210?",
    "answer": "<span class=\"m\" data-tex=\"10\"></span>",
@@ -18863,7 +19519,7 @@
    "needs_original": false
   },
   {
-   "q": "P36",
+   "q": "P34",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 183)",
    "body": "V aritmetické posloupnosti s nenulovou diferencí <span class=\"m\" data-tex=\"d\"></span> platí <span class=\"m\" data-tex=\"a_3=-a_7\"></span>. Který člen posloupnosti se rovná diferenci?",
    "opts": [
@@ -18885,7 +19541,7 @@
    "needs_original": false
   },
   {
-   "q": "P37",
+   "q": "P35",
    "src": "FIT ČVUT, vzorová přijímací zkouška pro rok 2023 (příklad 10, 7 bodů)",
    "body": "Určete první člen <span class=\"m\" data-tex=\"a_1\"></span> a diferenci <span class=\"m\" data-tex=\"d\"></span> reálné aritmetické posloupnosti, pokud víte, že součet čtvrtého a pátého členu je 4 a součin čtvrtého a pátého členu je 5.",
    "opts": [
@@ -18912,7 +19568,7 @@
    ]
   },
   {
-   "q": "P38",
+   "q": "P36",
    "src": "FP TUL, přijímací test z matematiky 2021/22 (Matematika, Bc.) (úloha 3, 20 bodů)",
    "body": "Určete, kolik existuje aritmetických posloupností, které vyhovují následujícím podmínkám – každý člen posloupnosti je nezáporný a součet prvních šesti členů je roven 135. Dále určete jejich parametry.",
    "answer": "nekonečně mnoho: <span class=\"m\" data-tex=\"\\left\\{\\left(a;d=9-\\frac25a\\right)\\,\\middle|\\,a\\in\\left\\langle0;22\\tfrac12\\right\\rangle\\right\\}\"></span>",
@@ -30445,33 +31101,6 @@
   },
   {
    "q": "P143",
-   "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 8 (úloha 15, 1 bod)",
-   "body": "36 rour stejného průměru bude uloženo na sebe. Kolik kusů nejméně musí mít zakládající řada?",
-   "opts": [
-    "<span class=\"m\" data-tex=\"10\"></span>",
-    "<span class=\"m\" data-tex=\"9\"></span>",
-    "<span class=\"m\" data-tex=\"8\"></span>",
-    "<span class=\"m\" data-tex=\"7\"></span>",
-    "<span class=\"m\" data-tex=\"6\"></span>"
-   ],
-   "letters": "abcde",
-   "key": "c",
-   "sol": "Řady po <span class=\"m\" data-tex=\"n,n-1,\\dots,1\"></span>: <span class=\"m\" data-tex=\"\\frac{n(n+1)}2=36\"></span>.",
-   "id": "vut-fsi-2014-z8-15",
-   "uni": "VUT",
-   "fac": "FSI",
-   "level": 2,
-   "topics": [
-    0,
-    19
-   ],
-   "needs_original": false,
-   "also_in": [
-    "FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 15, 1 b)"
-   ]
-  },
-  {
-   "q": "P144",
    "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 15, 1 bod)",
    "body": "Náměstí tvaru obdélníka o rozměrech <span class=\"m\" data-tex=\"a=75m\"></span>, <span class=\"m\" data-tex=\"b=60m\"></span> má být po obvodu osazeno stejně vzdálenými pouličními lampami. Kolik lamp nejméně bude ještě potřeba, jestliže ve třech rozích již lampy jsou?",
    "opts": [
@@ -30497,7 +31126,7 @@
    ]
   },
   {
-   "q": "P145",
+   "q": "P144",
    "src": "FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 7 (úloha 16, 2 body)",
    "body": "<span class=\"m\" data-tex=\"\\dfrac{x^2-xy}{x^4-x^2y^2}:\\dfrac{xy}{x^2y+xy^2}=\"></span>",
    "opts": [
@@ -30523,7 +31152,7 @@
    ]
   },
   {
-   "q": "P146",
+   "q": "P145",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 4)",
    "body": "Jsou-li kladná čísla <span class=\"m\" data-tex=\"p\"></span>, <span class=\"m\" data-tex=\"p+2\"></span> a <span class=\"m\" data-tex=\"p+4\"></span> prvočísla, je číslo <span class=\"m\" data-tex=\"p^2+2\"></span>:",
    "opts": [
@@ -30546,7 +31175,7 @@
    "needs_original": false
   },
   {
-   "q": "P147",
+   "q": "P146",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 7)",
    "body": "Pro přirozená čísla <span class=\"m\" data-tex=\"a\"></span>, <span class=\"m\" data-tex=\"b\"></span> platí <span class=\"m\" data-tex=\"54=a^a\\left(a^b-b\\right)\"></span>. Číslo <span class=\"m\" data-tex=\"b\"></span> je rovno:",
    "opts": [
@@ -30570,7 +31199,7 @@
    "needs_original": false
   },
   {
-   "q": "P148",
+   "q": "P147",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 12)",
    "body": "Paní Nováková uložila 50 000 Kč na 2 roky s roční úrokovou sazbou 3 %. Úrok se připisuje vždy po roce a daň z úroku je 15 %. Kolik korun bude mít po dvou letech (zaokrouhlete na koruny)?",
    "answer": "<span class=\"m\" data-tex=\"52\\,583\"></span> Kč",
@@ -30586,7 +31215,7 @@
    "needs_original": false
   },
   {
-   "q": "P149",
+   "q": "P148",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 14)",
    "body": "Pro reálná čísla <span class=\"m\" data-tex=\"a\"></span>, <span class=\"m\" data-tex=\"b\"></span> platí <span class=\"m\" data-tex=\"a=b+2\"></span> a <span class=\"m\" data-tex=\"a+b+1\\ne0\"></span>. Jakou hodnotu má výraz <span class=\"m\" data-tex=\"\\dfrac{a^2-b^2+a-b}{a+b+1}\"></span>?",
    "opts": [
@@ -30608,7 +31237,7 @@
    "needs_original": false
   },
   {
-   "q": "P150",
+   "q": "P149",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 15)",
    "body": "Které tvrzení není pravdivé?",
    "opts": [
@@ -30630,7 +31259,7 @@
    "needs_original": false
   },
   {
-   "q": "P151",
+   "q": "P150",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 19)",
    "body": "Součet dvou čísel <span class=\"m\" data-tex=\"x&gt;y\"></span> je <span class=\"m\" data-tex=\"s\\ne0\"></span> a rozdíl jejich druhých mocnin <span class=\"m\" data-tex=\"x^2-y^2\"></span> je roven <span class=\"m\" data-tex=\"6s\"></span>. Jaký je aritmetický průměr čísel <span class=\"m\" data-tex=\"x\"></span> a <span class=\"m\" data-tex=\"y\"></span>?",
    "opts": [
@@ -30652,7 +31281,7 @@
    "needs_original": false
   },
   {
-   "q": "P152",
+   "q": "P151",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 28)",
    "body": "Ve směsi byly ořechy a rozinky v hmotnostním poměru <span class=\"m\" data-tex=\"5:3\"></span>. Sušením ztratily obě složky 20 % hmotnosti a rozdíl hmotností ořechů a rozinek pak činil 64 g. Jaká byla hmotnost směsi před sušením?",
    "opts": [
@@ -30674,7 +31303,7 @@
    "needs_original": false
   },
   {
-   "q": "P153",
+   "q": "P152",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 44)",
    "body": "Výraz <span class=\"m\" data-tex=\"\\dfrac{x^2-9}{x^2+6x+9}\\cdot\\dfrac{x+3}{3-x}\"></span> je pro přípustná <span class=\"m\" data-tex=\"x\"></span> roven:",
    "opts": [
@@ -30697,7 +31326,7 @@
    "needs_original": false
   },
   {
-   "q": "P154",
+   "q": "P153",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 48)",
    "body": "Do políček čtverce <span class=\"m\" data-tex=\"3\\times3\"></span> vepíšeme sudá čísla <span class=\"m\" data-tex=\"2,4,\\dots,18\"></span> (každé jednou) tak, aby součty ve všech řádcích, sloupcích i obou úhlopříčkách byly stejné. V prostředním políčku pak:",
    "opts": [
@@ -30719,7 +31348,7 @@
    "needs_original": false
   },
   {
-   "q": "P155",
+   "q": "P154",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 51)",
    "body": "Množina všech kořenů rovnice <span class=\"m\" data-tex=\"\\dfrac{x+1}{x-4}-\\dfrac{x-4}{x+1}=\\dfrac{(x+1)^2-(x-4)^2}{(x-4)(x+1)}\"></span> je:",
    "opts": [
@@ -30741,7 +31370,7 @@
    "needs_original": false
   },
   {
-   "q": "P156",
+   "q": "P155",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 53)",
    "body": "Hodiny odbíjejí každou půlhodinu jedním úderem a každou celou hodinu tolikrát, kolik ukazují hodin (1 až 12). Kolik úderů odbijí za jeden den?",
    "answer": "<span class=\"m\" data-tex=\"180\"></span>",
@@ -30756,7 +31385,7 @@
    "needs_original": false
   },
   {
-   "q": "P157",
+   "q": "P156",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 59)",
    "body": "Na trhu jsou jen 4 slepice plemene A, 4 plemene B, 4 plemene C a 4 plemene D. Farmář chce koupit 10 slepic. Slepice A snese každý den vejce za 4 Kč, slepice B každý druhý den vejce za 7 Kč, slepice C dvakrát týdně vejce za 13 Kč a slepice D třikrát týdně vejce za 9 Kč. Které slepice má koupit, aby vejce měla za rok co největší hodnotu?",
    "opts": [
@@ -30778,7 +31407,7 @@
    "needs_original": false
   },
   {
-   "q": "P158",
+   "q": "P157",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 63)",
    "body": "Výnosy deseti polí (v q/ha) jsou: 52,1; 48,4; 50,6; 47,9; 53,0; 49,5; 51,2; 46,8; 50,1; 50,4. O kolik se liší jejich aritmetický průměr a medián?",
    "opts": [
@@ -30801,7 +31430,7 @@
    "needs_original": false
   },
   {
-   "q": "P159",
+   "q": "P158",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 65)",
    "body": "Který výraz je třeba dosadit za otazník, aby rovnost <span class=\"m\" data-tex=\"\\dfrac x{x-2}-\\dfrac{?}{x^2-4}=\\dfrac{x+1}{x+2}\"></span> platila pro všechna <span class=\"m\" data-tex=\"x\\ne\\pm2\"></span>?",
    "opts": [
@@ -30823,7 +31452,7 @@
    "needs_original": false
   },
   {
-   "q": "P160",
+   "q": "P159",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 68)",
    "body": "Kladné celé číslo <span class=\"m\" data-tex=\"n\"></span> je dělitelné pěti a číslo <span class=\"m\" data-tex=\"n-1\"></span> je dělitelem čísla 48. Pak číslo <span class=\"m\" data-tex=\"\\dfrac n5\"></span> je:",
    "opts": [
@@ -30845,7 +31474,7 @@
    "needs_original": false
   },
   {
-   "q": "P161",
+   "q": "P160",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 78)",
    "body": "Měsíc začíná ve středu. O kolik nejméně dní by musel mít víc než 30, aby jeho posledním dnem bylo úterý?",
    "opts": [
@@ -30867,7 +31496,7 @@
    "needs_original": false
   },
   {
-   "q": "P162",
+   "q": "P161",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 80)",
    "body": "Za předpokladu <span class=\"m\" data-tex=\"a\\ne\\pm b\"></span> zjednodušte výraz <span class=\"m\" data-tex=\"\\left(\\dfrac a{a-b}-\\dfrac b{a+b}\\right)\\cdot\\dfrac{a^2-b^2}{a^2+b^2}\"></span>.",
    "answer": "<span class=\"m\" data-tex=\"1\"></span>",
@@ -30882,7 +31511,7 @@
    "needs_original": false
   },
   {
-   "q": "P163",
+   "q": "P162",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 81)",
    "body": "Pro všechna <span class=\"m\" data-tex=\"a,b,c\"></span>, kde <span class=\"m\" data-tex=\"a\\ne b\"></span> a <span class=\"m\" data-tex=\"c\\ne3b\"></span>, má platit <span class=\"m\" data-tex=\"\\dfrac{a-b}X=\\dfrac{0{,}25(b-a)}{c-3b}\"></span>. Výraz <span class=\"m\" data-tex=\"X\"></span> je:",
    "opts": [
@@ -30906,7 +31535,7 @@
    "needs_original": false
   },
   {
-   "q": "P164",
+   "q": "P163",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 90)",
    "body": "Zjednodušte <span class=\"m\" data-tex=\"\\left(\\dfrac{x+2}{x-2}-\\dfrac{x-2}{x+2}\\right):\\dfrac{8x}{x^2-4}\"></span> a určete, kdy má výraz smysl.",
    "answer": "<span class=\"m\" data-tex=\"1\"></span> pro <span class=\"m\" data-tex=\"x\\ne0\"></span>, <span class=\"m\" data-tex=\"x\\ne\\pm2\"></span>",
@@ -30921,7 +31550,7 @@
    "needs_original": false
   },
   {
-   "q": "P165",
+   "q": "P164",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 91)",
    "body": "Negací výroku „Některá prvočísla jsou sudá“ je výrok:",
    "opts": [
@@ -30944,7 +31573,7 @@
    "needs_original": false
   },
   {
-   "q": "P166",
+   "q": "P165",
    "src": "Vlastní úloha ve stylu přijímacích testů (č. 96)",
    "body": "V krabici je 50 červených a 50 modrých ponožek. Kolik nejméně ponožek musíme vytáhnout naslepo, abychom měli jistě aspoň 5 červených a aspoň 2 modré?",
    "opts": [
@@ -30967,7 +31596,7 @@
    "needs_original": false
   },
   {
-   "q": "P167",
+   "q": "P166",
    "src": "Vlastní úloha ve stylu přijímaček ČVUT (č. 110)",
    "body": "Výraz <span class=\"m\" data-tex=\"\\left(\\dfrac p{p-q}-\\dfrac q{p+q}\\right):\\dfrac{p^2+q^2}{p^2-q^2}\"></span> je roven",
    "opts": [
@@ -30990,7 +31619,7 @@
    "needs_original": false
   },
   {
-   "q": "P168",
+   "q": "P167",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 118)",
    "body": "V roce <span class=\"m\" data-tex=\"R\"></span> připadl 1. březen na čtvrtek. Rok <span class=\"m\" data-tex=\"R+1\"></span> je přestupný. Na jaký den připadne 1. březen roku <span class=\"m\" data-tex=\"R+1\"></span>?",
    "opts": [
@@ -31012,7 +31641,7 @@
    "needs_original": false
   },
   {
-   "q": "P169",
+   "q": "P168",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 156)",
    "body": "Kolik nejvýše prvočísel může ležet mezi dvěma po sobě jdoucími kladnými násobky čísla 6?",
    "opts": [
@@ -31034,7 +31663,7 @@
    "needs_original": false
   },
   {
-   "q": "P170",
+   "q": "P169",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 160)",
    "body": "Jaká číslice je na místě desítek čísla <span class=\"m\" data-tex=\"7^{2025}\"></span>?",
    "opts": [
@@ -31056,7 +31685,7 @@
    "needs_original": false
   },
   {
-   "q": "P171",
+   "q": "P170",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 173)",
    "body": "Kontrolor měl u 8 výrobků určit, zda jsou vadné. Dostane 400 Kč, za každé správné určení navíc 50 Kč a za každé chybné mu 50 Kč strhnou. Označil 3 výrobky jako vadné a 5 jako dobré. Ve skutečnosti byl vadný jen 1 výrobek. Kolik nejméně a kolik nejvíce mohl dostat?",
    "opts": [
@@ -31078,7 +31707,7 @@
    "needs_original": false
   },
   {
-   "q": "P172",
+   "q": "P171",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 174)",
    "body": "Eva a Filip hrají deskovou hru s kostkou a mincí a střídají se v hodech. Padne-li házejícímu liché číslo a orel, posune se o hozené číslo dopředu; liché číslo a panna — o hozené číslo dozadu. Padne-li sudé číslo, posune se o polovinu hozeného čísla dopředu soupeř (mince nerozhoduje). Postupně padlo: Eva 5 a orel, Filip 4 a panna, Eva 3 a panna, Filip 6 a orel. O kolik polí se během těchto kol posunula Eva?",
    "opts": [
@@ -31100,7 +31729,7 @@
    "needs_original": false
   },
   {
-   "q": "P173",
+   "q": "P172",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 182)",
    "body": "Jakému výrazu je rovno <span class=\"m\" data-tex=\"\\dfrac{a^3-b^3}{(a+b)^2-ab}\"></span> pro všechna <span class=\"m\" data-tex=\"a,b\"></span>, která nejsou obě nulová?",
    "opts": [
@@ -31122,7 +31751,7 @@
    "needs_original": false
   },
   {
-   "q": "P174",
+   "q": "P173",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 184)",
    "body": "Ota, Pája a Radka hrají s kartami očíslovanými 1 až 9. Ota má karty 1 a 6, Pája 3 a 4, Radka 2 a 8. Každý si ze zbylých karet vezme ještě jednu a sečte čísla na svých třech kartách. Jaký je největší možný rozdíl mezi nejvyšším a nejnižším součtem?",
    "opts": [
@@ -31144,7 +31773,7 @@
    "needs_original": false
   },
   {
-   "q": "P175",
+   "q": "P174",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 196)",
    "body": "Házíme dvěma kostkami s čísly 1 až 6. Body za hod spočítáme tak, že k součtu hozených čísel přičteme trojnásobek jejich rozdílu (většího a menšího); padnou-li na obou kostkách sudá čísla, výsledek zdvojnásobíme. Kolik nejvíce bodů lze za jeden hod získat?",
    "opts": [
@@ -31166,7 +31795,7 @@
    "needs_original": false
   },
   {
-   "q": "P176",
+   "q": "P175",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 202)",
    "body": "Čtvercovou podlahu chceme celou pokrýt obdélníkovými dlaždicemi <span class=\"m\" data-tex=\"18\\times45\"></span> cm, všemi stejně otočenými, bez překrývání a bez řezání. Podlaha má nejmenší možný rozměr. Kolik dlaždic je potřeba?",
    "opts": [
@@ -31188,7 +31817,7 @@
    "needs_original": false
   },
   {
-   "q": "P177",
+   "q": "P176",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 203)",
    "body": "Číslo 2 vynásobím třemi, odečtu 1 a s výsledkem provedu tajnou operaci — dostanu <span class=\"m\" data-tex=\"x\"></span>. Když tytéž kroky provedu s polovinou čísla 2, dostanu <span class=\"m\" data-tex=\"\\frac4{25}x\"></span>. Co může být tajnou operací?",
    "opts": [
@@ -31210,7 +31839,7 @@
    "needs_original": false
   },
   {
-   "q": "P178",
+   "q": "P177",
    "src": "FIT ČVUT, vzorová přijímací zkouška pro rok 2015, verze 1 (příklad 13, 5 bodů)",
    "body": "Z kolika obdélníkových dlaždic o rozměrech 15 cm a 20 cm se dá sestavit čtverec, máme-li k dispozici 120 dlaždic? Všechny dlaždice pokládáme se stejnou orientací.",
    "opts": [
@@ -31233,7 +31862,7 @@
    "needs_original": false
   },
   {
-   "q": "P179",
+   "q": "P178",
    "src": "FIT ČVUT, vzorová přijímací zkouška pro rok 2015, verze 2 (příklad 13, 5 bodů)",
    "body": "Z kolika obdélníkových dlaždic o rozměrech 16 cm a 20 cm se dá sestavit čtverec, máme-li k dispozici 200 dlaždic? Všechny dlaždice pokládáme se stejnou orientací.",
    "opts": [
@@ -31256,7 +31885,7 @@
    "needs_original": false
   },
   {
-   "q": "P180",
+   "q": "P179",
    "src": "FIT ČVUT, vzorová přijímací zkouška pro rok 2015, verze 3 (příklad 13, 5 bodů)",
    "body": "Z kolika obdélníkových dlaždic o rozměrech 12 cm a 16 cm se dá sestavit čtverec, máme-li k dispozici 120 dlaždic? Všechny dlaždice pokládáme se stejnou orientací.",
    "opts": [
@@ -31279,7 +31908,7 @@
    "needs_original": false
   },
   {
-   "q": "P181",
+   "q": "P180",
    "src": "FIT ČVUT, vzorová přijímací zkouška pro rok 2015, verze 4 (příklad 13, 5 bodů)",
    "body": "Z kolika obdélníkových dlaždic o rozměrech 12 cm a 20 cm se dá sestavit čtverec, máme-li k dispozici 120 dlaždic? Všechny dlaždice pokládáme se stejnou orientací.",
    "opts": [
@@ -31302,7 +31931,7 @@
    "needs_original": false
   },
   {
-   "q": "P182",
+   "q": "P181",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 66)",
    "body": "Pět kamarádů (Adam, Bára, Cyril, Dana, Emil) stojí v řadě na fotce a Lukáš hádá jejich pořadí zleva. Na tip Adam–Bára–Cyril–Dana–Emil dostal odpověď: „Správně je jen jeden, ten uprostřed.“ Na tip Adam–Dana–Cyril–Emil–Bára: „Správně jsou dva, ale ani jeden z nich není mezi prvními dvěma zleva.“ Kdo stojí vedle Emila?",
    "opts": [
@@ -31324,7 +31953,7 @@
    "needs_original": false
   },
   {
-   "q": "P183",
+   "q": "P182",
    "src": "Vlastní úloha ve stylu NSZ Matematika (č. 165)",
    "body": "Pod stromečkem je pět balíčků různé hmotnosti pro Annu, Borise, Cilku, Davida a Evu. Nejtěžší a nejlehčí balíček jsou zelené, zbylé tři hnědé. Annin balíček je těžší než Borisův a má jinou barvu. Cilčin má stejnou barvu jako Annin a je lehčí než Davidův i Evin. Davidův balíček je zelený. Kdo má balíček stejné barvy jako Eva?",
    "opts": [

@@ -2,7 +2,7 @@
 
 Файл собирается скриптом `bank/build.py` из `tasks.json` и `sources.json`; вручную не редактировать.
 
-Всего задач: **1655** · базовый: 858 · стандартный: 657 · сложный: 140 · Vlastní Vlastní: 1579 · ČZU PEF: 40 · VŠE KMAT: 22 · VŠE FMV: 11 · VŠE FIS: 3
+Всего задач: **1683** · базовый: 872 · стандартный: 668 · сложный: 143 · Vlastní Vlastní: 1607 · ČZU PEF: 40 · VŠE KMAT: 22 · VŠE FMV: 11 · VŠE FIS: 3
 
 ⚠ **0** задач пока записаны так, как они пересказаны в курсе, — их текст нужно заменить дословным оригиналом из PDF (пометка ⚠ в карточке). Ответы у всех задач проверены.
 
@@ -27,7 +27,7 @@
 | 15 | Goniometrické rovnice a nerovnice | 77 | 92 | 5 | 174 |
 | 16 | Komplexní čísla | 55 | 43 | 2 | 100 |
 | 17 | Goniometrický tvar komplexního čísla. Moivreova věta |  | 57 | 1 | 58 |
-| 18 | Posloupnosti | 2 | 1 | 1 | 4 |
+| 18 | Posloupnosti | 16 | 12 | 4 | 32 |
 | 19 | Aritmetická posloupnost | 28 | 45 |  | 73 |
 | 20 | Geometrická posloupnost | 5 | 6 | 1 | 12 |
 | 21 | Kombinatorika. Faktoriál | 1 |  | 2 | 3 |
@@ -11563,6 +11563,168 @@ Posloupnost reálných čísel $(a_n)$ je klesající, právě když pro všechn
 
 </details>
 
+### `vl-obec-110` — Vlastní úloha ve stylu přijímacích testů (č. 110)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Je dána posloupnost $a_n=n^2+5n$. Pak $a_{2n}$ je rovno
+
+- **a)** $4n^2+20n$
+- **b)** $2n^2+5n$
+- **c)** $2n^2+10n$
+- **d)** $4n^2+5n$
+- **e)** $4n^2+10n$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $4n^2+10n$. Za každé $n$ dosadíme $2n$: $(2n)^2+5\cdot2n=4n^2+10n$.
+
+</details>
+
+### `vl-obec-111` — Vlastní úloha ve stylu přijímacích testů (č. 111)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Pro posloupnost $a_n=3n^2+n$ je rozdíl $a_{n+1}-a_n$ roven
+
+- **a)** $6n+4$
+- **b)** $6n+3$
+- **c)** $3n^2+7n+4$
+- **d)** $6n+1$
+- **e)** $1$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $6n+4$. $a_{n+1}=3(n+1)^2+(n+1)=3n^2+7n+4$, po odečtení $a_n$ zbude $6n+4$.
+
+</details>
+
+### `vl-obec-112` — Vlastní úloha ve stylu přijímacích testů (č. 112)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=20$, $a_{n+1}=\dfrac{a_n}2+2$. Člen $a_5$ je roven
+
+- **a)** $6$
+- **b)** $4$
+- **c)** $\dfrac92$
+- **d)** $5$
+- **e)** $8$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $5$. $20,\ 12,\ 8,\ 6,\ 5$.
+
+</details>
+
+### `vl-obec-113` — Vlastní úloha ve stylu přijímacích testů (č. 113)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Je dána posloupnost $a_n=(-1)^{n+1}\cdot n^2$. Součet $a_1+a_2+a_3+a_4$ je roven
+
+- **a)** $30$
+- **b)** $-6$
+- **c)** $-10$
+- **d)** $10$
+- **e)** $-30$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $-10$. $1-4+9-16=-10$.
+
+</details>
+
+### `vl-obec-114` — Vlastní úloha ve stylu přijímacích testů (č. 114)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Která z posloupností je omezená shora, ale není omezená zdola?
+
+- **a)** $a_n=\dfrac n{n+9}$
+- **b)** $a_n=9-2n$
+- **c)** $a_n=n^2-9$
+- **d)** $a_n=(-1)^n\cdot n$
+- **e)** $a_n=\dfrac9n$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $a_n=9-2n$. $9-2n\le7$ a hodnoty klesají pod každou mez. $n^2-9$ a $(-1)^n n$ nejsou omezené shora, $\frac9n$ a $\frac n{n+9}$ jsou omezené z obou stran.
+
+</details>
+
+### `vl-obec-115` — Vlastní úloha ve stylu přijímacích testů (č. 115)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=4+(-1)^n$
+
+- **a)** je konstantní
+- **b)** je omezená a není monotónní
+- **c)** je rostoucí a omezená
+- **d)** je klesající a omezená
+- **e)** není omezená
+
+<details><summary>Ответ и решение</summary>
+
+**b** — je omezená a není monotónní. Členy jsou střídavě $3,5,3,5,\dots$: $3\le a_n\le5$, ale posloupnost neroste ani neklesá.
+
+</details>
+
+### `vl-obec-116` — Vlastní úloha ve stylu přijímacích testů (č. 116)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $5+10+15+\dots+100$ je roven
+
+- **a)** $2100$
+- **b)** $1025$
+- **c)** $1050$
+- **d)** $1155$
+- **e)** $1000$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $1050$. $5(1+2+\dots+20)=5\cdot\frac{20\cdot21}2=1050$.
+
+</details>
+
+### `vl-obec-117` — Vlastní úloha ve stylu přijímacích testů (č. 117)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik sčítanců má součet $7+11+15+\dots+127$?
+
+- **a)** $32$
+- **b)** $30$
+- **c)** $120$
+- **d)** $31$
+- **e)** $29$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $31$. $n$-tý sčítanec je $4n+3$; z $4n+3=127$ plyne $n=31$.
+
+</details>
+
+### `vl-obec-118` — Vlastní úloha ve stylu přijímacích testů (č. 118)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=(p-3)n+5$ je klesající, právě když
+
+- **a)** $p\le3$
+- **b)** $p>3$
+- **c)** $p<-2$
+- **d)** $p<0$
+- **e)** $p<3$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $p<3$. $a_{n+1}-a_n=p-3<0$. Pro $p=3$ je posloupnost konstantní.
+
+</details>
+
 ### `vl-nsz-154` — [Vlastní úloha ve stylu NSZ Matematika (č. 154)](https://www.scio.cz/matematika)
 
 *Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
@@ -11577,6 +11739,96 @@ Posloupnost $\left(\dfrac{n+3}n\right)_{n=1}^\infty$:
 <details><summary>Ответ и решение</summary>
 
 **a** — je omezená a klesající. $a_n=1+\frac3n$: klesá a platí $1<a_n\le4$.
+
+</details>
+
+### `vl-vse-1255` — Vlastní úloha ve stylu přijímaček VŠE (č. 1255)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=-2$, $a_{n+1}=5-a_n$. Člen $a_{2026}$ je roven:
+
+- **a)** $3$
+- **b)** $-2$
+- **c)** $7$
+- **d)** $5$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $7$. $-2,7,-2,7,\dots$: všechny členy se sudým pořadím jsou rovny $7$.
+
+</details>
+
+### `vl-vse-1256` — Vlastní úloha ve stylu přijímaček VŠE (č. 1256)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Pro součet prvních $n$ členů posloupnosti platí $s_n=2n^2-5n$. Desátý člen je roven:
+
+- **a)** $33$
+- **b)** $150$
+- **c)** $37$
+- **d)** $117$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $33$. $a_{10}=s_{10}-s_9=150-117=33$.
+
+</details>
+
+### `vl-vse-1257` — Vlastní úloha ve stylu přijímaček VŠE (č. 1257)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+V první řadě hlediště je 14 míst a v každé další řadě o 2 místa více než v předchozí. Počet míst v $n$-té řadě je:
+
+- **a)** $2n+16$
+- **b)** $2n+12$
+- **c)** $14n+2$
+- **d)** $2n+14$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $2n+12$. K číslu 14 přičteme dvojku $(n-1)$krát: $14+2(n-1)=2n+12$.
+
+</details>
+
+### `vl-vse-1258` — Vlastní úloha ve stylu přijímaček VŠE (č. 1258)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $\displaystyle\sum_{k=3}^{8}(k^2-2k)$ je roven:
+
+- **a)** $132$
+- **b)** $130$
+- **c)** $85$
+- **d)** $133$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $133$. $3+8+15+24+35+48=133$.
+
+</details>
+
+### `vl-vse-1259` — Vlastní úloha ve stylu přijímaček VŠE (č. 1259)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Která z posloupností má všechny členy záporné?
+
+- **a)** $a_n=\dfrac{n-5}n$
+- **b)** $a_n=\dfrac{1-2n}n$
+- **c)** $a_n=3-2n$
+- **d)** $a_n=2n-n^2$
+- **e)** $a_n=(-1)^n\cdot n$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $a_n=\dfrac{1-2n}n$. $\frac{1-2n}n<0$, protože $2n>1$ pro každé $n\in\mathbb N$. Další dvě mají $a_1=1$, zbylé dvě mají kladné například $a_2$ a $a_6$.
 
 </details>
 
@@ -22313,6 +22565,204 @@ Posloupnost $\left(n^2-n+2\right)_{n=1}^\infty$ je zadána rekurentně jako:
 
 </details>
 
+### `vl-obec-119` — Vlastní úloha ve stylu přijímacích testů (č. 119)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Pro součet prvních $n$ členů posloupnosti platí $s_n=n^2-4n+6$. Které tvrzení je pravdivé?
+
+- **a)** $a_1=3$ a $a_n=2n-5$ pro $n\ge2$
+- **b)** $a_1=3$ a $a_n=2n-3$ pro $n\ge2$
+- **c)** $a_n=2n-3$ pro všechna $n\in\mathbb N$
+- **d)** $a_n=2n-5$ pro všechna $n\in\mathbb N$
+- **e)** $a_1=6$ a $a_n=2n-4$ pro $n\ge2$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $a_1=3$ a $a_n=2n-5$ pro $n\ge2$. $a_1=s_1=3$. Pro $n\ge2$ je $a_n=s_n-s_{n-1}=2n-5$; pro $n=1$ by vzorec dal $-3$, což není $a_1$.
+
+</details>
+
+### `vl-obec-120` — Vlastní úloha ve stylu přijímacích testů (č. 120)
+
+*Темы:* 18. Posloupnosti, 9. Funkce (lineární, kvadratická, lomená). Grafy · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Nejmenší člen posloupnosti $a_n=n^2-11n+20$ je roven
+
+- **a)** $10$
+- **b)** nejmenší člen neexistuje
+- **c)** $-10$
+- **d)** $-8$
+- **e)** $-\dfrac{41}4$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $-10$. Vrchol paraboly je v $5{,}5$, což není přirozené číslo. Nejblíže jsou $n=5$ a $n=6$: $a_5=a_6=-10$.
+
+</details>
+
+### `vl-obec-121` — Vlastní úloha ve stylu přijímacích testů (č. 121)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=2$, $a_{n+1}=1-\dfrac1{a_n}$. Člen $a_{100}$ je roven
+
+- **a)** $-\dfrac12$
+- **b)** $2$
+- **c)** $-1$
+- **d)** $\dfrac12$
+- **e)** $1$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $2$. $2,\frac12,-1,2,\dots$: členy se opakují po třech a $100=3\cdot33+1$, proto $a_{100}=a_1=2$.
+
+</details>
+
+### `vl-obec-122` — Vlastní úloha ve stylu přijímacích testů (č. 122)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\dots+\dfrac1{6\cdot7}$ je roven
+
+- **a)** $\dfrac78$
+- **b)** $\dfrac56$
+- **c)** $\dfrac17$
+- **d)** $\dfrac67$
+- **e)** $1$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $\dfrac67$. $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$, vše kromě krajních členů se zruší: $1-\frac17=\frac67$.
+
+</details>
+
+### `vl-obec-123` — Vlastní úloha ve stylu přijímacích testů (č. 123)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik členů posloupnosti $a_n=\dfrac{2n+15}n$ jsou přirozená čísla?
+
+- **a)** nekonečně mnoho
+- **b)** $3$
+- **c)** $2$
+- **d)** $5$
+- **e)** $4$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $4$. $a_n=2+\frac{15}n$ je přirozené, právě když $n$ dělí $15$: $n=1,3,5,15$.
+
+</details>
+
+### `vl-obec-124` — Vlastní úloha ve stylu přijímacích testů (č. 124)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+V posloupnosti platí $a_{n+2}=a_{n+1}+a_n$ pro každé $n\in\mathbb N$. Dále $a_5=19$ a $a_7=50$. První člen $a_1$ je roven
+
+- **a)** $2$
+- **b)** $5$
+- **c)** $3$
+- **d)** $1$
+- **e)** $7$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $2$. Počítáme pozpátku: $a_6=50-19=31$, $a_4=12$, $a_3=7$, $a_2=5$, $a_1=2$.
+
+</details>
+
+### `vl-vse-1260` — Vlastní úloha ve stylu přijímaček VŠE (č. 1260)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+V nádrži je 1 000 litrů vody. Každý den se polovina vody spotřebuje a večer se přilije 100 litrů. Po čtyřech dnech je v nádrži:
+
+- **a)** 225 litrů
+- **b)** 250 litrů
+- **c)** 300 litrů
+- **d)** 162,5 litru
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**b** — 250 litrů. $a_{n+1}=\frac{a_n}2+100$: $1000,\ 600,\ 400,\ 300,\ 250$.
+
+</details>
+
+### `vl-vse-1261` — Vlastní úloha ve stylu přijímaček VŠE (č. 1261)
+
+*Темы:* 18. Posloupnosti, 3. Rovnice (lineární, kvadratické, soustava rovnic) · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Které z čísel není členem posloupnosti $a_n=n^2+2n$?
+
+- **a)** $63$
+- **b)** $99$
+- **c)** $110$
+- **d)** $80$
+- **e)** $120$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $110$. $n^2+2n=c$, právě když $(n+1)^2=c+1$. Čísla $64,81,100,121$ jsou druhé mocniny, $111$ ne.
+
+</details>
+
+### `vl-vse-1262` — Vlastní úloha ve stylu přijímaček VŠE (č. 1262)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=\dfrac{n+4}{n+1}$:
+
+- **a)** má všechny členy větší než $2$
+- **b)** není omezená shora
+- **c)** je rostoucí
+- **d)** má nejmenší člen roven $1$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**e** — klesá od $\frac52$, hodnoty se blíží k $1$. $a_n=1+\frac3{n+1}$ klesá od $a_1=\frac52$, ale $a_2=2$ a hodnoty $1$ nikdy nedosáhne.
+
+</details>
+
+### `vl-vse-1263` — Vlastní úloha ve stylu přijímaček VŠE (č. 1263)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+E-shop prodal za prvních $n$ měsíců celkem $s_n=n^2+9n$ kusů zboží. Ve kterém měsíci prodal právě 40 kusů?
+
+- **a)** v 16. měsíci
+- **b)** v 15. měsíci
+- **c)** v 17. měsíci
+- **d)** ve 4. měsíci
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**a** — v 16. měsíci. Prodej v $n$-tém měsíci: $s_n-s_{n-1}=2n+8$. Z $2n+8=40$ plyne $n=16$.
+
+</details>
+
+### `vl-vse-1264` — Vlastní úloha ve stylu přijímaček VŠE (č. 1264)
+
+*Темы:* 18. Posloupnosti, 6. Nerovnice. Soustava nerovnic · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik členů posloupnosti $a_n=5n-3$ leží v intervalu $\langle100;200\rangle$?
+
+- **a)** $21$
+- **b)** $40$
+- **c)** $19$
+- **d)** $100$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**e** — žádná z uvedených — členů je $20$. $100\le5n-3\le200$, tedy $20{,}6\le n\le40{,}6$; vyhovuje $n=21,\dots,40$, to je 20 členů.
+
+</details>
+
 ### `czu-pef-2017-01` — [PEF ČZU, přijímací řízení 2017/2018, Matematika 1 (úloha 1)](https://www.pef.czu.cz/dl/59145?lang=cs)
 
 *Темы:* 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу)
@@ -28587,6 +29037,60 @@ V posloupnosti s prvními členy $a_1=1$, $a_2=2$ platí pro každé $k\in\mathb
 <details><summary>Ответ и решение</summary>
 
 **c** — $16$. Postupně $1,2,4,6,9,12,16$.
+
+</details>
+
+### `vl-obec-125` — Vlastní úloha ve stylu přijímacích testů (č. 125)
+
+*Темы:* 18. Posloupnosti, 4. Rovnice s parametrem · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=n^2+pn$ je rostoucí, právě když
+
+- **a)** $p>-3$
+- **b)** $p\ge-1$
+- **c)** $p\ge0$
+- **d)** $p<-3$
+- **e)** $p>-2$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $p>-3$. $a_{n+1}-a_n=2n+1+p>0$ má platit pro každé $n\in\mathbb N$. Nejmenší hodnota je pro $n=1$: $3+p>0$.
+
+</details>
+
+### `vl-vse-1265` — Vlastní úloha ve stylu přijímaček VŠE (č. 1265)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=1$, $a_{n+1}=\dfrac{a_n}{1+a_n}$. Člen $a_{50}$ je roven:
+
+- **a)** $\dfrac1{51}$
+- **b)** $\dfrac1{2^{49}}$
+- **c)** $\dfrac1{49}$
+- **d)** $\dfrac1{50}$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $\dfrac1{50}$. $1,\frac12,\frac13,\frac14,\dots$: je-li $a_n=\frac1n$, pak $a_{n+1}=\frac{1/n}{1+1/n}=\frac1{n+1}$. Proto $a_n=\frac1n$.
+
+</details>
+
+### `vl-vse-1266` — Vlastní úloha ve stylu přijímaček VŠE (č. 1266)
+
+*Темы:* 18. Posloupnosti, 12. Logaritmická funkce · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $\log\dfrac21+\log\dfrac32+\dots+\log\dfrac{100}{99}$ (desítkové logaritmy) je roven:
+
+- **a)** $\log99$
+- **b)** $10$
+- **c)** $2$
+- **d)** $1$
+- **e)** Žádná z ostatních odpovědí není správná.
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $2$. Součet logaritmů je logaritmus součinu: $\frac21\cdot\frac32\cdots\frac{100}{99}=100$ a $\log100=2$.
 
 </details>
 
