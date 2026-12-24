@@ -1,5 +1,5 @@
 /* PEC · офлайн-режим и установка на телефон. Генерируется gen.py (версия ниже меняется при каждой сборке). */
-const LINE = "vse", VER = "20261224131556";
+const LINE = "vse", VER = "20261224160000";
 const CORE = "pec-" + LINE + "-core-" + VER, PDF = "pec-" + LINE + "-pdf", CDN = "pec-cdn";
 const REPLACED = { "pdf/lekce_01.pdf": "20261219130000", "pdf/du_01.pdf": "20261219130000" }; // в теме 1 «Příště: téma 2»
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
