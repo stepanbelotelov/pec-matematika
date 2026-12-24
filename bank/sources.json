@@ -485,7 +485,7 @@
   "format": "otevřené úlohy a úlohy s výběrem odpovědi, u každé řešení",
   "answers": "naše; ověřeno výpočtem (sympy, numericky) a u textových úloh hrubou silou",
   "url": null,
-  "status": "v bance (168 úloh)",
+  "status": "v bance (180 úloh)",
   "note": "Typy úloh odpovídají sbírce „Matematika – přijímací zkoušky na ČVUT“ (Vydavatelství ČVUT, 2001; testy 1–5 nahrazeny 1:1, cvičení kapitol 1–9 po typech) a přípravnému kurzu FS ČVUT. Čísla, kontext i znění jsou vlastní.",
   "include": true,
   "copyright": "vlastní úlohy autorů banky (pec-matematika); text úloh z původních sbírek se nepřebírá"
@@ -500,7 +500,7 @@
   "format": "otevřené úlohy a úlohy s výběrem odpovědi, u každé řešení",
   "answers": "naše; ověřeno výpočtem (sympy, numericky) a u textových úloh hrubou silou",
   "url": null,
-  "status": "v bance (109 úloh)",
+  "status": "v bance (125 úloh)",
   "note": "Tři cvičné testy Cvičebnice (NSZ, cvičná maturita, cvičný test VŠE) nahrazeny 1:1, kapitoly Cvičebnice po typech, krátký test „Test 1“ 1:1. Čísla, kontext i znění jsou vlastní.",
   "include": true,
   "copyright": "vlastní úlohy autorů banky (pec-matematika); text úloh z původních sbírek se nepřebírá"

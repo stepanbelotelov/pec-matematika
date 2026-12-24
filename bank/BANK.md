@@ -2,7 +2,7 @@
 
 Файл собирается скриптом `bank/build.py` из `tasks.json` и `sources.json`; вручную не редактировать.
 
-Всего задач: **1428** · базовый: 827 · стандартный: 528 · сложный: 73 · Vlastní Vlastní: 493 · VUT FSI: 198 · ČVUT FIT: 195 · VUT FAST: 99 · VUT FEKT: 86 · VŠB FBI: 78 · ČZU TF: 72 · ČVUT FS: 71 · ČVUT FBMI: 40 · VŠB FAST: 35 · ČVUT FJFI: 24 · ČVUT FEL: 15 · ČVUT MÚVS: 10 · VŠCHT VŠCHT: 7 · TUL FP: 5
+Всего задач: **1456** · базовый: 839 · стандартный: 540 · сложный: 77 · Vlastní Vlastní: 521 · VUT FSI: 198 · ČVUT FIT: 195 · VUT FAST: 99 · VUT FEKT: 86 · VŠB FBI: 78 · ČZU TF: 72 · ČVUT FS: 71 · ČVUT FBMI: 40 · VŠB FAST: 35 · ČVUT FJFI: 24 · ČVUT FEL: 15 · ČVUT MÚVS: 10 · VŠCHT VŠCHT: 7 · TUL FP: 5
 
 ⚠ **0** задач пока записаны так, как они пересказаны в курсе, — их текст нужно заменить дословным оригиналом из PDF (пометка ⚠ в карточке). Ответы у всех задач проверены.
 
@@ -27,8 +27,8 @@
 | 15 | Goniometrické rovnice a nerovnice | 15 | 36 | 3 | 54 |
 | 16 | Komplexní čísla | 37 | 8 |  | 45 |
 | 17 | Goniometrický tvar komplexního čísla. Moivreova věta | 1 | 5 | 1 | 7 |
-| 18 | Posloupnosti | 4 | 3 | 1 | 8 |
-| 19 | Aritmetická posloupnost | 25 | 11 | 2 | 38 |
+| 18 | Posloupnosti | 18 | 16 | 5 | 39 |
+| 19 | Aritmetická posloupnost | 23 | 11 | 2 | 36 |
 | 20 | Geometrická posloupnost | 20 | 12 | 4 | 36 |
 | 21 | Kombinatorika. Faktoriál | 5 | 2 | 1 | 8 |
 | 22 | Variace. Permutace. Kombinace | 16 | 30 | 1 | 47 |
@@ -45,7 +45,7 @@
 | 33 | Parabola | 6 | 3 | 1 | 10 |
 | 34 | Planimetrie | 37 | 18 | 8 | 63 |
 | 35 | Stereometrie | 24 | 23 | 4 | 51 |
-| — | Ostatní | 107 | 70 | 6 | 183 |
+| — | Ostatní | 107 | 69 | 6 | 182 |
 
 Задача считается по основной (первой) теме; дополнительные темы указаны в карточке. «Ostatní» — задачи вне 35 тем плана.
 
@@ -8192,6 +8192,46 @@ Komplexní číslo $\cos\pi+i\cdot\sin\pi$ je rovno
 
 </details>
 
+### `vut-fsi-2014-z1-14` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 1 (úloha 14, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
+
+*Темы:* 18. Posloupnosti, 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу) · *В курсе:* ČVUT lekce 18, úloha 18; VŠE lekce 18, úloha 11
+
+Součet všech lichých čísel od 1 do 99 je
+
+*Встречается также:* FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 7 (úloha 14, 1 b)
+
+- **a)** $1250$
+- **b)** $3200$
+- **c)** $5050$
+- **d)** $2500$
+- **e)** $1800$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $2500$. $50$ členů, $\frac{50(1+99)}2=2500$.
+
+</details>
+
+### `vut-fsi-2014-z9-14` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 14, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
+
+*Темы:* 18. Posloupnosti, 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу) · *В курсе:* DÚ 18, D1
+
+Součet všech sudých čísel od 2 do 100 je
+
+*Встречается также:* FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 14, 1 b)
+
+- **a)** $1250$
+- **b)** $2550$
+- **c)** $5050$
+- **d)** $2500$
+- **e)** $1800$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $2550$. $\frac{50(2+100)}2$.
+
+</details>
+
 ### `vl-nsz-033` — [Vlastní úloha ve stylu NSZ Matematika (č. 33)](https://www.scio.cz/matematika)
 
 *Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
@@ -8239,6 +8279,168 @@ $-\frac12,\frac23,-\frac34,\frac45,-\frac56$; $a_{10}=\frac{10}{11}$. Dosazujeme
 
 </details>
 
+### `vl-obec-110` — Vlastní úloha ve stylu přijímacích testů (č. 110)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Je dána posloupnost $a_n=n^2+5n$. Pak $a_{2n}$ je rovno
+
+- **a)** $4n^2+20n$
+- **b)** $2n^2+5n$
+- **c)** $2n^2+10n$
+- **d)** $4n^2+5n$
+- **e)** $4n^2+10n$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $4n^2+10n$. Za každé $n$ dosadíme $2n$: $(2n)^2+5\cdot2n=4n^2+10n$.
+
+</details>
+
+### `vl-obec-111` — Vlastní úloha ve stylu přijímacích testů (č. 111)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Pro posloupnost $a_n=3n^2+n$ je rozdíl $a_{n+1}-a_n$ roven
+
+- **a)** $6n+4$
+- **b)** $6n+3$
+- **c)** $3n^2+7n+4$
+- **d)** $6n+1$
+- **e)** $1$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $6n+4$. $a_{n+1}=3(n+1)^2+(n+1)=3n^2+7n+4$, po odečtení $a_n$ zbude $6n+4$.
+
+</details>
+
+### `vl-obec-112` — Vlastní úloha ve stylu přijímacích testů (č. 112)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=20$, $a_{n+1}=\dfrac{a_n}2+2$. Člen $a_5$ je roven
+
+- **a)** $6$
+- **b)** $4$
+- **c)** $\dfrac92$
+- **d)** $5$
+- **e)** $8$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $5$. $20,\ 12,\ 8,\ 6,\ 5$.
+
+</details>
+
+### `vl-obec-113` — Vlastní úloha ve stylu přijímacích testů (č. 113)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Je dána posloupnost $a_n=(-1)^{n+1}\cdot n^2$. Součet $a_1+a_2+a_3+a_4$ je roven
+
+- **a)** $30$
+- **b)** $-6$
+- **c)** $-10$
+- **d)** $10$
+- **e)** $-30$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $-10$. $1-4+9-16=-10$.
+
+</details>
+
+### `vl-obec-114` — Vlastní úloha ve stylu přijímacích testů (č. 114)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Která z posloupností je omezená shora, ale není omezená zdola?
+
+- **a)** $a_n=\dfrac n{n+9}$
+- **b)** $a_n=9-2n$
+- **c)** $a_n=n^2-9$
+- **d)** $a_n=(-1)^n\cdot n$
+- **e)** $a_n=\dfrac9n$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $a_n=9-2n$. $9-2n\le7$ a hodnoty klesají pod každou mez. $n^2-9$ a $(-1)^n n$ nejsou omezené shora, $\frac9n$ a $\frac n{n+9}$ jsou omezené z obou stran.
+
+</details>
+
+### `vl-obec-115` — Vlastní úloha ve stylu přijímacích testů (č. 115)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=4+(-1)^n$
+
+- **a)** je konstantní
+- **b)** je omezená a není monotónní
+- **c)** je rostoucí a omezená
+- **d)** je klesající a omezená
+- **e)** není omezená
+
+<details><summary>Ответ и решение</summary>
+
+**b** — je omezená a není monotónní. Členy jsou střídavě $3,5,3,5,\dots$: $3\le a_n\le5$, ale posloupnost neroste ani neklesá.
+
+</details>
+
+### `vl-obec-116` — Vlastní úloha ve stylu přijímacích testů (č. 116)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $5+10+15+\dots+100$ je roven
+
+- **a)** $2100$
+- **b)** $1025$
+- **c)** $1050$
+- **d)** $1155$
+- **e)** $1000$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $1050$. $5(1+2+\dots+20)=5\cdot\frac{20\cdot21}2=1050$.
+
+</details>
+
+### `vl-obec-117` — Vlastní úloha ve stylu přijímacích testů (č. 117)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik sčítanců má součet $7+11+15+\dots+127$?
+
+- **a)** $32$
+- **b)** $30$
+- **c)** $120$
+- **d)** $31$
+- **e)** $29$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $31$. $n$-tý sčítanec je $4n+3$; z $4n+3=127$ plyne $n=31$.
+
+</details>
+
+### `vl-obec-118` — Vlastní úloha ve stylu přijímacích testů (č. 118)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=(p-3)n+5$ je klesající, právě když
+
+- **a)** $p\le3$
+- **b)** $p>3$
+- **c)** $p<-2$
+- **d)** $p<0$
+- **e)** $p<3$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $p<3$. $a_{n+1}-a_n=p-3<0$. Pro $p=3$ je posloupnost konstantní.
+
+</details>
+
 ### `vl-nsz-154` — [Vlastní úloha ve stylu NSZ Matematika (č. 154)](https://www.scio.cz/matematika)
 
 *Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
@@ -8253,6 +8455,48 @@ Posloupnost $\left(\dfrac{n+3}n\right)_{n=1}^\infty$:
 <details><summary>Ответ и решение</summary>
 
 **a** — je omezená a klesající. $a_n=1+\frac3n$: klesá a platí $1<a_n\le4$.
+
+</details>
+
+### `vl-cvut-169` — Vlastní úloha ve stylu přijímaček ČVUT (č. 169)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Je dána posloupnost $a_n=\dfrac{2n-1}{n+3}$. Vyjádřete $a_{n+1}$ a určete $a_9$.
+
+<details><summary>Ответ и решение</summary>
+
+$a_{n+1}=\dfrac{2n+1}{n+4}$, $a_9=\dfrac{17}{12}$. $a_{n+1}=\frac{2(n+1)-1}{(n+1)+3}=\frac{2n+1}{n+4}$; $a_9=\frac{2\cdot9-1}{9+3}=\frac{17}{12}$.
+
+</details>
+
+### `vl-cvut-170` — Vlastní úloha ve stylu přijímaček ČVUT (č. 170)
+
+*Темы:* 18. Posloupnosti, 5. Rovnice s absolutní hodnotou · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik členů posloupnosti $a_n=|n-6|$ je menších než $3$?
+
+- **a)** $6$
+- **b)** $2$
+- **c)** $8$
+- **d)** $5$
+- **e)** $3$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $5$. $|n-6|<3$ znamená $3<n<9$, tedy $n=4,5,6,7,8$.
+
+</details>
+
+### `vl-cvut-171` — Vlastní úloha ve stylu přijímaček ČVUT (č. 171)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Určete prvních pět členů posloupnosti $a_1=1$, $a_2=3$, $a_{n+2}=2a_{n+1}-a_n$ a najděte vzorec pro $n$-tý člen.
+
+<details><summary>Ответ и решение</summary>
+
+$1,3,5,7,9$; $a_n=2n-1$. Vzorec ověříme dosazením: $2(2n+1)-(2n-1)=2n+3=a_{n+2}$.
 
 </details>
 
@@ -8472,26 +8716,6 @@ $d=3,\ a_{15}=41$. $6d=18$, $a_{15}=a_1+14d=41$.
 
 </details>
 
-### `vut-fsi-2014-z1-14` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 1 (úloha 14, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
-
-*Темы:* 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу)
-
-Součet všech lichých čísel od 1 do 99 je
-
-*Встречается также:* FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 7 (úloha 14, 1 b)
-
-- **a)** $1250$
-- **b)** $3200$
-- **c)** $5050$
-- **d)** $2500$
-- **e)** $1800$
-
-<details><summary>Ответ и решение</summary>
-
-**d** — $2500$. $50$ členů, $\frac{50(1+99)}2=2500$.
-
-</details>
-
 ### `vut-fsi-2014-z2-14` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 2 (úloha 14, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
 
 *Темы:* 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу)
@@ -8529,26 +8753,6 @@ Mezi čísla 15 a 27 je vloženo pět čísel tak, že těchto sedm čísel tvo�
 <details><summary>Ответ и решение</summary>
 
 **b** — $17$. $6d=12$, $d=2$.
-
-</details>
-
-### `vut-fsi-2014-z9-14` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 14, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
-
-*Темы:* 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу)
-
-Součet všech sudých čísel od 2 do 100 je
-
-*Встречается также:* FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 14, 1 b)
-
-- **a)** $1250$
-- **b)** $2550$
-- **c)** $5050$
-- **d)** $2500$
-- **e)** $1800$
-
-<details><summary>Ответ и решение</summary>
-
-**b** — $2550$. $\frac{50(2+100)}2$.
 
 </details>
 
@@ -19191,7 +19395,7 @@ Goniometrický tvar čísla $z=\left[3\left(\cos\frac\pi6+i\sin\frac\pi6\right)\
 
 ### `fel-vzor01-7` — [FEL ČVUT, vzorový přijímací test VZOR01 (příklad 7, 1 bod)](https://www.feld.cvut.cz/dokumenty/ke-stazeni/materialy-doplnujici-studium/prijimaci-test-vzor01.pdf)
 
-*Темы:* 18. Posloupnosti, 20. Geometrická posloupnost · *Текст:* текст оригинала (по курсу)
+*Темы:* 18. Posloupnosti, 20. Geometrická posloupnost · *Текст:* текст оригинала (по курсу) · *В курсе:* ČVUT lekce 18, úloha 17
 
 Jsou dány dvě rekurentní posloupnosti $(a_n)_{n=1}^{\infty}$ a $(b_n)_{n=1}^{\infty}$ následujícími vztahy: $a_1=3$, $b_1=0$ a pro $n\geqq2$ platí $a_n=2\cdot a_{n-1}$, $b_n=b_{n-1}+a_n$. Určete $b_{11}$.
 
@@ -19204,6 +19408,26 @@ Jsou dány dvě rekurentní posloupnosti $(a_n)_{n=1}^{\infty}$ a $(b_n)_{n=1}^{
 <details><summary>Ответ и решение</summary>
 
 **c** — $6138$. $b_{11}=a_2+\dots+a_{11}=3(2+4+\dots+2^{10})=3(2^{11}-2)=6138$.
+
+</details>
+
+### `vut-fsi-2014-z8-15` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 8 (úloha 15, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
+
+*Темы:* 18. Posloupnosti, 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу) · *В курсе:* ČVUT lekce 18, úloha 19; VŠE lekce 18, úloha 12
+
+36 rour stejného průměru bude uloženo na sebe. Kolik kusů nejméně musí mít zakládající řada?
+
+*Встречается также:* FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 15, 1 b)
+
+- **a)** $10$
+- **b)** $9$
+- **c)** $8$
+- **d)** $7$
+- **e)** $6$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $8$. Řady po $n,n-1,\dots,1$: $\frac{n(n+1)}2=36$.
 
 </details>
 
@@ -19233,6 +19457,216 @@ Určete člen $a_5$ posloupnosti dané rekurentně $a_1=1$, $a_2=2$, $a_{n+2}=a_
 <details><summary>Ответ и решение</summary>
 
 $a_5=16$. $1,2,4,8,16$.
+
+</details>
+
+### `vl-obec-119` — Vlastní úloha ve stylu přijímacích testů (č. 119)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Pro součet prvních $n$ členů posloupnosti platí $s_n=n^2-4n+6$. Které tvrzení je pravdivé?
+
+- **a)** $a_1=3$ a $a_n=2n-5$ pro $n\ge2$
+- **b)** $a_1=3$ a $a_n=2n-3$ pro $n\ge2$
+- **c)** $a_n=2n-3$ pro všechna $n\in\mathbb N$
+- **d)** $a_n=2n-5$ pro všechna $n\in\mathbb N$
+- **e)** $a_1=6$ a $a_n=2n-4$ pro $n\ge2$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $a_1=3$ a $a_n=2n-5$ pro $n\ge2$. $a_1=s_1=3$. Pro $n\ge2$ je $a_n=s_n-s_{n-1}=2n-5$; pro $n=1$ by vzorec dal $-3$, což není $a_1$.
+
+</details>
+
+### `vl-obec-120` — Vlastní úloha ve stylu přijímacích testů (č. 120)
+
+*Темы:* 18. Posloupnosti, 9. Funkce (lineární, kvadratická, lomená). Grafy · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Nejmenší člen posloupnosti $a_n=n^2-11n+20$ je roven
+
+- **a)** $10$
+- **b)** nejmenší člen neexistuje
+- **c)** $-10$
+- **d)** $-8$
+- **e)** $-\dfrac{41}4$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $-10$. Vrchol paraboly je v $5{,}5$, což není přirozené číslo. Nejblíže jsou $n=5$ a $n=6$: $a_5=a_6=-10$.
+
+</details>
+
+### `vl-obec-121` — Vlastní úloha ve stylu přijímacích testů (č. 121)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=2$, $a_{n+1}=1-\dfrac1{a_n}$. Člen $a_{100}$ je roven
+
+- **a)** $-\dfrac12$
+- **b)** $2$
+- **c)** $-1$
+- **d)** $\dfrac12$
+- **e)** $1$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $2$. $2,\frac12,-1,2,\dots$: členy se opakují po třech a $100=3\cdot33+1$, proto $a_{100}=a_1=2$.
+
+</details>
+
+### `vl-obec-122` — Vlastní úloha ve stylu přijímacích testů (č. 122)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\dots+\dfrac1{6\cdot7}$ je roven
+
+- **a)** $\dfrac78$
+- **b)** $\dfrac56$
+- **c)** $\dfrac17$
+- **d)** $\dfrac67$
+- **e)** $1$
+
+<details><summary>Ответ и решение</summary>
+
+**d** — $\dfrac67$. $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$, vše kromě krajních členů se zruší: $1-\frac17=\frac67$.
+
+</details>
+
+### `vl-obec-123` — Vlastní úloha ve stylu přijímacích testů (č. 123)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik členů posloupnosti $a_n=\dfrac{2n+15}n$ jsou přirozená čísla?
+
+- **a)** nekonečně mnoho
+- **b)** $3$
+- **c)** $2$
+- **d)** $5$
+- **e)** $4$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $4$. $a_n=2+\frac{15}n$ je přirozené, právě když $n$ dělí $15$: $n=1,3,5,15$.
+
+</details>
+
+### `vl-obec-124` — Vlastní úloha ve stylu přijímacích testů (č. 124)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+V posloupnosti platí $a_{n+2}=a_{n+1}+a_n$ pro každé $n\in\mathbb N$. Dále $a_5=19$ a $a_7=50$. První člen $a_1$ je roven
+
+- **a)** $2$
+- **b)** $5$
+- **c)** $3$
+- **d)** $1$
+- **e)** $7$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $2$. Počítáme pozpátku: $a_6=50-19=31$, $a_4=12$, $a_3=7$, $a_2=5$, $a_1=2$.
+
+</details>
+
+### `vl-cvut-172` — Vlastní úloha ve stylu přijímaček ČVUT (č. 172)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=\dfrac n{3^n}$
+
+- **a)** je rostoucí a omezená
+- **b)** není monotónní ani omezená
+- **c)** je klesající a omezená
+- **d)** je klesající a není omezená zdola
+- **e)** není monotónní, klesá až od $n=2$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — je klesající a omezená. Členy jsou kladné a $\frac{a_{n+1}}{a_n}=\frac{n+1}{3n}<1$ pro každé $n$, proto klesá a $0<a_n\le a_1=\frac13$.
+
+</details>
+
+### `vl-cvut-173` — Vlastní úloha ve stylu přijímaček ČVUT (č. 173)
+
+*Темы:* 18. Posloupnosti, 6. Nerovnice. Soustava nerovnic · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Kolik členů posloupnosti $a_n=\dfrac{n-12}{2n-7}$ je záporných?
+
+- **a)** $7$
+- **b)** $8$
+- **c)** $11$
+- **d)** $9$
+- **e)** $3$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $8$. $\frac{n-12}{2n-7}<0$ pro $n\in\left(\frac72;12\right)$, tedy $n=4,5,\dots,11$.
+
+</details>
+
+### `vl-cvut-174` — Vlastní úloha ve stylu přijímaček ČVUT (č. 174)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Největší člen posloupnosti $a_n=\dfrac n{n^2+9}$ je roven
+
+- **a)** největší člen neexistuje
+- **b)** $\dfrac1{10}$
+- **c)** $\dfrac2{13}$
+- **d)** $\dfrac4{25}$
+- **e)** $\dfrac16$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $\dfrac16$. $\frac n{n^2+9}\le\frac16$, právě když $(n-3)^2\ge0$; rovnost nastává pro $n=3$.
+
+</details>
+
+### `vl-cvut-175` — Vlastní úloha ve stylu přijímaček ČVUT (č. 175)
+
+*Темы:* 18. Posloupnosti, 2. Mocnina. Odmocnina · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost je dána vztahy $a_1=1$, $a_{n+1}=\sqrt{a_n^2+3}$. Člen $a_{34}$ je roven
+
+- **a)** $10$
+- **b)** $100$
+- **c)** $1+33\sqrt3$
+- **d)** $\sqrt{102}$
+- **e)** $\sqrt{103}$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $10$. $a_{n+1}^2=a_n^2+3$, proto $a_n^2=1+3(n-1)=3n-2$ a $a_{34}=\sqrt{100}=10$.
+
+</details>
+
+### `vl-cvut-176` — Vlastní úloha ve stylu přijímaček ČVUT (č. 176)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Určete součet všech dvojciferných přirozených čísel, která po dělení devíti dávají zbytek $1$.
+
+<details><summary>Ответ и решение</summary>
+
+$505$. Čísla $10,19,28,\dots,91$, je jich deset. Dvojice od krajů mají součet $101$: $5\cdot101=505$.
+
+</details>
+
+### `vl-cvut-177` — Vlastní úloha ve stylu přijímaček ČVUT (č. 177)
+
+*Темы:* 18. Posloupnosti, 4. Rovnice s parametrem · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=\dfrac{cn+1}{n+2}$ je rostoucí, právě když
+
+- **a)** $c<\dfrac12$
+- **b)** $c\ge\dfrac12$
+- **c)** $c>0$
+- **d)** $c>2$
+- **e)** $c>\dfrac12$
+
+<details><summary>Ответ и решение</summary>
+
+**e** — $c>\dfrac12$. $a_{n+1}-a_n=\frac{2c-1}{(n+2)(n+3)}$, jmenovatel je kladný, proto $2c-1>0$.
 
 </details>
 
@@ -22326,26 +22760,6 @@ Cyklista ujel 48 km. Polovinu trati jel průměrnou rychlostí 12 kmh$^{-1}$, dr
 
 </details>
 
-### `vut-fsi-2014-z8-15` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 8 (úloha 15, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
-
-*Темы:* Ostatní, 19. Aritmetická posloupnost · *Текст:* текст оригинала (по курсу)
-
-36 rour stejného průměru bude uloženo na sebe. Kolik kusů nejméně musí mít zakládající řada?
-
-*Встречается также:* FSI VUT, přijímací test MATEMATIKA 2017, zadání č. 8 (úloha 15, 1 b)
-
-- **a)** $10$
-- **b)** $9$
-- **c)** $8$
-- **d)** $7$
-- **e)** $6$
-
-<details><summary>Ответ и решение</summary>
-
-**c** — $8$. Řady po $n,n-1,\dots,1$: $\frac{n(n+1)}2=36$.
-
-</details>
-
 ### `vut-fsi-2014-z9-15` — [FSI VUT, přijímací test MATEMATIKA 2014, zadání č. 9 (úloha 15, 1 bod)](https://www.vut.cz/pomocne/slozky/statistiky-prijimaciho-rizeni/statistiky-prijimaciho-rizeni-2014-2015-f36466/fsi-zadani-a-vysledky-prijimaci-zkousky-d95805/zadani-prijimacich-zkousek-z-matematiky-do-bakalarskeho-studia-p86179)
 
 *Темы:* Ostatní · *Текст:* текст оригинала (по курсу)
@@ -23560,6 +23974,78 @@ V posloupnosti s prvními členy $a_1=1$, $a_2=2$ platí pro každé $k\in\mathb
 <details><summary>Ответ и решение</summary>
 
 **c** — $16$. Postupně $1,2,4,6,9,12,16$.
+
+</details>
+
+### `vl-obec-125` — Vlastní úloha ve stylu přijímacích testů (č. 125)
+
+*Темы:* 18. Posloupnosti, 4. Rovnice s parametrem · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnost $a_n=n^2+pn$ je rostoucí, právě když
+
+- **a)** $p>-3$
+- **b)** $p\ge-1$
+- **c)** $p\ge0$
+- **d)** $p<-3$
+- **e)** $p>-2$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $p>-3$. $a_{n+1}-a_n=2n+1+p>0$ má platit pro každé $n\in\mathbb N$. Nejmenší hodnota je pro $n=1$: $3+p>0$.
+
+</details>
+
+### `vl-cvut-178` — Vlastní úloha ve stylu přijímaček ČVUT (č. 178)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Posloupnosti jsou dány vztahy $a_1=b_1=1$, $a_{n+1}=a_n+b_n$, $b_{n+1}=a_n-b_n$. Člen $a_{20}$ je roven
+
+- **a)** $2^{19}$
+- **b)** $2^{10}$
+- **c)** $2^{9}$
+- **d)** $0$
+- **e)** $2^{20}$
+
+<details><summary>Ответ и решение</summary>
+
+**b** — $2^{10}$. $a_{n+2}=a_{n+1}+b_{n+1}=(a_n+b_n)+(a_n-b_n)=2a_n$. Protože $a_2=2$, je $a_{20}=2\cdot2^9=2^{10}$.
+
+</details>
+
+### `vl-cvut-179` — Vlastní úloha ve stylu přijímaček ČVUT (č. 179)
+
+*Темы:* 18. Posloupnosti, 2. Mocnina. Odmocnina · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Součet $\dfrac1{\sqrt1+\sqrt2}+\dfrac1{\sqrt2+\sqrt3}+\dots+\dfrac1{\sqrt{99}+\sqrt{100}}$ je roven
+
+- **a)** $\sqrt{99}-1$
+- **b)** $\sqrt{101}-1$
+- **c)** $9$
+- **d)** $10$
+- **e)** $\sqrt{99}$
+
+<details><summary>Ответ и решение</summary>
+
+**c** — $9$. Usměrníme: $\frac1{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k$. Vše kromě krajních členů se zruší: $\sqrt{100}-\sqrt1=9$.
+
+</details>
+
+### `vl-cvut-180` — Vlastní úloha ve stylu přijímaček ČVUT (č. 180)
+
+*Темы:* 18. Posloupnosti · *Текст:* собственная задача банка (тип задачи как в NSZ Matematika, свои числа и формулировка)
+
+Pro každé $n\in\mathbb N$ platí $s_n=2a_n-3$, kde $s_n$ je součet prvních $n$ členů posloupnosti. Člen $a_6$ je roven
+
+- **a)** $96$
+- **b)** $48$
+- **c)** $93$
+- **d)** $189$
+- **e)** $192$
+
+<details><summary>Ответ и решение</summary>
+
+**a** — $96$. Pro $n=1$: $a_1=2a_1-3$, $a_1=3$. Dále $a_n=s_n-s_{n-1}=2a_n-2a_{n-1}$, tedy $a_n=2a_{n-1}$: $3,6,12,24,48,96$.
 
 </details>
 

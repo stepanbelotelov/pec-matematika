@@ -2083,7 +2083,11 @@ function pbMathFix2(root) {
     if (PB_FN.test(mi.textContent) && p && p.tagName.toLowerCase() === "mn") { const sp = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mspace"); sp.setAttribute("width", "0.17em"); mi.before(sp); }
   });
 }
-function pbTypeset(root) { typeset(root); pbMathFix(root); pbMathFix2(root); setTimeout(() => kbScroll(root), 300); } // ширина окончательна только после правок формул и шрифтов
+// короткие варианты стоят в несколько колонок; если формула в колонку не помещается — варианты друг под другом
+function pbFitOpts(root) {
+  root.querySelectorAll(".eopts.pb-short").forEach((ops) => { if ([...ops.querySelectorAll(".eopt > span:last-child")].some((s) => s.scrollWidth > s.clientWidth)) ops.classList.remove("pb-short"); });
+}
+function pbTypeset(root) { typeset(root); pbMathFix(root); pbMathFix2(root); pbFitOpts(root); setTimeout(() => { pbFitOpts(root); kbScroll(root); }, 300); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => pbFitOpts(root)); } // ширина окончательна только после правок формул и шрифтов
 
 function pbCard(t, onChange) {
   const card = el("article", "etask pb-task"); card.id = "pb-" + t.id;
