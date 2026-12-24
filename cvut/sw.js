@@ -1,5 +1,5 @@
 /* PEC · офлайн-режим и установка на телефон. Генерируется gen.py (версия ниже меняется при каждой сборке). */
-const LINE = "cvut", VER = "20261223113919";
+const LINE = "cvut", VER = "20261224104240";
 const CORE = "pec-" + LINE + "-core-" + VER, PDF = "pec-" + LINE + "-pdf", CDN = "pec-cdn";
 const REPLACED = { "pdf/lekce_01.pdf": "20261219000000",   // лекция 1 написана заново
                    "pdf/lekce_02.pdf": "20261219130000", "pdf/du_02.pdf": "20261219130000" }; // тема 2 написана заново
