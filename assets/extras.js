@@ -106,14 +106,15 @@
 
     function draw() {
       if (!items.length) return;
-      var host = $("bento"); if (!host) return;
+      var slot = $("news-slot"), host = slot || $("bento"); if (!host) return;
       if (!card) {
         card = mk("section", "pec-news " + (typeof IS_CVUT !== "undefined" && IS_CVUT ? "hud" : "tile"));
         card.setAttribute("aria-labelledby", "pec-news-h");
       }
-      // место: под карточкой следующей темы, иначе под темой недели
+      // место: #news-slot внизу страницы; в старой разметке — под карточкой следующей темы, иначе под темой недели
       var after = $("nextcard") || $("week");
-      if (after && after.parentNode === host) { if (after.nextSibling !== card) after.after(card); } else if (card.parentNode !== host) host.prepend(card);
+      if (slot) { if (card.parentNode !== slot) slot.append(card); }
+      else if (after && after.parentNode === host) { if (after.nextSibling !== card) after.after(card); } else if (card.parentNode !== host) host.prepend(card);
       card.replaceChildren();
       var h = mk("div", "pec-news-h"); var lb = mk("span", "lbl", "Что нового"); lb.id = "pec-news-h"; h.append(lb);
       var k = nNew(); if (k) h.append(mk("span", "pec-news-badge", badge(k)));
@@ -157,8 +158,8 @@
       draw();
       if (location.hash === "#novinky") showNews();
     }).catch(function () {});
-    // главная перерисовывает плитку недели и отсчёт — держим карточку под ними
-    if (window.MutationObserver && $("bento")) new MutationObserver(function () { if (card && items.length && ($("nextcard") || $("week")) && (($("nextcard") || $("week")).nextSibling !== card)) draw(); }).observe($("bento"), { childList: true });
+    // старая разметка: главная перерисовывает плитку недели и отсчёт — держим карточку под ними
+    if (window.MutationObserver && !$("news-slot") && $("bento")) new MutationObserver(function () { if (card && items.length && ($("nextcard") || $("week")) && (($("nextcard") || $("week")).nextSibling !== card)) draw(); }).observe($("bento"), { childList: true });
   })();
 
   if (!LINE || !CONFIG.feedback) return;

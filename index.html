@@ -243,12 +243,12 @@ footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-a
   var KEY = { "VŠE": "vse", "ČVUT": "cvut" };
 
   // прогресс по линиям
-  document.querySelectorAll(".half").forEach(function (a) {
-    var n = parseInt(get("pec-line-" + a.dataset.line), 10); if (!n) return;
+  function setProg(a, n) {
     var p = a.querySelector(".prog"); p.hidden = false;
     p.lastElementChild.textContent = "Тема " + n + " из 35";
     requestAnimationFrame(function () { requestAnimationFrame(function () { p.querySelector("i").style.width = Math.round(100 * n / 35) + "%"; }); });
-  });
+  }
+  document.querySelectorAll(".half").forEach(function (a) { var n = parseInt(get("pec-line-" + a.dataset.line), 10); if (n) setProg(a, n); });
 
   // «Продолжить» и «Ваша линия»
   var last = null; try { last = JSON.parse(get("pec-last-line") || "null"); } catch (e) {}
@@ -265,20 +265,25 @@ footer { border-top: 1px solid var(--n-line); padding: 24px max(24px, env(safe-a
   for (var x = 0; x <= 800; x += 4) { d += (x ? "L" : "M") + x + " " + (100 - 62 * Math.sin(x * Math.PI / 100)).toFixed(1) + " "; d2 += (x ? "L" : "M") + x + " " + (100 - 62 * Math.cos(x * Math.PI / 100)).toFixed(1) + " "; }
   document.querySelector(".sig .w").setAttribute("d", d); document.querySelector(".sig .w2").setAttribute("d", d2);
 
-  // «живая строка»: последняя новость линии
-  var MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  // «живая строка»: текущая тема линии — самый большой номер в новостях «Открыта тема N», а не последняя по дате новость
+  // (темы 1 и 2 открыли позже остальных). Если браузер уже видел тему новее, берём её
+  var topicOf = function (i) { var m = /^Открыт[аы]\s+тем[аы]\s+(?:\d+\s*[–-]\s*)?(\d+)/.exec(i.title || ""); return m ? +m[1] : 0; };
   if (window.fetch) fetch("assets/news.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).then(function (items) {
     if (!Array.isArray(items)) return;
     Object.keys(KEY).forEach(function (line) {
-      var ok = function (i) { return i && i.title && i.date; }, byDate = function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; };
-      // сначала новость своей линии («Открыта тема 16»), иначе общая
-      var it = items.filter(function (i) { return ok(i) && i.line === line; }).sort(byDate)[0] || items.filter(function (i) { return ok(i) && i.line === "all"; }).sort(byDate)[0];
-      var box = document.getElementById("live-" + KEY[line]); if (!it || !box) return;
-      var dt = new Date(it.date + "T12:00:00"), fresh = (Date.now() - dt) / 864e5 < 3;
+      var n = 0, name = "", date = "";
+      items.forEach(function (i) {
+        var k = i && i.line === line ? topicOf(i) : 0; if (k <= n) return;
+        n = k; date = i.date || ""; name = /^Открыта/.test(i.title) && /:/.test(i.text || "") ? i.text.split(":")[0].split(". ")[0] : "";
+      });
+      var seen = parseInt(get("pec-line-" + line), 10) || 0;
+      if (seen > n) { n = seen; date = ""; name = last && last.line === line && last.n === seen ? last.name || "" : ""; }
+      var half = document.querySelector('.half[data-line="' + line + '"]'), box = document.getElementById("live-" + KEY[line]); if (!n || !box) return;
+      if (seen) setProg(half, n);
       box.textContent = "";
       var dot = document.createElement("span"); dot.className = "dot"; box.append(dot);
-      box.append(it.title + " · " + dt.getDate() + " " + MON[dt.getMonth()]);
-      if (fresh) { var b = document.createElement("span"); b.className = "new"; b.textContent = "новое"; box.append(b); }
+      box.append("Сейчас: тема " + n + (name ? " · " + name : ""));
+      if (date && (Date.now() - new Date(date + "T12:00:00")) / 864e5 < 3) { var b = document.createElement("span"); b.className = "new"; b.textContent = "новое"; box.append(b); }
       box.hidden = false;
     });
   }).catch(function () {});
