@@ -1,8 +1,10 @@
 /* PEC · офлайн-режим и установка на телефон. Генерируется gen.py (версия ниже меняется при каждой сборке). */
-const LINE = "cvut", VER = "20261224135445";
+const LINE = "cvut", VER = "20270101023123";
 const CORE = "pec-" + LINE + "-core-" + VER, PDF = "pec-" + LINE + "-pdf", CDN = "pec-cdn";
 const REPLACED = { "pdf/lekce_01.pdf": "20261219000000",   // лекция 1 написана заново
-                   "pdf/lekce_02.pdf": "20261219130000", "pdf/du_02.pdf": "20261219130000" }; // тема 2 написана заново
+                   "pdf/lekce_02.pdf": "20261219130000", "pdf/du_02.pdf": "20261219130000",
+                   // ДЗ: переставлены варианты, исправлены условия
+                   "pdf/du_03.pdf": "20270101023123", "pdf/du_07.pdf": "20270101023123", "pdf/du_09.pdf": "20270101023123", "pdf/du_10.pdf": "20270101023123", "pdf/du_11.pdf": "20270101023123", "pdf/du_12.pdf": "20270101023123", "pdf/du_19.pdf": "20270101023123" }; // тема 2 написана заново
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
               "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
